@@ -84,7 +84,8 @@ final class DesktopCatPanel {
         let count = hub.sessions.count + hub.results.filter { result in
             !hub.sessions.contains(where: { $0.id == result.id })
         }.count
-        let height = DesktopSessionTray.preferredHeight(rowCount: count)
+        let hasStatus = hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0
+        let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
         if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height)) }
         guard let trayPanel, let catPanel else { return }
         trayPanel.setContentSize(NSSize(width: 330, height: height))

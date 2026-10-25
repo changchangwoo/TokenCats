@@ -9,11 +9,33 @@ enum DebugSnapshots {
         guard let dir = ProcessInfo.processInfo.environment["NC_SNAPSHOT_DIR"] else { return }
         if ProcessInfo.processInfo.environment["NC_SNAPSHOT_DESKTOP_TRAY"] != nil {
             Task { @MainActor in
+                let scenario = ProcessInfo.processInfo.environment["NC_SNAPSHOT_DESKTOP_STATE"] ?? "empty"
+                let states: [(AgentProvider, AgentState, String)]
+                switch scenario {
+                case "working": states = [(.claude, .working, "TokenCats · UI work")]
+                case "approval": states = [(.codex, .needsApproval, "side-project · tests")]
+                case "done": states = [(.claude, .turnDone, "TokenCats · UI work")]
+                case "error": states = [(.codex, .error, "side-project · tests")]
+                case "mixed": states = [(.claude, .needsApproval, "TokenCats · UI work"),
+                                         (.codex, .working, "side-project · tests"),
+                                         (.claude, .turnDone, "docs · review")]
+                default: states = []
+                }
+                if !states.isEmpty {
+                    let recovered = states.enumerated().map { index, item in
+                        RecoveredSession(provider: item.0, sessionId: "snapshot-\(index)", cwd: "/tmp/\(item.2)",
+                                         agent: AgentIdentity(pid: Int32(1000 + index), startedAt: "snapshot"),
+                                         orcaTerminal: nil, terminalTitle: item.2, branch: nil, state: item.1)
+                    }
+                    AgentHub.shared.finishRestore(recovered)
+                }
                 let count = AgentHub.shared.sessions.count + AgentHub.shared.results.count
-                let height = DesktopSessionTray.preferredHeight(rowCount: count)
+                let summary = AgentHub.shared.summary
+                let hasStatus = summary.needsApproval + summary.working + summary.unseenDone > 0
+                let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
                 await drawInWindow(DesktopSessionTray(onDismiss: {}),
                                    size: CGSize(width: 330, height: height),
-                                   to: URL(fileURLWithPath: dir).appendingPathComponent("desktop-tray.png"))
+                                   to: URL(fileURLWithPath: dir).appendingPathComponent("desktop-tray-\(scenario).png"))
                 NSApp.terminate(nil)
             }
             return

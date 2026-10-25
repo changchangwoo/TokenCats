@@ -58,10 +58,11 @@ struct DesktopSessionTray: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
-    private var trayHeight: CGFloat { Self.preferredHeight(rowCount: live.count + past.count) }
+    private var hasStatus: Bool { hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0 }
+    private var trayHeight: CGFloat { Self.preferredHeight(rowCount: live.count + past.count, hasStatus: hasStatus) }
 
-    static func preferredHeight(rowCount: Int) -> CGFloat {
-        rowCount == 0 ? 176 : min(400, max(176, CGFloat(110 + min(rowCount, 7) * 40)))
+    static func preferredHeight(rowCount: Int, hasStatus: Bool) -> CGFloat {
+        rowCount == 0 ? 176 : min(400, max(176, CGFloat(110 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0))))
     }
 
     private var header: some View {
@@ -120,6 +121,7 @@ struct DesktopSessionTray: View {
         Button { jump(to: id, target: target, notice: $notice) } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 3, height: 28)
+                providerIcon(provider)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title).font(.system(size: 11, weight: .bold, design: .rounded)).lineLimit(1)
                     Text(provider == .claude ? "Claude Code" : "Codex")
@@ -137,6 +139,17 @@ struct DesktopSessionTray: View {
             .background(RoundedRectangle(cornerRadius: 8).fill(theme.surface.swiftUI))
         }
         .buttonStyle(.plain)
+    }
+
+    private func providerIcon(_ provider: AgentProvider) -> some View {
+        Image(systemName: provider == .claude ? "sparkle" : "chevron.left.forwardslash.chevron.right")
+            .font(.system(size: provider == .claude ? 12 : 9, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(width: 23, height: 23)
+            .background(RoundedRectangle(cornerRadius: 6).fill(provider == .claude
+                ? Color(red: 0.85, green: 0.44, blue: 0.33)
+                : Color(red: 0.34, green: 0.63, blue: 0.62)))
+            .accessibilityHidden(true)
     }
 
     private var footer: some View {
