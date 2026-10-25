@@ -19,7 +19,11 @@ enum Backup {
     static func restore(from backup: URL, into support: URL, now: Date = Date()) throws -> URL {
         let manager = FileManager.default
         let present = files.filter { manager.fileExists(atPath: backup.appendingPathComponent($0).path) }
-        let aside = try moveAside(present, in: support, label: "before-restore", now: now)
+        // An older backup has no outdoor selection. Clear only that newer file so its ID cannot
+        // attach to a different restored household; keep the normal partial-backup semantics.
+        let desktop = DataFiles.inDirectory(support).desktopCat.url.lastPathComponent
+        let moved = present.contains(desktop) ? present : present + [desktop]
+        let aside = try moveAside(moved, in: support, label: "before-restore", now: now)
         for name in present {
             try manager.copyItem(at: backup.appendingPathComponent(name), to: support.appendingPathComponent(name))
         }

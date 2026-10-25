@@ -7,6 +7,7 @@ struct MyCatsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var store = StoreModel.shared
     @ObservedObject private var bonds = CatBondModel.shared
+    @ObservedObject private var desktop = DesktopCatModel.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
     @StateObject private var notice = Notice()
     @Environment(\.locale) private var locale
@@ -33,7 +34,7 @@ struct MyCatsView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         backgrounds
                         section(title: "Room \(household.roomResidents.count)/\(CatHousehold.roomCapacity)",
-                                hint: swapping == nil ? "" : "Tap the cat to swap out",
+                                hint: swapping == nil ? "Right-click a room cat to take it to desktop" : "Tap the cat to swap out",
                                 cats: household.roomResidentsByEntry, inRoom: true)
                         if let swapping {
                             swapBanner(for: swapping)
@@ -191,6 +192,10 @@ struct MyCatsView: View {
                 Text(CatNames.display(cat, in: store.household).text)
                     .font(.system(size: 10, weight: .bold, design: .rounded))
                     .lineLimit(1)
+                if desktop.selection.catID == cat.id {
+                    Text("On desktop").font(.system(size: 8, weight: .bold, design: .rounded))
+                        .foregroundStyle(theme.accent.swiftUI)
+                }
                 HStack(spacing: 4) {
                     Text("Lv.\(bonds.level(of: cat.id))")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
@@ -207,6 +212,13 @@ struct MyCatsView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
+            if cat.inRoom {
+                if desktop.selection.catID == cat.id {
+                    Button("Return to notch") { desktop.select(nil) }
+                } else {
+                    Button("Take to desktop") { desktop.select(cat.id) }
+                }
+            }
             if let price = store.catalog?.treatPrice, bonds.level(of: cat.id) < CatBondRules.maxLevel {
                 let priceText = AppLanguage.shared.string(StoreFormat.churu(price))
                 Button("Give churu · \(priceText)") { Task { await giveTreat(cat) } }

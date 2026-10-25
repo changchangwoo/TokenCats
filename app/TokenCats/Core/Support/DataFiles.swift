@@ -12,7 +12,7 @@ struct DataFiles {
     static var userDataNames: [String] {
         let files = DataFiles(directory: URL(fileURLWithPath: "/"))
         return [files.cats.url, files.churu.url, files.inventory.url, files.uiDisplay.url, files.profileSync.url,
-                files.bonds.url]
+                files.bonds.url, files.desktopCat.url]
             .map(\.lastPathComponent)
     }
 
@@ -28,6 +28,8 @@ struct DataFiles {
     var profileSync: JSONFile<ProfileSyncState> { file("profile-sync.json") }
     /// Every cat's bond level progress.
     var bonds: JSONFile<CatBondBook> { file("bonds.json") }
+    /// Which room cat sits on the desktop and the owner's sound/position choices.
+    var desktopCat: JSONFile<DesktopCatSelection> { file("desktop-cat.json") }
     /// The GitHub App token from the device flow. Never part of a backup.
     var githubToken: SecretFile<UserToken> { SecretFile(url: directory.appendingPathComponent("github-token.json")) }
     /// Day totals from the agents' logs, so the year graph does not rescan every time.

@@ -30,20 +30,29 @@ final class CatBondModel: ObservableObject {
     }
 
     /// Starts the presence clock. Called once at launch. A main-actor task loop like `HomeView`'s refresh loop,
-    /// so there is no `Timer` closure to make `Sendable`.
+/// so there is no `Timer` closure to make `Sendable`.
     func start() {
         guard presenceLoop == nil else { return }
         presenceLoop = Task { [weak self] in
+            guard let self else { return }
+            let service = self.service
+            self.publish(await ChuruModel.shared.perform { service.pauseAllPresence() })
             while !Task.isCancelled {
-                await self?.accruePresence()
+                await self.accruePresence()
                 try? await Task.sleep(for: .seconds(Self.presenceInterval))
             }
         }
     }
 
-    /// Credits the cats in the room for the time since their last tick.
+    func pausePresence(for id: String?) {
+        guard let id else { return }
+        let service = service
+        Task { publish(await ChuruModel.shared.perform { service.pausePresence(for: id) }) }
+    }
+
+    /// Only the visible outdoor cat earns passive bond.
     func accruePresence(now: Date = Date()) async {
-        let ids = StoreModel.shared.household.roomResidents.map(\.id)
+        let ids = DesktopCatModel.shared.visibleCatID.map { [$0] } ?? []
         let service = service
         publish(await ChuruModel.shared.perform { service.accruePresence(for: ids, now: now) })
     }

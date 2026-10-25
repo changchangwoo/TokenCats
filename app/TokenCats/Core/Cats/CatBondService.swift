@@ -25,6 +25,12 @@ final class CatBondService: @unchecked Sendable {
     @discardableResult
     func forget(_ id: String) -> CatBondBook { change { $0.forget(id) } }
 
+    @discardableResult
+    func pausePresence(for id: String) -> CatBondBook { change { $0.pausePresence(for: id) } }
+
+    @discardableResult
+    func pauseAllPresence() -> CatBondBook { change { $0.pauseAllPresence() } }
+
     /// Applies a change and saves it. An unchanged book writes nothing; a failed save keeps the old book.
     private func change(_ edit: (inout CatBondBook) -> Void) -> CatBondBook {
         var next = book
