@@ -8,6 +8,7 @@ struct SessionJumpTarget: Codable, Equatable, Sendable {
         case terminal(String)
         case iterm2(String)
         case wezterm(String)
+        case unsupported
     }
 
     struct Tmux: Codable, Equatable, Sendable {
@@ -17,6 +18,20 @@ struct SessionJumpTarget: Codable, Equatable, Sendable {
 
     let host: Host
     let tmux: Tmux?
+
+    private enum CodingKeys: String, CodingKey { case host, tmux }
+
+    /// A newer or removed terminal adapter must not make the entire saved session unreadable.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        host = (try? container.decode(Host.self, forKey: .host)) ?? .unsupported
+        tmux = try container.decodeIfPresent(Tmux.self, forKey: .tmux)
+    }
+
+    init(host: Host, tmux: Tmux?) {
+        self.host = host
+        self.tmux = tmux
+    }
 
     static func detect(environment: [String: String], tty: String?) -> Self? {
         func value(_ key: String) -> String? {
