@@ -21,6 +21,7 @@ final class AgentHub: ObservableObject {
     @Published private(set) var openAIStatus: ServiceStatus?
     @Published private(set) var openAIIncidentNotice: ServiceStatus?
     @Published private(set) var claudeRequestFailed = false
+    @Published private(set) var desktopCompletion: DesktopCatReaction?
 
     private let storage: DataFiles
     private let now: () -> Date
@@ -157,12 +158,17 @@ final class AgentHub: ObservableObject {
     }
 
     private func apply(_ envelope: HookEnvelope, agent: AgentIdentity?) {
-        book.apply(envelope, agent: agent)
         let id = "\(envelope.provider.rawValue):\(envelope.sessionId)"
+        if let latest = book.sessions[id], envelope.ts < latest.lastEventAt { return }
+        let previousState = book.sessions[id]?.state
+        book.apply(envelope, agent: agent)
+        if let reaction = DesktopCatReaction.forEvent(envelope, previous: previousState) {
+            desktopCompletion = reaction
+        }
         if let session = book.sessions[id] {
             switch envelope.event {
             case "Stop":
-                recordResult(session, .success)
+                if previousState != .turnDone { recordResult(session, .success) }
                 if envelope.provider == .claude {
                     claudeRequestFailed = false
                     pendingFailureKind = nil

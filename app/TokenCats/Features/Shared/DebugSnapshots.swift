@@ -7,6 +7,17 @@ import SwiftUI
 enum DebugSnapshots {
     static func runIfRequested() {
         guard let dir = ProcessInfo.processInfo.environment["NC_SNAPSHOT_DIR"] else { return }
+        if ProcessInfo.processInfo.environment["NC_SNAPSHOT_DESKTOP_TRAY"] != nil {
+            Task { @MainActor in
+                let count = AgentHub.shared.sessions.count + AgentHub.shared.results.count
+                let height = DesktopSessionTray.preferredHeight(rowCount: count)
+                await drawInWindow(DesktopSessionTray(onDismiss: {}),
+                                   size: CGSize(width: 330, height: height),
+                                   to: URL(fileURLWithPath: dir).appendingPathComponent("desktop-tray.png"))
+                NSApp.terminate(nil)
+            }
+            return
+        }
         // With NC_SNAPSHOT_CARDS=1, writes the profile card once per background instead of the screens.
         if ProcessInfo.processInfo.environment["NC_SNAPSHOT_CARDS"] != nil {
             Task { @MainActor in
