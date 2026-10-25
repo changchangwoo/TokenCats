@@ -11,6 +11,7 @@ struct RecentResult: Codable, Equatable, Identifiable, Sendable {
     var title: String
     var folder: String
     var orcaTerminal: String?
+    var jumpTarget: SessionJumpTarget? = nil
     var endedAt: Date
     var outcome: ResultOutcome
     var seen: Bool
@@ -32,7 +33,8 @@ struct RecentResults: Codable, Equatable {
         let result = RecentResult(
             provider: session.provider, sessionId: session.sessionId,
             title: session.terminalTitle ?? session.folderName, folder: session.folderName,
-            orcaTerminal: session.orcaTerminal, endedAt: date, outcome: outcome, seen: false)
+            orcaTerminal: session.orcaTerminal, jumpTarget: session.jumpTarget,
+            endedAt: date, outcome: outcome, seen: false)
         items.insert(result, at: 0)
         if items.count > Self.maxCount { items.removeLast(items.count - Self.maxCount) }
     }

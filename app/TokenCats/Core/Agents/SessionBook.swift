@@ -21,6 +21,13 @@ struct SessionBook {
         let previousState = session.state
         if !e.cwd.isEmpty { session.cwd = e.cwd }
         if let terminal = e.orcaTerminal { session.orcaTerminal = terminal }
+        var terminalEnvironment = e.terminalEnvironment ?? [:]
+        if terminalEnvironment["ORCA_TERMINAL_HANDLE"] == nil, let orca = e.orcaTerminal {
+            terminalEnvironment["ORCA_TERMINAL_HANDLE"] = orca
+        }
+        if let target = SessionJumpTarget.detect(environment: terminalEnvironment, tty: agent?.tty) {
+            session.jumpTarget = target
+        }
         if session.agent == nil { session.agent = agent }
         session.lastEventAt = e.ts
 
@@ -65,6 +72,7 @@ struct SessionBook {
             stateSince: r.lastActivity ?? now)
         session.terminalTitle = r.terminalTitle
         session.branch = r.branch
+        session.jumpTarget = r.jumpTarget
         sessions[r.id] = session
     }
 

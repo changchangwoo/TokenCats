@@ -8,6 +8,7 @@ struct SessionSnapshot: Codable, Equatable, Sendable {
     let agentPid: Int32
     let agentStartedAt: String
     let orcaTerminal: String?
+    var jumpTarget: SessionJumpTarget? = nil
     let terminalTitle: String?
     let branch: String?
     /// Missing in files saved by older builds.
@@ -23,6 +24,7 @@ struct SessionSnapshot: Codable, Equatable, Sendable {
         agentPid = agent.pid
         agentStartedAt = agent.startedAt
         orcaTerminal = session.orcaTerminal
+        jumpTarget = session.jumpTarget
         terminalTitle = session.terminalTitle
         branch = session.branch
         lastEventAt = session.lastEventAt

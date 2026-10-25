@@ -20,6 +20,10 @@ SOCKET_PATH = os.environ.get("TOKENCATS_SOCKET") or next(
 )
 FIRE_AND_FORGET_TIMEOUT = 0.3
 SUMMARY_KEYS = ("command", "file_path", "path", "pattern", "url", "description")
+TERMINAL_KEYS = (
+    "ORCA_TERMINAL_HANDLE", "CMUX_WORKSPACE_ID", "CMUX_SURFACE_ID", "ITERM_SESSION_ID",
+    "WEZTERM_PANE", "TMUX", "TMUX_PANE", "TERM_PROGRAM",
+)
 
 
 def summarize(tool_input):
@@ -61,6 +65,7 @@ def main():
         "tool": data.get("tool_name"),
         "tool_summary": summarize(data.get("tool_input")),
         "orca_terminal": os.environ.get("ORCA_TERMINAL_HANDLE"),
+        "terminal_target": {key: os.environ[key] for key in TERMINAL_KEYS if os.environ.get(key)},
         "ts": time.time(),
         "hook_ppid": os.getppid(),
         "failure_kind": data.get("error") if event == "StopFailure" else None,
