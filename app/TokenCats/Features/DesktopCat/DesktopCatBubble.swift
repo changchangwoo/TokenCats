@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The speech bubble over the desktop cat: a limit warning it says by itself, or today's usage on hover.
+/// The speech bubble over the desktop cat: session news and limit warnings it says by itself, and today's usage
+/// on hover.
 struct DesktopCatBubble: View {
     @ObservedObject private var usage = DesktopCatUsageModel.shared
     @ObservedObject private var churu = ChuruModel.shared
@@ -13,12 +14,12 @@ struct DesktopCatBubble: View {
     var body: some View {
         VStack(spacing: 3) {
             if let event = usage.event {
-                switch event.badge {
+                switch event.news {
                 case .needsApproval:
                     line(icon: "questionmark.circle.fill", color: .orange, text: Text("\(event.title) needs you"))
                 case .error:
                     line(icon: "exclamationmark.circle.fill", color: .red, text: Text("\(event.title) hit an error"))
-                case .done, .working:
+                case .done:
                     line(icon: "checkmark.circle.fill", color: Color(red: 0.30, green: 0.69, blue: 0.42),
                          text: Text("\(event.title) is done"))
                 }

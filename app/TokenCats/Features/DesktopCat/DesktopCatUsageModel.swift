@@ -1,7 +1,8 @@
 import Combine
 import Foundation
 
-/// Today's tokens and the limit warning for the desktop cat. Reads only while the cat is out.
+/// What the bubble over the desktop cat says: session news, the limit warning, and today's tokens on hover.
+/// Reads only while the cat is out.
 @MainActor
 final class DesktopCatUsageModel: ObservableObject {
     static let shared = DesktopCatUsageModel()
@@ -10,27 +11,18 @@ final class DesktopCatUsageModel: ObservableObject {
     /// The same warning while the cat is saying it unprompted.
     @Published private(set) var spokenAlert: DesktopLimitAlert?
     @Published var hovering = false
+    private var gate = DesktopLimitAlertGate()
+    private var timer: Timer?
+    private var speakTask: Task<Void, Never>?
+    private var lastTokenRefresh = Date.distantPast
     /// What just happened and where, said for a few seconds: "TokenCats is done".
     @Published private(set) var event: Event?
     private var eventTask: Task<Void, Never>?
 
     struct Event: Equatable {
-        let badge: DesktopCatBadge
+        let news: DesktopCatNews
         let title: String
     }
-
-    func announce(_ badge: DesktopCatBadge, title: String) {
-        eventTask?.cancel()
-        event = Event(badge: badge, title: title.count > 26 ? String(title.prefix(25)) + "…" : title)
-        eventTask = Task {
-            try? await Task.sleep(for: .seconds(4))
-            if !Task.isCancelled { event = nil }
-        }
-    }
-    private var gate = DesktopLimitAlertGate()
-    private var timer: Timer?
-    private var speakTask: Task<Void, Never>?
-    private var lastTokenRefresh = Date.distantPast
 
     private init() {}
 
@@ -71,6 +63,15 @@ final class DesktopCatUsageModel: ObservableObject {
                                                  hiddenProviderIDs: hidden, now: Date())
             if next != alert { alert = next }
             if let next, gate.shouldAnnounce(next) { speak(next) }
+        }
+    }
+
+    func announce(_ news: DesktopCatNews, title: String) {
+        eventTask?.cancel()
+        event = Event(news: news, title: title.count > 26 ? String(title.prefix(25)) + "…" : title)
+        eventTask = Task {
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { event = nil }
         }
     }
 

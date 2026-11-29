@@ -3,6 +3,8 @@ import Foundation
 
 /// Executes a previously captured, exact terminal address. UI never guesses from a folder name.
 enum SessionJumper {
+    private static let orcaCLICandidates = ["/usr/local/bin/orca", "/opt/homebrew/bin/orca"]
+
     static func capability(for target: SessionJumpTarget?) async -> SessionJumpCapability {
         guard let target else { return .unavailable(.missingTarget) }
         if case .cmux = target.host {
@@ -90,7 +92,7 @@ enum SessionJumper {
             return await Task.detached {
                 let executable: String?
                 switch name {
-                case "orca": executable = TerminalJumper.cliCandidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) })
+                case "orca": executable = orcaCLICandidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) })
                 case "cmux": executable = cmuxExecutable()
                 case "wezterm": executable = ["/opt/homebrew/bin/wezterm", "/usr/local/bin/wezterm", "/Applications/WezTerm.app/Contents/MacOS/wezterm"].first(where: { FileManager.default.isExecutableFile(atPath: $0) })
                 default: executable = nil

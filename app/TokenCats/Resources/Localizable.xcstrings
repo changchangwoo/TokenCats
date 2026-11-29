@@ -4450,17 +4450,6 @@
         }
       }
     },
-    "Return cat to notch": {
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "고양이를 노치로 돌려보내기"
-          }
-        }
-      }
-    },
     "Return to notch": {
       "extractionState": "manual",
       "localizations": {

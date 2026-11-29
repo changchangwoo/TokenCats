@@ -15,7 +15,7 @@ struct DesktopCatView: View {
     @State private var lastHeartAt = Date.distantPast
     @State private var hearts: [UUID] = []
 
-    /// Room around the art for the badge; the panel is the art plus this.
+    /// Room around the art for the hearts; the panel is the art plus this.
     static let margin: CGFloat = 16
     private var side: CGFloat { model.selection.catSize }
 
@@ -71,16 +71,15 @@ struct DesktopCatView: View {
         Set(hub.results.filter { !$0.seen && $0.outcome == .error }.map(\.id))
     }
 
-    /// Working says nothing. Needing approval is the one state that waits on the user, so it stays and bobs.
     private var awaitingApproval: Set<String> {
         Set(hub.sessions.filter { $0.state == .needsApproval }.map(\.id))
     }
 
     /// States are said in the text bubble above the cat, with the session's name; nothing is drawn on the cat.
-    private func say(_ badge: DesktopCatBadge, about id: String) {
+    private func say(_ news: DesktopCatNews, about id: String) {
         let title = hub.sessions.first { $0.id == id }.map { $0.terminalTitle ?? $0.folderName }
             ?? hub.results.first { $0.id == id }?.title
-        if let title { DesktopCatUsageModel.shared.announce(badge, title: title) }
+        if let title { DesktopCatUsageModel.shared.announce(news, title: title) }
     }
 
     // MARK: Animation
