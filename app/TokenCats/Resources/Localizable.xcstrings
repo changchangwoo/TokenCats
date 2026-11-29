@@ -1194,6 +1194,17 @@
         }
       }
     },
+    "Cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고양이"
+          }
+        }
+      }
+    },
     "Cat bond levels": {
       "extractionState": "manual",
       "localizations": {
@@ -1205,17 +1216,6 @@
         }
       }
     },
-    "Cat opacity": {
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "고양이 투명도"
-          }
-        }
-      }
-    },
     "Cat room": {
       "extractionState": "manual",
       "localizations": {
@@ -1223,6 +1223,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 방"
+          }
+        }
+      }
+    },
+    "Cat settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고양이 설정"
           }
         }
       }
@@ -3566,6 +3577,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 갱신할 때만"
+          }
+        }
+      }
+    },
+    "Opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투명도"
           }
         }
       }

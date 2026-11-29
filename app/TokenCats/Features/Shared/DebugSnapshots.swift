@@ -44,6 +44,9 @@ enum DebugSnapshots {
                 if DesktopCatModel.shared.cat == nil {
                     DesktopCatModel.shared.select(StoreModel.shared.household.roomResidents.first?.id)
                 }
+                await drawInWindow(DesktopSessionTray(startInSettings: true, onDismiss: {}),
+                                   size: CGSize(width: 330, height: height),
+                                   to: out.appendingPathComponent("desktop-settings-\(scenario).png"))
                 DesktopCatUsageModel.shared.hovering = true
                 let side = DesktopCatModel.shared.selection.catSize + DesktopCatView.margin
                 await drawInWindow(

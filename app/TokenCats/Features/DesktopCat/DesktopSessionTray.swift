@@ -10,7 +10,14 @@ struct DesktopSessionTray: View {
     @ObservedObject private var display = UIDisplayModel.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
     @State private var notice: LocalizedStringResource?
+    /// The cat's own settings, shown in place of the status.
+    @State private var showingSettings: Bool
     let onDismiss: () -> Void
+
+    init(startInSettings: Bool = false, onDismiss: @escaping () -> Void) {
+        _showingSettings = State(initialValue: startInSettings)
+        self.onDismiss = onDismiss
+    }
 
     private var theme: RoomTheme { store.theme(id: backgroundID) }
     private var rows: [DesktopSessionRow] {
@@ -20,6 +27,23 @@ struct DesktopSessionTray: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
+            if showingSettings {
+                settings.padding(.top, 12)
+                Spacer(minLength: 0)
+            } else {
+                status
+            }
+        }
+        .padding(14)
+        .frame(width: 330, height: trayHeight, alignment: .topLeading)
+        .foregroundStyle(theme.ink.swiftUI)
+        .background(RoundedRectangle(cornerRadius: 16).fill(theme.panel.swiftUI))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(theme.panelHighlight.swiftUI, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    @ViewBuilder private var status: some View {
+        Group {
             usage.padding(.top, 10)
             if rows.isEmpty {
                 emptyState.padding(.vertical, 18)
@@ -45,19 +69,13 @@ struct DesktopSessionTray: View {
             }
             footer
         }
-        .padding(14)
-        .frame(width: 330, height: trayHeight, alignment: .topLeading)
-        .foregroundStyle(theme.ink.swiftUI)
-        .background(RoundedRectangle(cornerRadius: 16).fill(theme.panel.swiftUI))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(theme.panelHighlight.swiftUI, lineWidth: 1))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private var hasStatus: Bool { hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0 }
     private var trayHeight: CGFloat { Self.preferredHeight(rowCount: rows.count, hasStatus: hasStatus) }
 
     static func preferredHeight(rowCount: Int, hasStatus: Bool) -> CGFloat {
-        usageHeight + 26 + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(124 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
+        usageHeight + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(124 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
     }
 
     /// Today's line and one line per provider, on a card.
@@ -120,10 +138,21 @@ struct DesktopSessionTray: View {
 
     private var header: some View {
         HStack(spacing: 7) {
-            Image(systemName: "pawprint.fill")
-                .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(theme.accent.swiftUI)
-            Text("Agent sessions")
+            if showingSettings {
+                Button { showingSettings = false } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 11, weight: .bold))
+                        .frame(width: 24, height: 24)
+                        .background(Circle().fill(theme.surface.swiftUI))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Back")
+            } else {
+                Image(systemName: "pawprint.fill")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(theme.accent.swiftUI)
+            }
+            Text(showingSettings ? "Cat settings" : "Agent sessions")
                 .font(.system(size: 15, weight: .heavy, design: .rounded))
             Spacer()
             Button(action: onDismiss) {
@@ -210,38 +239,85 @@ struct DesktopSessionTray: View {
             .accessibilityHidden(true)
     }
 
+    /// The status page ends with one way into the cat's settings; the controls themselves live there.
     private var footer: some View {
         VStack(spacing: 9) {
             Rectangle().fill(theme.panelHighlight.swiftUI).frame(height: 1)
-            HStack(spacing: 8) {
-                Text("Cat opacity").font(.system(size: 10, weight: .semibold, design: .rounded))
-                Slider(value: Binding(get: { model.selection.catOpacity }, set: { model.setOpacity($0) }),
-                       in: DesktopCatSelection.opacityRange) { editing in
-                    if !editing { model.saveOpacity() }
-                }
-                .controlSize(.mini)
-                .tint(theme.accent.swiftUI)
-                Text(verbatim: "\(Int((model.selection.catOpacity * 100).rounded()))%")
-                    .font(.system(size: 10, weight: .bold, design: .rounded)).monospacedDigit()
-                    .frame(width: 34, alignment: .trailing)
-            }
             HStack {
-                Toggle("Meow on completion", isOn: Binding(get: { model.selection.soundEnabled },
-                                                           set: { model.setSound($0) }))
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
                 Spacer()
-                Button {
-                    model.select(nil)
-                    onDismiss()
-                } label: {
-                    Label("Return to notch", systemImage: "arrow.uturn.backward")
+                Button { showingSettings = true } label: {
+                    Label("Cat settings", systemImage: "gearshape.fill")
                         .font(.system(size: 10, weight: .bold, design: .rounded))
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(theme.accent.swiftUI)
             }
         }
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            settingRow("Cat") {
+                Picker("Cat", selection: Binding(get: { model.selection.catID ?? "" },
+                                                 set: { if !$0.isEmpty { model.select($0) } })) {
+                    ForEach(store.household.roomResidentsByEntry, id: \.id) { cat in
+                        Text(CatNames.display(cat, in: store.household).text).tag(cat.id)
+                    }
+                }
+                .labelsHidden()
+                .controlSize(.small)
+                .fixedSize()
+            }
+            settingRow("Size") {
+                Picker("Size", selection: Binding(get: { model.selection.catSize }, set: { model.setSize($0) })) {
+                    ForEach(DesktopCatSelection.sizes, id: \.self) { size in
+                        Text(verbatim: "\(Int(size)) px").tag(size)
+                    }
+                }
+                .labelsHidden()
+                .controlSize(.small)
+                .fixedSize()
+            }
+            settingRow("Opacity") {
+                Slider(value: Binding(get: { model.selection.catOpacity }, set: { model.setOpacity($0) }),
+                       in: DesktopCatSelection.opacityRange) { editing in
+                    if !editing { model.saveOpacity() }
+                }
+                .controlSize(.mini)
+                .tint(theme.accent.swiftUI)
+                .frame(maxWidth: 150)
+                Text(verbatim: "\(Int((model.selection.catOpacity * 100).rounded()))%")
+                    .font(.system(size: 10, weight: .bold, design: .rounded)).monospacedDigit()
+                    .frame(width: 34, alignment: .trailing)
+            }
+            settingRow("Meow on completion") {
+                Toggle("Meow on completion", isOn: Binding(get: { model.selection.soundEnabled },
+                                                           set: { model.setSound($0) }))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.mini)
+            }
+            Rectangle().fill(theme.panelHighlight.swiftUI).frame(height: 1)
+            Button {
+                model.select(nil)
+                onDismiss()
+            } label: {
+                Label("Return to notch", systemImage: "arrow.uturn.backward")
+                    .font(.system(size: 10, weight: .bold, design: .rounded))
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(theme.accent.swiftUI)
+        }
+    }
+
+    private func settingRow<Control: View>(_ title: LocalizedStringResource,
+                                           @ViewBuilder control: () -> Control) -> some View {
+        HStack(spacing: 8) {
+            Text(title).font(.system(size: 10, weight: .semibold, design: .rounded))
+            Spacer(minLength: 6)
+            control()
+        }
+        .frame(height: 22)
     }
 
     private func label(_ status: DesktopSessionRow.Status) -> LocalizedStringResource {

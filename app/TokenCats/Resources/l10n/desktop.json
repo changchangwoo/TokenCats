@@ -26,5 +26,8 @@
   "Desktop cat": "데스크탑 고양이",
   "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량이, 우클릭하면 크기 같은 메뉴가 나와요.",
   "None": "없음",
-  "Cat opacity": "고양이 투명도"
+  "Cat settings": "고양이 설정",
+  "Cat": "고양이",
+  "Back": "뒤로",
+  "Opacity": "투명도"
 }
