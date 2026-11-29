@@ -48,7 +48,7 @@ enum DebugSnapshots {
                 await drawInWindow(
                     VStack(spacing: 0) {
                         DesktopCatBubble()
-                        DesktopCatView(onTap: {}, onDrag: { _ in }, onDragEnd: {})
+                        DesktopCatView(onTap: {}, onDragTo: { _ in }, onDragEnd: {})
                     }.background(Color.gray.opacity(0.35)),
                     size: CGSize(width: DesktopCatBubble.size.width, height: DesktopCatBubble.size.height + side),
                     to: out.appendingPathComponent("desktop-cat-\(scenario).png"))

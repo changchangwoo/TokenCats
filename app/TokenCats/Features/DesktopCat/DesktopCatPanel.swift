@@ -63,7 +63,7 @@ final class DesktopCatPanel {
         catPanel.setContentSize(panelSize)
         catPanel.contentView = NSHostingView(rootView: DesktopCatView(
             onTap: { [weak self] in self?.toggleTray() },
-            onDrag: { [weak self] delta in self?.drag(by: delta) },
+            onDragTo: { [weak self] origin in self?.move(to: origin) },
             onDragEnd: { [weak self] in self?.savePosition() }).localized())
         if let x = model.selection.x, let y = model.selection.y {
             catPanel.setFrameOrigin(clamped(NSPoint(x: x, y: y), size: catPanel.frame.size))
@@ -132,6 +132,8 @@ final class DesktopCatPanel {
         if let trayPanel, trayPanel.isVisible { trayPanel.orderOut(nil); return }
         DesktopCatUsageModel.shared.refreshTokens()
         DesktopCatUsageModel.shared.refreshLimits()
+        // Opening the list is looking at it: finished and failed marks clear, the rows stay.
+        for result in AgentHub.shared.results where !result.seen { AgentHub.shared.markSeen(result.id) }
         let hub = AgentHub.shared
         let count = hub.sessions.count + hub.results.filter { result in
             !hub.sessions.contains(where: { $0.id == result.id })
@@ -150,11 +152,9 @@ final class DesktopCatPanel {
         trayPanel.orderFrontRegardless()
     }
 
-    private func drag(by delta: CGSize) {
+    private func move(to origin: NSPoint) {
         guard let catPanel else { return }
-        let origin = catPanel.frame.origin
-        let point = clamped(NSPoint(x: origin.x + delta.width, y: origin.y - delta.height), size: catPanel.frame.size)
-        catPanel.setFrameOrigin(point)
+        catPanel.setFrameOrigin(clamped(origin, size: catPanel.frame.size))
         trayPanel?.orderOut(nil)
         placeBubble()
     }

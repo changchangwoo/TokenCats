@@ -4,12 +4,16 @@ struct DesktopCatView: View {
     @ObservedObject private var model = DesktopCatModel.shared
     @ObservedObject private var hub = AgentHub.shared
     let onTap: () -> Void
-    let onDrag: (CGSize) -> Void
+    let onDragTo: (NSPoint) -> Void
     let onDragEnd: () -> Void
+    @State private var clip = "idle"
     @State private var frame = 0
-    @State private var grooming = false
-    @State private var lastDrag: CGSize = .zero
-    @State private var groomTask: Task<Void, Never>?
+    @State private var animation: Task<Void, Never>?
+    @State private var idleLife: Task<Void, Never>?
+    @State private var petUntil = Date.distantPast
+    @State private var stroked: CGFloat = 0
+    @State private var lastHeartAt = Date.distantPast
+    @State private var hearts: [UUID] = []
 
     /// Room around the art for the badge; the panel is the art plus this.
     static let margin: CGFloat = 16
@@ -19,69 +23,178 @@ struct DesktopCatView: View {
     }
 
     var body: some View {
-        Button(action: onTap) {
-            ZStack(alignment: .topTrailing) {
-                if let cat = model.cat,
-                   let art = CatSprites.shared.frame(clip: grooming ? "groom" : "idle", index: frame, coat: cat.coat) {
-                    Image(decorative: art, scale: 1)
-                        .resizable()
-                        .interpolation(.none)
-                        .frame(width: side, height: side)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-                if let badge { DesktopCatBadgeMark(badge: badge) }
+        ZStack(alignment: .topTrailing) {
+            if let cat = model.cat, let art = CatSprites.shared.frame(clip: clip, index: frame, coat: cat.coat) {
+                Image(decorative: art, scale: 1)
+                    .resizable()
+                    .interpolation(.none)
+                    .frame(width: side, height: side)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(width: side + Self.margin, height: side + Self.margin)
-            .contentShape(Rectangle())
+            ForEach(hearts, id: \.self) { id in
+                DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            }
+            if let badge { DesktopCatBadgeMark(badge: badge) }
+            DesktopCatSurface(onClick: onTap, onDragTo: onDragTo, onDragEnd: onDragEnd,
+                              onHover: { hovering in
+                                  DesktopCatUsageModel.shared.hovering = hovering
+                                  if hovering { DesktopCatUsageModel.shared.refreshTokens() } else { stroked = 0 }
+                              },
+                              onStroke: stroke, menu: makeMenu)
         }
-        .buttonStyle(.plain)
+        .frame(width: side + Self.margin, height: side + Self.margin)
+        .accessibilityElement()
         .accessibilityLabel("Open sessions and usage")
-        .contextMenu { menu }
-        .onHover { hovering in
-            DesktopCatUsageModel.shared.hovering = hovering
-            if hovering { DesktopCatUsageModel.shared.refreshTokens() }
-        }
-        .simultaneousGesture(DragGesture(minimumDistance: 6)
-            .onChanged { value in
-                onDrag(CGSize(width: value.translation.width - lastDrag.width,
-                              height: value.translation.height - lastDrag.height))
-                lastDrag = value.translation
-            }
-            .onEnded { _ in lastDrag = .zero; onDragEnd() })
+        .accessibilityAddTraits(.isButton)
         .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { _ in
             guard model.visibleCatID != nil else { return }
-            groomTask?.cancel()
-            groomTask = Task { @MainActor in
-                grooming = true
-                for index in 0..<10 {
-                    if Task.isCancelled { break }
-                    frame = index
-                    try? await Task.sleep(for: .milliseconds(125))
-                }
-                if !Task.isCancelled {
-                    grooming = false
-                    frame = 0
-                }
-            }
+            groom()
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
         }
-        .onDisappear { groomTask?.cancel() }
+        .onAppear(perform: startIdleLife)
+        .onDisappear {
+            animation?.cancel()
+            idleLife?.cancel()
+        }
     }
 
-    @ViewBuilder private var menu: some View {
-        Button("Sessions and usage", action: onTap)
-        Menu("Size") {
-            ForEach(DesktopCatSelection.sizes, id: \.self) { size in
-                Toggle(isOn: Binding(get: { model.selection.catSize == size },
-                                     set: { if $0 { model.setSize(size) } })) {
-                    Text(verbatim: "\(Int(size)) px")
-                }
+    // MARK: Animation
+
+    private func groom() {
+        guard let coat = model.cat?.coat else { return }
+        let count = max(1, CatSprites.shared.clipLength("groom", coat: coat))
+        animation?.cancel()
+        animation = Task { @MainActor in
+            clip = "groom"
+            for index in 0..<count {
+                if Task.isCancelled { return }
+                frame = index
+                try? await Task.sleep(for: .milliseconds(125))
+            }
+            if !Task.isCancelled { rest() }
+        }
+    }
+
+    private func rest() {
+        clip = "idle"
+        frame = 0
+        animation = nil
+    }
+
+    /// Grooms by itself now and then, so the cat is not a still picture between agent events.
+    private func startIdleLife() {
+        idleLife?.cancel()
+        idleLife = Task { @MainActor in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(Double.random(in: 20...45)))
+                if !Task.isCancelled, animation == nil, model.visibleCatID != nil { groom() }
             }
         }
-        Toggle("Meow on completion", isOn: Binding(get: { model.selection.soundEnabled },
-                                                   set: { model.setSound($0) }))
-        Divider()
-        Button("Return to notch") { model.select(nil) }
+    }
+
+    // MARK: Petting
+
+    /// Stroking is pointer travel over the cat. It takes a little travel to start, so crossing the cat on the
+    /// way elsewhere does nothing; a heart floats once per `CatHeartInteraction.cooldown`, as in the room.
+    private func stroke(_ distance: CGFloat) {
+        guard let id = model.cat?.id else { return }
+        stroked += distance
+        guard stroked > 40 else { return }
+        let now = Date()
+        let wasPetting = now < petUntil
+        petUntil = now.addingTimeInterval(0.7)
+        if !wasPetting { startPetPose() }
+        if now.timeIntervalSince(lastHeartAt) >= CatHeartInteraction.cooldown {
+            lastHeartAt = now
+            hearts.append(UUID())
+            CatBondModel.shared.pet(id)
+            Task { await ChuruModel.shared.record(.pet) }
+        }
+    }
+
+    private func startPetPose() {
+        animation?.cancel()
+        animation = Task { @MainActor in
+            clip = "pet"
+            var index = 0
+            while !Task.isCancelled, Date() < petUntil {
+                frame = index
+                index += 1
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+            if !Task.isCancelled {
+                stroked = 0
+                rest()
+            }
+        }
+    }
+
+    // MARK: Menu
+
+    private func makeMenu() -> NSMenu {
+        let language = AppLanguage.shared
+        let menu = NSMenu()
+        menu.addItem(ClosureMenuItem(language.string("Sessions and usage"), handler: onTap))
+        if let cat = model.cat, let price = StoreModel.shared.catalog?.treatPrice,
+           CatBondModel.shared.level(of: cat.id) < CatBondRules.maxLevel {
+            let priceText = language.string(StoreFormat.churu(price))
+            menu.addItem(ClosureMenuItem(language.string("Give churu · \(priceText)")) {
+                Task { @MainActor in
+                    if case .treated = await StoreModel.shared.purchase(.treat(catID: cat.id)) {
+                        for delay in [0.0, 0.25, 0.5] {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { hearts.append(UUID()) }
+                        }
+                    } else {
+                        NSSound.beep()
+                    }
+                }
+            })
+        }
+        let sizes = NSMenu()
+        for size in DesktopCatSelection.sizes {
+            sizes.addItem(ClosureMenuItem("\(Int(size)) px", checked: model.selection.catSize == size) {
+                model.setSize(size)
+            })
+        }
+        let sizeItem = NSMenuItem(title: language.string("Size"), action: nil, keyEquivalent: "")
+        sizeItem.submenu = sizes
+        menu.addItem(sizeItem)
+        menu.addItem(ClosureMenuItem(language.string("Meow on completion"), checked: model.selection.soundEnabled) {
+            model.setSound(!model.selection.soundEnabled)
+        })
+        menu.addItem(.separator())
+        menu.addItem(ClosureMenuItem(language.string("Return to notch")) { model.select(nil) })
+        return menu
+    }
+}
+
+/// The room's pixel heart, rising and fading once.
+private struct DesktopCatHeart: View {
+    let scale: CGFloat
+    let onDone: () -> Void
+    @State private var risen = false
+    private static let rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
+
+    var body: some View {
+        Canvas { graphics, _ in
+            let pixel = 2 * scale
+            var pixels = Path()
+            for (row, line) in Self.rows.enumerated() {
+                for (column, mark) in line.enumerated() where mark == "X" {
+                    pixels.addRect(CGRect(x: CGFloat(column) * pixel, y: CGFloat(row) * pixel, width: pixel, height: pixel))
+                }
+            }
+            graphics.fill(pixels, with: .color(Color(red: 0.96, green: 0.28, blue: 0.46)))
+        }
+        .frame(width: 14 * scale, height: 12 * scale)
+        .offset(y: risen ? 0 : 16 * scale)
+        .opacity(risen ? 0 : 1)
+        .allowsHitTesting(false)
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.9)) { risen = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: onDone)
+        }
     }
 }
 
@@ -123,6 +236,7 @@ struct DesktopCatBadgeMark: View {
             .frame(width: 18, height: 18)
             .background(Circle().fill(color))
             .overlay(Circle().stroke(.white.opacity(0.9), lineWidth: 1.5))
+            .allowsHitTesting(false)
             .accessibilityLabel(Text(label))
     }
 }
