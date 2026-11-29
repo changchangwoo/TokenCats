@@ -74,6 +74,21 @@ struct SessionBookTests {
         #expect(book.orderedSessions.count == 1)  // tracked agents are only removed by the liveness check
     }
 
+    @Test func aProcessThatMovedOnDropsItsOldFinishedSessions() {
+        var book = SessionBook()
+        let server = AgentIdentity(pid: 7, startedAt: "s")
+        book.apply(envelope("Stop", session: "old-seen", provider: .codex, ts: 0), agent: server)
+        book.apply(envelope("Stop", session: "old-unseen", provider: .codex, ts: 0), agent: server)
+        book.apply(envelope("UserPromptSubmit", session: "old-working", provider: .codex, ts: 0), agent: server)
+        book.apply(envelope("Stop", session: "newest", provider: .codex, ts: 100), agent: server)
+        book.apply(envelope("Stop", session: "alone", ts: 0), agent: AgentIdentity(pid: 8, startedAt: "s"))
+        book.syncUnseen(["codex:old-unseen"])
+        book.dropSuperseded(now: 1800)
+        #expect(book.sessions.count == 5)
+        book.dropSuperseded(now: 2 * 3600)
+        #expect(Set(book.sessions.keys) == ["codex:old-unseen", "codex:old-working", "codex:newest", "claude:alone"])
+    }
+
     @Test func untrackedSessionsDropAfterSixHours() {
         var book = SessionBook()
         book.apply(envelope("UserPromptSubmit", ts: 0))

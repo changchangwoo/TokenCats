@@ -36,6 +36,9 @@ struct SessionRecovery {
         var found: [String: RecoveredSession] = [:]
         var claimedPids: Set<Int32> = []
 
+        // The newest file write of a process speaks for its newest session only: when one process hosts several
+        // saved sessions, each keeps its own last event, or every launch would make the old ones look fresh.
+        let sessionsPerPid = Dictionary(grouping: snapshots, by: \.agentPid).mapValues(\.count)
         for s in snapshots {
             let agent = AgentIdentity(pid: s.agentPid, startedAt: s.agentStartedAt,
                                       tty: inspector.detail(of: s.agentPid)?.tty)
@@ -44,7 +47,9 @@ struct SessionRecovery {
                 provider: s.provider, sessionId: s.sessionId, cwd: s.cwd, agent: agent, orcaTerminal: s.orcaTerminal,
                 jumpTarget: s.jumpTarget,
                 terminalTitle: s.terminalTitle, branch: s.branch, state: .unknown,
-                lastActivity: latest(s.lastEventAt, fileActivity(provider: s.provider, pid: s.agentPid)))
+                lastActivity: (sessionsPerPid[s.agentPid] ?? 1) > 1 && s.lastEventAt != nil
+                    ? s.lastEventAt
+                    : latest(s.lastEventAt, fileActivity(provider: s.provider, pid: s.agentPid)))
             claimedPids.insert(s.agentPid)
         }
 

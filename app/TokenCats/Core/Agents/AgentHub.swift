@@ -78,6 +78,7 @@ final class AgentHub: ObservableObject {
             book.restore(session, now: nowSeconds)
             if let handle = session.orcaTerminal, session.terminalTitle == nil { requestTitle(handle) }
         }
+        book.dropSuperseded(now: nowSeconds)
         restoreFinished = true
         publish()
     }
@@ -144,6 +145,7 @@ final class AgentHub: ObservableObject {
     /// Removes sessions whose claude/codex process has exited (Ctrl+C, closed terminal, crash).
     func pruneDeadSessions() {
         book.removeDead(isAlive: locator.isAlive)
+        book.dropSuperseded(now: now().timeIntervalSince1970)
         publish()
     }
 
