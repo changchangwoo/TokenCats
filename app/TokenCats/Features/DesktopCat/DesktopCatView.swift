@@ -52,7 +52,9 @@ struct DesktopCatView: View {
         .accessibilityLabel("Open sessions and usage")
         .accessibilityAddTraits(.isButton)
         .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { reaction in
-            guard model.visibleCatID != nil else { return }
+            // A sub-agent finishing while its terminal's main session still works is not the news.
+            guard model.visibleCatID != nil,
+                  !DesktopSessionList.terminalStillBusy(after: reaction.sessionID, sessions: hub.sessions) else { return }
             groom()
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
             say(.done, about: reaction.sessionID)

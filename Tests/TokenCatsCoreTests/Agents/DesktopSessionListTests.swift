@@ -50,4 +50,15 @@ import Testing
         let rows = DesktopSessionList.rows(sessions: sessions, results: [], now: now)
         #expect(rows.filter(\.canJump).map(\.title) == ["orca"])
     }
+
+    @Test func sessionsSharingATerminalTabAreOneLineThatStaysBusyWhileAnyWorks() {
+        let tab = SessionJumpTarget(host: .orca("t1"), tmux: nil)
+        let sessions = [session("child", .turnDone, ago: 30, target: tab), session("parent", .working, target: tab),
+                        session("elsewhere", .turnDone, ago: 30, target: .init(host: .orca("t2"), tmux: nil))]
+        let rows = DesktopSessionList.rows(sessions: sessions, results: [], now: now)
+        #expect(rows.map(\.title) == ["elsewhere", "parent"])
+        #expect(rows.map(\.status) == [.done, .working])
+        #expect(DesktopSessionList.terminalStillBusy(after: "codex:child", sessions: sessions))
+        #expect(!DesktopSessionList.terminalStillBusy(after: "codex:elsewhere", sessions: sessions))
+    }
 }
