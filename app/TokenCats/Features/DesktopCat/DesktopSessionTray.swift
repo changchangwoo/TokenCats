@@ -12,10 +12,14 @@ struct DesktopSessionTray: View {
     @State private var notice: LocalizedStringResource?
     /// The cat's own settings, shown in place of the status.
     @State private var showingSettings: Bool
+    /// The sessions whose lines are on screen, reported whenever the list is shown or changes.
+    let onShown: (Set<String>) -> Void
     let onDismiss: () -> Void
 
-    init(startInSettings: Bool = false, onDismiss: @escaping () -> Void) {
+    init(startInSettings: Bool = false, onShown: @escaping (Set<String>) -> Void = { _ in },
+         onDismiss: @escaping () -> Void) {
         _showingSettings = State(initialValue: startInSettings)
+        self.onShown = onShown
         self.onDismiss = onDismiss
     }
 
@@ -69,7 +73,10 @@ struct DesktopSessionTray: View {
             }
             footer
         }
+        .onChange(of: shown, initial: true) { _, ids in onShown(ids) }
     }
+
+    private var shown: Set<String> { rows.reduce(into: []) { $0.formUnion($1.covers) } }
 
     private var hasStatus: Bool { hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0 }
     private var trayHeight: CGFloat { Self.preferredHeight(rowCount: rows.count, hasStatus: hasStatus) }

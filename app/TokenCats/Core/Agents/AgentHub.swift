@@ -93,8 +93,11 @@ final class AgentHub: ObservableObject {
     }
 
     /// The user confirmed a result in its card.
-    func markSeen(_ id: String) {
-        guard recent.markSeen(id) else { return }
+    func markSeen(_ id: String) { markSeen([id] as Set<String>) }
+
+    /// Several results confirmed together, saved once.
+    func markSeen(_ ids: Set<String>) {
+        guard recent.markSeen(ids) else { return }
         storage.results.save(recent)
         publish()
     }

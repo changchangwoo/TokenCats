@@ -128,4 +128,19 @@ struct DesktopCatSessionFlowTests {
         try await waitUntil { hub.sessions.first?.state == .working }
         #expect(rows(hub, at: t0 + 3).map(\.status) == [.working])
     }
+
+    @Test func closingTheListMarksOnlyWhatItShowed() async throws {
+        let now = Box(t0)
+        let (hub, source, _) = try makeHub(now: now)
+        for index in 0..<(DesktopSessionList.maxRows + 2) {
+            _ = source.send(event("UserPromptSubmit", "s\(index)", at: Double(index), terminal: "term_\(index)", cwd: "/w/p\(index)"))
+            _ = source.send(event("StopFailure", "s\(index)", at: Double(index) + 0.5, terminal: "term_\(index)", cwd: "/w/p\(index)"))
+        }
+        try await waitUntil { hub.results.count == DesktopSessionList.maxRows + 2 }
+        let shown = rows(hub, at: t0 + 60).reduce(into: Set<String>()) { $0.formUnion($1.covers) }
+        #expect(shown.count == DesktopSessionList.maxRows)
+        hub.markSeen(shown)
+        #expect(hub.results.filter { !$0.seen }.count == 2)
+        #expect(hub.results.filter { !$0.seen }.allSatisfy { !shown.contains($0.id) } == true)
+    }
 }

@@ -58,6 +58,7 @@ import Testing
         let rows = DesktopSessionList.rows(sessions: sessions, results: [], now: now)
         #expect(rows.map(\.title) == ["elsewhere", "parent"])
         #expect(rows.map(\.status) == [.done, .working])
+        #expect(rows.map(\.covers) == [["codex:elsewhere"], ["codex:child", "codex:parent"]])
         #expect(DesktopSessionList.terminalStillBusy(after: "codex:child", sessions: sessions))
         #expect(!DesktopSessionList.terminalStillBusy(after: "codex:elsewhere", sessions: sessions))
     }

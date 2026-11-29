@@ -9,6 +9,8 @@ struct DesktopSessionRow: Equatable, Identifiable, Sendable {
     let provider: AgentProvider
     let status: Status
     let jumpTarget: SessionJumpTarget?
+    /// Every session this line stands for: itself, and the ones in the same terminal tab folded into it.
+    var covers: Set<String> = []
 
     /// Only a recorded address in a terminal TokenCats has an adapter for gets the "go there" arrow.
     var canJump: Bool {
@@ -42,9 +44,10 @@ enum DesktopSessionList {
             else { kept.append(row); continue }
             let current = kept[index]
             let newer = (endedAt[row.id] ?? .distantPast) > (endedAt[current.id] ?? .distantPast)
-            if weight(row.status) < weight(current.status) || (row.status == current.status && newer) {
-                kept[index] = row
-            }
+            let wins = weight(row.status) < weight(current.status) || (row.status == current.status && newer)
+            var line = wins ? row : current
+            line.covers = row.covers.union(current.covers)
+            kept[index] = line
         }
         return kept
     }
@@ -73,14 +76,14 @@ enum DesktopSessionList {
             }
             rows.append(DesktopSessionRow(id: session.id, title: session.terminalTitle ?? session.folderName,
                                           provider: session.provider, status: status,
-                                          jumpTarget: session.jumpTarget))
+                                          jumpTarget: session.jumpTarget, covers: [session.id]))
             endedAt[session.id] = Date(timeIntervalSince1970: session.stateSince)
         }
         for result in results where !rows.contains(where: { $0.id == result.id }) {
             guard !result.seen || now.timeIntervalSince(result.endedAt) <= recentWindow else { continue }
             rows.append(DesktopSessionRow(id: result.id, title: result.title, provider: result.provider,
                                           status: result.outcome == .error ? .error : .done,
-                                          jumpTarget: result.jumpTarget))
+                                          jumpTarget: result.jumpTarget, covers: [result.id]))
             endedAt[result.id] = result.endedAt
         }
         rows = onePerTerminal(rows, endedAt: endedAt)

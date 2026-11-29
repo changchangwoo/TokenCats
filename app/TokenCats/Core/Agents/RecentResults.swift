@@ -46,6 +46,12 @@ struct RecentResults: Codable, Equatable {
         return true
     }
 
+    /// Marks several results at once; true when any of them changed.
+    @discardableResult
+    mutating func markSeen(_ ids: Set<String>) -> Bool {
+        ids.reduce(false) { changed, id in markSeen(id) || changed }
+    }
+
     mutating func prune(now: Date) {
         items.removeAll { now.timeIntervalSince($0.endedAt) > Self.maxAge }
     }

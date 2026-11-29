@@ -10,6 +10,8 @@ final class DesktopCatPanel {
     private var trayPanel: NSPanel?
     private var bubblePanel: NSPanel?
     private var outsideClickMonitors: [Any] = []
+    /// Sessions whose lines the open list has shown; they count as looked at once it closes.
+    private var shownSessions: Set<String> = []
     private var subscriptions: Set<AnyCancellable> = []
 
     private init() {
@@ -101,7 +103,7 @@ final class DesktopCatPanel {
         let origin = clamped(NSPoint(x: old.midX - size.width / 2, y: old.minY), size: size)
         catPanel.setFrame(NSRect(origin: origin, size: size), display: true)
         model.setPosition(x: origin.x, y: origin.y)
-        closeTray()
+        placeTray()
         placeBubble()
     }
 
@@ -171,20 +173,28 @@ final class DesktopCatPanel {
         guard let trayPanel, let catPanel else { return }
         trayPanel.setContentSize(NSSize(width: 330, height: height))
         trayPanel.hasShadow = true
-        trayPanel.contentView = NSHostingView(rootView: DesktopSessionTray(onDismiss: { [weak self] in
-            self?.closeTray()
-        }).localized())
-        let candidate = NSPoint(x: catPanel.frame.midX - 165, y: catPanel.frame.maxY + 8)
-        trayPanel.setFrameOrigin(clamped(candidate, size: trayPanel.frame.size))
+        shownSessions = []
+        trayPanel.contentView = NSHostingView(rootView: DesktopSessionTray(
+            onShown: { [weak self] ids in self?.shownSessions.formUnion(ids) },
+            onDismiss: { [weak self] in self?.closeTray() }).localized())
+        placeTray()
         trayPanel.orderFrontRegardless()
         watchOutsideClicks()
     }
 
+    /// Centred above the cat, kept on screen.
+    private func placeTray() {
+        guard let trayPanel, let catPanel else { return }
+        let size = trayPanel.frame.size
+        let origin = NSPoint(x: catPanel.frame.midX - size.width / 2, y: catPanel.frame.maxY + 8)
+        trayPanel.setFrameOrigin(clamped(origin, size: size))
+    }
+
+    /// Only what the list actually showed counts as looked at, and only once it closes, so its lines stay while it
+    /// is open. A visit to Cat settings alone, or a result below the list's cut, keeps its unseen mark.
     private func closeTray() {
-        if trayPanel?.isVisible == true {
-            // The list was looked at: finished and failed marks clear once it closes, so its rows stay while open.
-            for result in AgentHub.shared.results where !result.seen { AgentHub.shared.markSeen(result.id) }
-        }
+        AgentHub.shared.markSeen(shownSessions)
+        shownSessions = []
         trayPanel?.orderOut(nil)
         outsideClickMonitors.forEach(NSEvent.removeMonitor)
         outsideClickMonitors = []
