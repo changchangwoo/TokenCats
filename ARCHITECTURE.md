@@ -86,7 +86,8 @@ line and seams, and that the app resources are identical to the source folder.
 Put the wall and floor sources in `art-src/rooms/<theme>/` and run `scripts/import-room-art.swift` to produce the 1x
 and 2x PNGs in `Resources/RoomArt/`. Add the theme (colours, identifier) to `Resources/room-themes.json` and its price
 to `store-catalog.json`. `RoomThemeTests` checks that the catalog and the picture files agree and that the card preview
-has enough contrast.
+has enough contrast. The rules and the full steps, props included, are in `room.rules` in
+[AGENTS.md](AGENTS.md#roomrules).
 
 ### Adding an agent
 Add a case to `Core/Agents/AgentIntegration.swift` that answers the settings-file path and the hook events.
