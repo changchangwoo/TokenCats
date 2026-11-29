@@ -56,12 +56,15 @@ final class StoreService: @unchecked Sendable {
         self.inventoryFile = inventoryFile
         self.drawableCoats = drawableCoats
         var generator = SeededGenerator(seed: seed)
+        // Read before the household is loaded: a first launch writes cats.json right below.
+        let isNewInstall = !FileManager.default.fileExists(atPath: catsFile.url.path)
         household = CatHousehold.load(from: catsFile) {
             catalog?.firstCoat(available: drawableCoats.contains, using: &generator)
                 ?? drawableCoats.sorted().first ?? "black"
         }
         self.generator = generator
-        inventory = StoreInventory.load(from: inventoryFile, defaultBackground: defaultBackground)
+        inventory = StoreInventory.load(from: inventoryFile, defaultBackground: defaultBackground,
+                                        isNewInstall: isNewInstall)
     }
 
     /// Recompute the balance, check it, save what was bought, then spend. A crash between the last two steps

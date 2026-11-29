@@ -38,7 +38,7 @@ struct RoomTheme: Equatable, Sendable, CustomStringConvertible {
 
     var wall: SceneColor { colors.wall }
     var floor: SceneColor { colors.floor }
-    var floorEdge: SceneColor { colors.edge }
+    let floorEdge: SceneColor
     var panel: SceneColor { colors.panel }
     var panelEdge: SceneColor { colors.edge }
     var ink: SceneColor { colors.ink }
@@ -56,10 +56,12 @@ struct RoomTheme: Equatable, Sendable, CustomStringConvertible {
     var description: String { id }
 
     /// Highlights and graph levels come from the primaries unless `levels` overrides the graph.
-    init(id: String, colors: RoomColors, levels: [SceneColor]? = nil, art: RoomArt? = nil) {
+    init(id: String, colors: RoomColors, levels: [SceneColor]? = nil, art: RoomArt? = nil,
+         floorEdge: SceneColor? = nil) {
         self.id = id
         self.colors = colors
         self.art = art
+        self.floorEdge = floorEdge ?? colors.edge
         floorHighlight = colors.floor.mixed(with: SceneColor(red: 255, green: 255, blue: 255), 0.2)
         panelHighlight = colors.panel.mixed(with: colors.ink, 0.3)
         self.levels = levels ?? [colors.panel.mixed(with: SceneColor(red: 0, green: 0, blue: 0), 0.15),

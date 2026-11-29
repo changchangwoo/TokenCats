@@ -184,8 +184,16 @@ enum CatRoomSVG {
         let top = roomHeight, width = number(cardWidth)
         let ink = #"fill="\#(theme.ink.hex)" \#(font)"#
         var out = #"<rect y="\#(number(top))" width="\#(width)" height="\#(number(cardHeight - top))" \#(fill(theme.panel))/>"#
-        out += #"<rect y="\#(number(top))" width="\#(width)" height="3" \#(fill(theme.panelEdge))/>"#
-        out += #"<rect y="\#(number(top + 3))" width="\#(width)" height="1" \#(fill(theme.panelHighlight))/>"#
+        if theme.id == "christmas-cabin" {
+            let seam = theme.panelEdge.mixed(with: theme.floor, 0.25)
+            out += #"<defs><linearGradient id="floor-to-panel" x2="0%" y2="100%">"#
+                + #"<stop offset="0%" stop-color="\#(seam.hex)"/>"#
+                + #"<stop offset="100%" stop-color="\#(theme.panel.hex)"/></linearGradient></defs>"#
+            out += ##"<rect y="\##(number(top))" width="\##(width)" height="48" fill="url(#floor-to-panel)"/>"##
+        } else {
+            out += #"<rect y="\#(number(top))" width="\#(width)" height="3" \#(fill(theme.panelEdge))/>"#
+            out += #"<rect y="\#(number(top + 3))" width="\#(width)" height="1" \#(fill(theme.panelHighlight))/>"#
+        }
         // Three tiles (title, big value, caption) split by thin lines, with a rule under them.
         let stats = year.stats(showsNumbers: showsNumbers)
         if stats.isEmpty {

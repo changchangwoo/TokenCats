@@ -86,7 +86,7 @@ private struct BackgroundAsset: Decodable {
         RoomTheme(id: id, colors: RoomColors(wall: colors.wall, floor: colors.floor, edge: colors.edge,
                                              panel: colors.panel, ink: colors.ink, accent: colors.accent,
                                              stamp: colors.stamp),
-                  levels: levels, art: art)
+                  levels: levels, art: art, floorEdge: colors.floorEdge)
     }
 }
 
@@ -94,6 +94,7 @@ private struct ColorsAsset: Decodable {
     let wall: SceneColor
     let floor: SceneColor
     let edge: SceneColor
+    let floorEdge: SceneColor?
     let panel: SceneColor
     let ink: SceneColor
     let accent: SceneColor

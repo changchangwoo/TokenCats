@@ -65,11 +65,13 @@ struct StoreServiceTests {
     @Test func notEnoughChuruChangesNothing() throws {
         let fixture = try Fixture(tokens: 9_000_000)
         let catsBefore = fixture.catsFile.load()
+        let inventoryBefore = fixture.inventoryFile.load()
         let outcome = fixture.service.purchase(.catBox)
         #expect(outcome.result == .insufficient(short: 1_000_000))
         #expect(fixture.catsFile.load() == catsBefore)
         #expect(fixture.churuFile.load()?.spent == 0)
-        #expect(fixture.inventoryFile.load() == nil)
+        #expect(inventoryBefore?.purchases.isEmpty == true)
+        #expect(fixture.inventoryFile.load() == inventoryBefore)
     }
 
     @Test func secondPurchaseSeesTheSpentBalance() throws {
@@ -273,11 +275,23 @@ struct StoreServiceTests {
         #expect(fixture.service.swap(roomID: "black-1", storedID: "black-3") == .failure(.notASwap))
     }
 
-    @Test func takingTheCalendarDownIsSaved() throws {
+    @Test func aFirstLaunchRoomHasNoCalendarUntilItIsPlaced() throws {
         let fixture = try Fixture(tokens: 0)
+        #expect(!fixture.service.inventory.decor.shows(.calendar))
+        #expect(fixture.service.inventory.owns(prop: .calendar))
+        #expect(fixture.service.setProp(.calendar, shown: true))
+        #expect(fixture.inventoryFile.load()?.decor.shows(.calendar) == true)
         #expect(fixture.service.setProp(.calendar, shown: false))
         #expect(fixture.inventoryFile.load()?.decor.shows(.calendar) == false)
         #expect(!fixture.service.inventory.decor.shows(.calendar))
+    }
+
+    @Test func anInstallThatAlreadyHasCatsKeepsItsCalendar() throws {
+        var one = CatHousehold(residents: [])
+        one.adopt(coat: "black")
+        let fixture = try Fixture(tokens: 0, cats: one)
+        #expect(fixture.service.inventory.decor.shows(.calendar))
+        #expect(fixture.inventoryFile.load()?.decor.shows(.calendar) == true)
     }
 
     @Test func storeWithoutACatalogSellsNothing() throws {

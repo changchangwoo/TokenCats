@@ -51,6 +51,26 @@
         "panel": "#3A2A4A", "ink": "#F6ECFA", "accent": "#F6B060", "stamp": "#7A3E12"
       },
       "levels": ["#1F1529", "#7A4A6A", "#C2703E", "#F6B060"]
+    },
+    {
+      "id": "snowfall",
+      "name": { "en": "Snowfall", "ko": "함박눈" },
+      "art": { "wall": "room-snowfall-wall", "floor": "room-snowfall-floor" },
+      "colors": {
+        "wall": "#BCD3EB", "floor": "#D1DCF3", "edge": "#29386D", "floorEdge": "#CADAF0",
+        "panel": "#1F2238", "ink": "#F1F5FF", "accent": "#E8F6FF", "stamp": "#3A547D"
+      },
+      "levels": ["#30365A", "#4F6AB8", "#86A2EE", "#E8F6FF"]
+    },
+    {
+      "id": "christmas-cabin",
+      "name": { "en": "Christmas Cabin", "ko": "크리스마스 오두막" },
+      "art": { "wall": "room-christmas-cabin-wall", "floor": "room-christmas-cabin-floor" },
+      "colors": {
+        "wall": "#411204", "floor": "#4C1300", "edge": "#23130B", "floorEdge": "#49200F",
+        "panel": "#3A271D", "ink": "#FFF0DD", "accent": "#F6B060", "stamp": "#7A3E12"
+      },
+      "levels": ["#21140D", "#7E4944", "#C2703E", "#F6B060"]
     }
   ]
 }

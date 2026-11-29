@@ -129,10 +129,19 @@ struct RoomThemeTests {
         #expect(RoomThemeSelection.theme(id: nil, owned: ["cozy"], catalog: catalog) == catalog.selected(id: "cozy"))
     }
 
+    @Test func snowfallUsesALighterFloorEdge() throws {
+        let url = resourcesURL.appendingPathComponent("room-themes.json")
+        let catalog = try RoomThemeCatalog(data: Data(contentsOf: url))
+        #expect(catalog.selected(id: "snowfall").floorEdge == rgb(202, 218, 240))
+        #expect(catalog.selected(id: "snowfall").panelEdge == rgb(41, 56, 109))
+        let night = catalog.selected(id: "night")
+        #expect(night.floorEdge == night.panelEdge)
+    }
+
     @Test func everyBundledBackgroundKeepsItsGraphReadable() throws {
         let url = resourcesURL.appendingPathComponent("room-themes.json")
         let catalog = try RoomThemeCatalog(data: Data(contentsOf: url))
-        #expect(Set(catalog.backgrounds.map(\.id)) == ["cozy", "night", "sakura", "forest", "halloween"])
+        #expect(Set(catalog.backgrounds.map(\.id)) == ["cozy", "night", "sakura", "forest", "halloween", "snowfall", "christmas-cabin"])
         for theme in catalog.backgrounds.map(\.theme) {
             #expect(RoomTheme.contrast(theme.levels[0], theme.panel) >= 1.25, "\(theme.id)")
             for step in 0..<3 {
