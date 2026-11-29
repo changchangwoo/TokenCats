@@ -14,6 +14,10 @@ struct DesktopCatView: View {
     @State private var stroked: CGFloat = 0
     @State private var lastHeartAt = Date.distantPast
     @State private var hearts: [UUID] = []
+    /// A finished or failed turn, said for a few seconds and then let go.
+    @State private var said: DesktopCatBadge?
+    @State private var sayTask: Task<Void, Never>?
+    @State private var bounce = false
 
     /// Room around the art for the badge; the panel is the art plus this.
     static let margin: CGFloat = 16
@@ -35,7 +39,7 @@ struct DesktopCatView: View {
                 DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            if let badge { DesktopCatBadgeMark(badge: badge) }
+            mark
             DesktopCatSurface(onClick: onTap, onDragTo: onDragTo, onDragEnd: onDragEnd,
                               onHover: { hovering in
                                   DesktopCatUsageModel.shared.hovering = hovering
@@ -51,11 +55,54 @@ struct DesktopCatView: View {
             guard model.visibleCatID != nil else { return }
             groom()
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
+            say(.done)
+        }
+        .onChange(of: unseenErrors) { old, new in
+            if !new.subtracting(old).isEmpty { say(.error) }
         }
         .onAppear(perform: startIdleLife)
         .onDisappear {
             animation?.cancel()
             idleLife?.cancel()
+        }
+    }
+
+    // MARK: Status
+
+    private var unseenErrors: Set<String> {
+        Set(hub.results.filter { !$0.seen && $0.outcome == .error }.map(\.id))
+    }
+
+    /// Working says nothing. Needing approval is the one state that waits on the user, so it stays and bobs.
+    /// Done and error are said once in a bubble; an error then leaves a small dot until the list is opened.
+    @ViewBuilder private var mark: some View {
+        let scale = max(1, side / 96)
+        if badge == .needsApproval {
+            DesktopCatSpeech(badge: .needsApproval, scale: scale)
+                .offset(y: bounce ? -3 * scale : 0)
+                .onAppear {
+                    bounce = false
+                    withAnimation(.easeInOut(duration: 0.55).repeatForever(autoreverses: true)) { bounce = true }
+                }
+        } else if let said {
+            DesktopCatSpeech(badge: said, scale: scale).transition(.opacity)
+        } else if badge == .error {
+            Rectangle().fill(Color(red: 0.89, green: 0.26, blue: 0.24))
+                .frame(width: 4 * scale, height: 4 * scale)
+                .padding(2 * scale)
+                .background(Color.black)
+                .padding(4 * scale)
+                .allowsHitTesting(false)
+                .accessibilityLabel(Text("Error"))
+        }
+    }
+
+    private func say(_ badge: DesktopCatBadge) {
+        sayTask?.cancel()
+        withAnimation(.easeOut(duration: 0.15)) { said = badge }
+        sayTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { withAnimation(.easeIn(duration: 0.3)) { said = nil } }
         }
     }
 
@@ -207,25 +254,38 @@ private struct DesktopCatHeart: View {
     }
 }
 
-/// Colour and glyph both change with the state, so the mark reads without colour.
-struct DesktopCatBadgeMark: View {
+/// A pixel speech bubble in the cat's own style: black outline, white fill, one glyph.
+struct DesktopCatSpeech: View {
     let badge: DesktopCatBadge
+    let scale: CGFloat
 
-    private var glyph: String {
+    private static let bubble = [
+        ".OOOOOOOOO.",
+        "OWWWWWWWWWO",
+        "OWWWWWWWWWO",
+        "OWWWWWWWWWO",
+        "OWWWWWWWWWO",
+        "OWWWWWWWWWO",
+        "OWWWWWWWWWO",
+        ".OOWOOOOOO.",
+        "..OWO......",
+        "...O.......",
+    ]
+
+    /// 5×6, drawn from column 3, row 1 of the bubble.
+    private var glyph: [String] {
         switch badge {
-        case .needsApproval: "exclamationmark"
-        case .error: "xmark"
-        case .done: "checkmark"
-        case .working: "ellipsis"
+        case .needsApproval: [".GGG.", "G...G", "...G.", "..G..", ".....", "..G.."]
+        case .error: ["..G..", "..G..", "..G..", "..G..", ".....", "..G.."]
+        case .done, .working: [".....", "....G", "...G.", "G.G..", ".G...", "....."]
         }
     }
 
     private var color: Color {
         switch badge {
-        case .needsApproval: .orange
-        case .error: .red
-        case .done: Color(red: 0.30, green: 0.69, blue: 0.42)
-        case .working: Color(red: 0.36, green: 0.55, blue: 0.86)
+        case .needsApproval: Color(red: 0.93, green: 0.55, blue: 0.16)
+        case .error: Color(red: 0.89, green: 0.26, blue: 0.24)
+        case .done, .working: Color(red: 0.25, green: 0.66, blue: 0.38)
         }
     }
 
@@ -239,13 +299,24 @@ struct DesktopCatBadgeMark: View {
     }
 
     var body: some View {
-        Image(systemName: glyph)
-            .font(.system(size: 9, weight: .black))
-            .foregroundStyle(.white)
-            .frame(width: 18, height: 18)
-            .background(Circle().fill(color))
-            .overlay(Circle().stroke(.white.opacity(0.9), lineWidth: 1.5))
-            .allowsHitTesting(false)
-            .accessibilityLabel(Text(label))
+        let pixel = 2 * scale
+        Canvas { graphics, _ in
+            func fill(_ rows: [String], mark: Character, color: Color, dx: Int = 0, dy: Int = 0) {
+                var path = Path()
+                for (row, line) in rows.enumerated() {
+                    for (column, cell) in line.enumerated() where cell == mark {
+                        path.addRect(CGRect(x: CGFloat(column + dx) * pixel, y: CGFloat(row + dy) * pixel,
+                                            width: pixel, height: pixel))
+                    }
+                }
+                graphics.fill(path, with: .color(color))
+            }
+            fill(Self.bubble, mark: "O", color: .black)
+            fill(Self.bubble, mark: "W", color: .white)
+            fill(glyph, mark: "G", color: color, dx: 3, dy: 1)
+        }
+        .frame(width: 11 * pixel, height: 10 * pixel)
+        .allowsHitTesting(false)
+        .accessibilityLabel(Text(label))
     }
 }
