@@ -30,7 +30,8 @@ struct RoomPropArt: Equatable, Sendable {
 }
 
 /// Things that can be put up in the room or taken down. The churu calendar is the first, free and owned from
-/// the start and drawn from the month's data; the others are pictures bought in the store.
+/// the start (but up only once it is placed) and drawn from the month's data; the others are pictures bought in
+/// the store.
 enum RoomProp: String, Codable, CaseIterable, Sendable {
     case calendar
     case hideCrate
@@ -66,7 +67,10 @@ struct RoomDecor: Codable, Equatable, Sendable {
     /// Slot → prop, by raw value so the JSON stays a plain object.
     private var placed: [String: String]
 
-    static let starter = RoomDecor(placed: [RoomSlot.wallLeft.rawValue: RoomProp.calendar.rawValue])
+    /// A new room: nothing up. The calendar is owned and goes up from the collection.
+    static let empty = RoomDecor(placed: [:])
+    /// Rooms made before the calendar became optional had it up from the start, and keep it.
+    static let calendarUp = RoomDecor(placed: [RoomSlot.wallLeft.rawValue: RoomProp.calendar.rawValue])
 
     private init(placed: [String: String]) { self.placed = placed }
 

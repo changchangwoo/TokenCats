@@ -3,14 +3,20 @@ import Testing
 @testable import TokenCatsCore
 
 struct RoomDecorTests {
-    @Test func aNewRoomHasTheCalendarOnTheLeftWall() {
-        #expect(RoomDecor.starter.prop(in: .wallLeft) == .calendar)
-        #expect(RoomDecor.starter.shows(.calendar))
+    @Test func aNewRoomStartsWithNothingUp() {
+        #expect(RoomDecor.empty.shownProps.isEmpty)
+        #expect(RoomDecor.empty.prop(in: .wallLeft) == nil)
+        #expect(!RoomDecor.empty.shows(.calendar))
+    }
+
+    @Test func olderRoomsHaveTheCalendarOnTheLeftWall() {
+        #expect(RoomDecor.calendarUp.prop(in: .wallLeft) == .calendar)
+        #expect(RoomDecor.calendarUp.shownProps == [.calendar])
         #expect(RoomProp.calendar.slot == .wallLeft)
     }
 
     @Test func takingThePropDownEmptiesItsSlot() {
-        var decor = RoomDecor.starter
+        var decor = RoomDecor.calendarUp
         decor.set(.calendar, shown: false)
         #expect(!decor.shows(.calendar))
         #expect(decor.prop(in: .wallLeft) == nil)
@@ -19,7 +25,7 @@ struct RoomDecorTests {
     }
 
     @Test func roundTripsThroughJSON() throws {
-        var decor = RoomDecor.starter
+        var decor = RoomDecor.calendarUp
         decor.set(.calendar, shown: false)
         let data = try JSONEncoder().encode(decor)
         #expect(try JSONDecoder().decode(RoomDecor.self, from: data) == decor)
@@ -33,7 +39,7 @@ struct RoomDecorTests {
         #expect(RoomProp.yarnBall.slot == .floorMidRight)
         #expect(RoomProp.yarnBall.art == RoomPropArt(image: "prop-yarn-ball", width: 30, height: 26))
         #expect(RoomProp.calendar.art == nil)
-        var decor = RoomDecor.starter
+        var decor = RoomDecor.calendarUp
         decor.set(.hideCrate, shown: true)
         #expect(decor.shows(.hideCrate))
         #expect(decor.shows(.calendar))
@@ -41,7 +47,6 @@ struct RoomDecorTests {
         #expect(decor.shownProps == [.calendar, .hideCrate, .catTower])
         decor.set(.hideCrate, shown: false)
         #expect(decor.prop(in: .floorLeft) == nil)
-        #expect(RoomDecor.starter.shownProps == [.calendar])
     }
 
     @Test func floorSlotsSitAtFixedShareOfTheRoomWidth() {

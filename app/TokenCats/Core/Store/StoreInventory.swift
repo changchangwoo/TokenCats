@@ -16,7 +16,7 @@ struct StoreInventory: Codable, Equatable, Sendable {
     private(set) var ownedProps: Set<String> = []
     private(set) var purchases: [StorePurchase] = []
     /// Props put up in the room.
-    private(set) var decor: RoomDecor = .starter
+    private(set) var decor: RoomDecor = .empty
 
     init(defaultBackground: String) {
         ownedBackgrounds = [defaultBackground]
@@ -28,7 +28,7 @@ struct StoreInventory: Codable, Equatable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         ownedBackgrounds = try container.decode(Set<String>.self, forKey: .ownedBackgrounds)
         purchases = try container.decodeIfPresent([StorePurchase].self, forKey: .purchases) ?? []
-        decor = try container.decodeIfPresent(RoomDecor.self, forKey: .decor) ?? .starter
+        decor = try container.decodeIfPresent(RoomDecor.self, forKey: .decor) ?? .calendarUp
         ownedProps = try container.decodeIfPresent(Set<String>.self, forKey: .ownedProps) ?? []
     }
 
@@ -44,9 +44,19 @@ struct StoreInventory: Codable, Equatable, Sendable {
 
     mutating func record(_ purchase: StorePurchase) { purchases.append(purchase) }
 
-    static func load(from file: JSONFile<StoreInventory>, defaultBackground: String) -> StoreInventory {
-        var inventory = file.load() ?? StoreInventory(defaultBackground: defaultBackground)
-        inventory.ownedBackgrounds.insert(defaultBackground)
+    /// With no file yet, a new install starts with nothing up. An install that already has cats was made when the
+    /// calendar came up by default (a file is written only on a purchase or a prop change), so it keeps the
+    /// calendar. The new inventory is saved at once, so the next launch, which has cats, reads it back instead of
+    /// taking a new room for an old one.
+    static func load(from file: JSONFile<StoreInventory>, defaultBackground: String,
+                     isNewInstall: Bool) -> StoreInventory {
+        if var saved = file.load() {
+            saved.ownedBackgrounds.insert(defaultBackground)
+            return saved
+        }
+        var inventory = StoreInventory(defaultBackground: defaultBackground)
+        if !isNewInstall { inventory.decor = .calendarUp }
+        file.save(inventory)
         return inventory
     }
 }

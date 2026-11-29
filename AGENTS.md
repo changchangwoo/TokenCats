@@ -123,7 +123,7 @@ rules.
 | Floor picture | 840×68pt, made the same way | `CatRoomScene.floorHeight` |
 | Profile card | Shows the full 840pt width: the wall band over the floor band, 200pt in all | `CatRoomScene.profile` |
 | Notch room and store preview | 616×190pt, centred: the outer 112pt on each side (13.3%) and the wall band's top 10pt are cut off | `CatRoomScene.notchRoomWidth`, `artRects`, `RoomPreview` |
-| Drawn over the pictures | Across the floor's top: a 5pt `floorEdge` line and a 2pt highlight. The churu calendar, 48×60pt, its left edge at 6% of the room width, 8pt down on the card and 12pt down in the notch. Floor props and cats (96pt frames) stand 18pt above the room's bottom | `CatRoomScene` |
+| Drawn over the pictures | Across the floor's top: a 5pt `floorEdge` line and a 2pt highlight. The churu calendar when it is placed (a new room starts without it), 48×60pt, its left edge at 6% of the room width, 8pt down on the card and 12pt down in the notch. Floor props and cats (96pt frames) stand 18pt above the room's bottom | `CatRoomScene` |
 
 The advice on composition (what belongs in the band, what to keep clear) is in the prompt doc. It is guidance, not a
 rule: the shipped rooms do not all follow it.
