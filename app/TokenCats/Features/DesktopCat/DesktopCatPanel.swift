@@ -56,9 +56,9 @@ final class DesktopCatPanel {
 
     private func sync() {
         guard model.visibleCatID != nil else {
-            catPanel?.orderOut(nil)
+            fade(catPanel, to: 0)
             closeTray()
-            bubblePanel?.orderOut(nil)
+            fade(bubblePanel, to: 0)
             DesktopCatUsageModel.shared.setActive(false)
             return
         }
@@ -74,7 +74,7 @@ final class DesktopCatPanel {
         } else if let screen = NSScreen.main {
             catPanel.setFrameOrigin(NSPoint(x: screen.visibleFrame.maxX - 152, y: screen.visibleFrame.minY + 70))
         }
-        catPanel.orderFrontRegardless()
+        fade(catPanel, to: 1)
         showBubble()
         DesktopCatUsageModel.shared.setActive(true)
     }
@@ -114,7 +114,28 @@ final class DesktopCatPanel {
             bubblePanel = panel
         }
         placeBubble()
-        bubblePanel?.orderFrontRegardless()
+        fade(bubblePanel, to: 1)
+    }
+
+    /// The cat drifts in and out instead of popping: under a full-screen app, on lock, on leaving for the notch.
+    private func fade(_ panel: NSPanel?, to alpha: CGFloat) {
+        guard let panel else { return }
+        if alpha > 0 {
+            if !panel.isVisible { panel.alphaValue = 0 }
+            panel.orderFrontRegardless()
+        } else if !panel.isVisible {
+            return
+        }
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = alpha > 0 ? 0.35 : 0.45
+            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            panel.animator().alphaValue = alpha
+        }, completionHandler: { [weak panel] in
+            // A fade-in that started meanwhile wins: only a panel still at zero leaves the screen.
+            MainActor.assumeIsolated {
+                if let panel, alpha == 0, panel.alphaValue == 0 { panel.orderOut(nil) }
+            }
+        })
     }
 
     private func placeBubble() {
