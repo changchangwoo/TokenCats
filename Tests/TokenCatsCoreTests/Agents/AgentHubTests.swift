@@ -157,11 +157,14 @@ struct AgentHubLivenessTests {
 }
 
 final class FakeTitles: TerminalTitleProvider, @unchecked Sendable {
-    var titles: [String: String]
-    private(set) var requests: [String] = []
+    private let titles: [String: String]
+    private let lock = NSLock()
+    private var asked: [String] = []
+    /// AgentHub asks from one detached task per terminal, so several can arrive at once.
+    var requests: [String] { lock.withLock { asked } }
     init(_ titles: [String: String]) { self.titles = titles }
     func info(for handle: String) -> TerminalInfo? {
-        requests.append(handle)
+        lock.withLock { asked.append(handle) }
         return titles[handle].map { TerminalInfo(title: $0, branch: nil) }
     }
 }
