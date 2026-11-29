@@ -21,6 +21,9 @@ TokenCats is not affiliated with or endorsed by TheBoredTeam.
   SkyLightWindow 1.0.0 by Lakr Aream, https://github.com/Lakr233/SkyLightWindow;
   Sparkle 2.10.0 by the Sparkle Project, https://sparkle-project.org (in-app updates; it also bundles
   ed25519 by Orson Peters, zlib license, and bsdiff by Colin Percival, BSD-2-Clause).
+- Completion meow (`app/TokenCats/Resources/meow.wav`): an edit of Meow.ogg by Dcrosby,
+  https://commons.wikimedia.org/wiki/File:Meow.ogg, CC BY-SA 3.0; the edited file is shared under the same
+  licence (`app/TokenCats/Resources/SOUND-ATTRIBUTION.md`).
 - Profile card font: Baloo 2 by The Baloo 2 Project Authors, https://github.com/EkType/Baloo2, SIL Open Font
   License 1.1 (`app/TokenCats/Resources/Fonts/Baloo2-OFL.txt`). Subset and embedded by `scripts/build-card-font.sh`
   into `Core/Card/CardFont.swift`.

@@ -6,6 +6,13 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [Unreleased]
 
+- Desktop cat: take one cat out of the room to sit on your desktop (right-click it in the room or the collection, or Settings › General). It grooms and meows when a Claude Code or Codex turn finishes and says which session finished, failed or needs you. It still shows in the notch room
+- Click the desktop cat for today's tokens, usage limits and the sessions that are working, waiting on you, failed or just finished; a session with a recorded terminal tab can be opened from the list (verified in Orca; Terminal, iTerm2, WezTerm and cmux are untested). Hover it for today's tokens, and it warns when a usage limit passes 70% and 90%
+- Stroke the desktop cat to pet it, right-click it to give churu, and set its size, opacity and sound in Cat settings. It hides while a full-screen app covers its display
+- Bond from time now goes only to the cat on the desktop, while it is visible. Petting and churu raise any cat's bond as before
+- Finished sessions of a long-running agent process are cleaned up after an hour instead of piling up
+- The notch cats come back within a second or two after a full-screen app closes, instead of up to half a minute
+
 ## [0.1.7] - 2026-10-18
 
 - Home shows Claude Code's service status under the usage limits. When a Claude request fails with a server or overload error, TokenCats checks Claude's public status page (at most every five minutes, with no session details), turns the row red, explains any reported incident and can send a macOS notification. Connected hooks pick up the new failure event when the app starts, for Claude sessions opened after that
