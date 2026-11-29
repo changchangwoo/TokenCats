@@ -82,13 +82,22 @@ struct DesktopCatView: View {
         animation = nil
     }
 
-    /// Grooms by itself now and then, so the cat is not a still picture between agent events.
+    /// Seconds of sitting still between two grooms.
+    private static let groomCooldown = 10.0
+
+    /// Grooms by itself, so the cat is not a still picture between agent events. The cooldown counts from the end
+    /// of whatever it was last doing, so petting or a completion groom pushes the next one back.
     private func startIdleLife() {
         idleLife?.cancel()
         idleLife = Task { @MainActor in
+            var restingSince = Date()
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(Double.random(in: 20...45)))
-                if !Task.isCancelled, animation == nil, model.visibleCatID != nil { groom() }
+                try? await Task.sleep(for: .seconds(1))
+                if animation != nil { restingSince = Date(); continue }
+                if Date().timeIntervalSince(restingSince) >= Self.groomCooldown, model.visibleCatID != nil {
+                    groom()
+                    restingSince = Date()
+                }
             }
         }
     }
