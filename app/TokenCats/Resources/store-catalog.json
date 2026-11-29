@@ -16,7 +16,8 @@
     { "id": "sakura", "price": 10000000 },
     { "id": "forest", "price": 10000000 },
     { "id": "halloween", "price": 10000000 },
-    { "id": "snowfall", "price": 10000000 }
+    { "id": "snowfall", "price": 10000000 },
+    { "id": "christmas-cabin", "price": 10000000 }
   ],
   "props": [
     { "id": "yarnBall", "price": 1000000 },

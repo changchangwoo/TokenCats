@@ -61,6 +61,16 @@
         "panel": "#1F2238", "ink": "#F1F5FF", "accent": "#E8F6FF", "stamp": "#3A547D"
       },
       "levels": ["#30365A", "#4F6AB8", "#86A2EE", "#E8F6FF"]
+    },
+    {
+      "id": "christmas-cabin",
+      "name": { "en": "Christmas Cabin", "ko": "크리스마스 오두막" },
+      "art": { "wall": "room-christmas-cabin-wall", "floor": "room-christmas-cabin-floor" },
+      "colors": {
+        "wall": "#411204", "floor": "#4C1300", "edge": "#23130B", "floorEdge": "#49200F",
+        "panel": "#3A271D", "ink": "#FFF0DD", "accent": "#F6B060", "stamp": "#7A3E12"
+      },
+      "levels": ["#21140D", "#7E4944", "#C2703E", "#F6B060"]
     }
   ]
 }
