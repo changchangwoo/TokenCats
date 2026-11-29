@@ -186,7 +186,8 @@ struct DesktopCatView: View {
         }
         let sizes = NSMenu()
         for size in DesktopCatSelection.sizes {
-            sizes.addItem(ClosureMenuItem("\(Int(size)) px", checked: model.selection.catSize == size) {
+            let title = language.string(DesktopCatSelection.name(of: size).title)
+            sizes.addItem(ClosureMenuItem(title, checked: model.selection.catSize == size) {
                 model.setSize(size)
             })
         }

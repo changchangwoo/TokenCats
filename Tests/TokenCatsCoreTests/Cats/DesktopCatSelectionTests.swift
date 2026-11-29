@@ -49,10 +49,10 @@ extension DesktopCatSelectionTests {
 
     @Test func aSavedSizeSnapsToAnOfferedOne() {
         var selection = DesktopCatSelection()
-        selection.size = 200
-        #expect(selection.catSize == 192)
-        selection.size = 10_000
-        #expect(selection.catSize == 384)
+        selection.size = 60
+        #expect(selection.catSize == 48)
+        selection.size = 384
+        #expect(selection.catSize == 144)
     }
 
     @Test func opacityDefaultsToSolidAndNeverReachesInvisible() {

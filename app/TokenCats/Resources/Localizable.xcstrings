@@ -2910,6 +2910,17 @@
         }
       }
     },
+    "Large": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크게"
+          }
+        }
+      }
+    },
     "Last 365 days": {
       "extractionState": "manual",
       "localizations": {
@@ -4820,6 +4831,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "건너뛰기"
+          }
+        }
+      }
+    },
+    "Small": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작게"
           }
         }
       }

@@ -18,9 +18,13 @@ struct DesktopCatSelection: Codable, Equatable, Sendable {
         min(max(opacity ?? 1, Self.opacityRange.lowerBound), Self.opacityRange.upperBound)
     }
 
-    /// Whole and half multiples of the 96px art, so the pixels stay square.
-    static let sizes: [Double] = [48, 96, 144, 192, 288, 384]
+    /// Small, medium and large: half, whole and one and a half times the 96px art.
+    static let sizes: [Double] = [48, 96, 144]
     static let defaultSize: Double = 96
+
+    /// "small", "medium" or "large" for an offered size; the screens say it in the user's language.
+    enum SizeName: Sendable { case small, medium, large }
+    static func name(of size: Double) -> SizeName { size < 96 ? .small : size > 96 ? .large : .medium }
 
     /// The saved size snapped to the nearest offered one.
     var catSize: Double {

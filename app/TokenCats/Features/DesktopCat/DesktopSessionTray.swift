@@ -271,10 +271,11 @@ struct DesktopSessionTray: View {
             settingRow("Size") {
                 Picker("Size", selection: Binding(get: { model.selection.catSize }, set: { model.setSize($0) })) {
                     ForEach(DesktopCatSelection.sizes, id: \.self) { size in
-                        Text(verbatim: "\(Int(size)) px").tag(size)
+                        Text(DesktopCatSelection.name(of: size).title).tag(size)
                     }
                 }
                 .labelsHidden()
+                .pickerStyle(.segmented)
                 .controlSize(.small)
                 .fixedSize()
             }
@@ -334,6 +335,16 @@ struct DesktopSessionTray: View {
         case .needsApproval: .orange
         case .error: .red
         case .done, .working: theme.accent.swiftUI
+        }
+    }
+}
+
+extension DesktopCatSelection.SizeName {
+    var title: LocalizedStringResource {
+        switch self {
+        case .small: "Small"
+        case .medium: "Medium"
+        case .large: "Large"
         }
     }
 }
