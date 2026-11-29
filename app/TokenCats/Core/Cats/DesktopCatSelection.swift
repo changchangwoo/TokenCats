@@ -9,6 +9,15 @@ struct DesktopCatSelection: Codable, Equatable, Sendable {
     /// Side of the drawn cat in points; nil in files written before sizes existed.
     var size: Double? = nil
 
+    /// How solid the cat is drawn, 0.2...1; nil (solid) in files written before the setting existed.
+    var opacity: Double? = nil
+    static let opacityRange = 0.2...1.0
+
+    /// The saved opacity kept inside the offered range, so the cat can never be made invisible.
+    var catOpacity: Double {
+        min(max(opacity ?? 1, Self.opacityRange.lowerBound), Self.opacityRange.upperBound)
+    }
+
     /// Whole and half multiples of the 96px art, so the pixels stay square.
     static let sizes: [Double] = [48, 96, 144, 192, 288, 384]
     static let defaultSize: Double = 96

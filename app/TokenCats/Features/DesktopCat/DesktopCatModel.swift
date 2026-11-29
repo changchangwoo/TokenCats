@@ -35,6 +35,10 @@ final class DesktopCatModel: ObservableObject {
 
     func setSize(_ size: Double) { selection.size = size; save() }
 
+    /// Changes what is drawn at once; `saveOpacity` writes it when the slider is let go.
+    func setOpacity(_ opacity: Double) { selection.opacity = opacity }
+    func saveOpacity() { save() }
+
     func setPosition(x: Double, y: Double) {
         selection.x = x
         selection.y = y

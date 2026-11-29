@@ -1205,6 +1205,17 @@
         }
       }
     },
+    "Cat opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고양이 투명도"
+          }
+        }
+      }
+    },
     "Cat room": {
       "extractionState": "manual",
       "localizations": {

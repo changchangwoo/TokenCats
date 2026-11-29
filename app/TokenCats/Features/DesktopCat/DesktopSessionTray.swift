@@ -57,7 +57,7 @@ struct DesktopSessionTray: View {
     private var trayHeight: CGFloat { Self.preferredHeight(rowCount: rows.count, hasStatus: hasStatus) }
 
     static func preferredHeight(rowCount: Int, hasStatus: Bool) -> CGFloat {
-        usageHeight + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(124 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
+        usageHeight + 26 + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(124 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
     }
 
     /// Today's line and one line per provider, on a card.
@@ -213,6 +213,18 @@ struct DesktopSessionTray: View {
     private var footer: some View {
         VStack(spacing: 9) {
             Rectangle().fill(theme.panelHighlight.swiftUI).frame(height: 1)
+            HStack(spacing: 8) {
+                Text("Cat opacity").font(.system(size: 10, weight: .semibold, design: .rounded))
+                Slider(value: Binding(get: { model.selection.catOpacity }, set: { model.setOpacity($0) }),
+                       in: DesktopCatSelection.opacityRange) { editing in
+                    if !editing { model.saveOpacity() }
+                }
+                .controlSize(.mini)
+                .tint(theme.accent.swiftUI)
+                Text(verbatim: "\(Int((model.selection.catOpacity * 100).rounded()))%")
+                    .font(.system(size: 10, weight: .bold, design: .rounded)).monospacedDigit()
+                    .frame(width: 34, alignment: .trailing)
+            }
             HStack {
                 Toggle("Meow on completion", isOn: Binding(get: { model.selection.soundEnabled },
                                                            set: { model.setSound($0) }))

@@ -27,6 +27,7 @@ struct DesktopCatView: View {
                     .interpolation(.none)
                     .frame(width: side, height: side)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .opacity(model.selection.catOpacity)
             }
             ForEach(hearts, id: \.self) { id in
                 DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }

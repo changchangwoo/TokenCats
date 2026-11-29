@@ -54,4 +54,13 @@ extension DesktopCatSelectionTests {
         selection.size = 10_000
         #expect(selection.catSize == 384)
     }
+
+    @Test func opacityDefaultsToSolidAndNeverReachesInvisible() {
+        var selection = DesktopCatSelection()
+        #expect(selection.catOpacity == 1)
+        selection.opacity = 0
+        #expect(selection.catOpacity == 0.2)
+        selection.opacity = 0.55
+        #expect(selection.catOpacity == 0.55)
+    }
 }

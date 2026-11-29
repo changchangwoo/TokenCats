@@ -5,7 +5,6 @@ struct DesktopCatBubble: View {
     @ObservedObject private var usage = DesktopCatUsageModel.shared
     @ObservedObject private var churu = ChuruModel.shared
     @ObservedObject private var store = StoreModel.shared
-    @ObservedObject private var hub = AgentHub.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
 
     static let size = CGSize(width: 260, height: 78)
@@ -23,10 +22,6 @@ struct DesktopCatBubble: View {
                     line(icon: "checkmark.circle.fill", color: Color(red: 0.30, green: 0.69, blue: 0.42),
                          text: Text("\(event.title) is done"))
                 }
-            } else if let waiting = hub.sessions.first(where: { $0.state == .needsApproval }) {
-                // The one state that waits on the user stays up until it is answered.
-                line(icon: "questionmark.circle.fill", color: .orange,
-                     text: Text("\(Self.short(waiting.terminalTitle ?? waiting.folderName)) needs you"))
             }
             if let alert = usage.spokenAlert ?? (usage.hovering ? usage.alert : nil) {
                 line(icon: "exclamationmark.triangle.fill", color: alert.tier == .critical ? .red : .orange,
@@ -46,10 +41,6 @@ struct DesktopCatBubble: View {
         .animation(.easeOut(duration: 0.15), value: usage.hovering)
         .animation(.easeOut(duration: 0.15), value: usage.spokenAlert)
         .animation(.easeOut(duration: 0.15), value: usage.event)
-    }
-
-    private static func short(_ title: String) -> String {
-        title.count > 26 ? String(title.prefix(25)) + "…" : title
     }
 
     private func line(icon: String, color: Color, text: Text) -> some View {
