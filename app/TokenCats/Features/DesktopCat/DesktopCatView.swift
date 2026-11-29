@@ -79,7 +79,8 @@ struct DesktopCatView: View {
     }
 
     /// Working says nothing. Needing approval is the one state that waits on the user, so it stays and bobs.
-    /// Done and error are said once in a bubble; an error then leaves a small dot until the list is opened.
+    /// Done is said in the text bubble only. An error also shows a pixel bubble, then leaves a small dot until
+    /// the list has been opened.
     @ViewBuilder private var mark: some View {
         let scale = max(1, side / 96)
         if badge == .needsApproval {
@@ -111,7 +112,8 @@ struct DesktopCatView: View {
         let title = hub.sessions.first { $0.id == id }.map { $0.terminalTitle ?? $0.folderName }
             ?? hub.results.first { $0.id == id }?.title
         if let title { DesktopCatUsageModel.shared.announce(badge, title: title) }
-        guard badge != .needsApproval else { return }
+        // The bubble already says a turn is done; only an error also gets the pixel mark.
+        guard badge == .error else { return }
         sayTask?.cancel()
         withAnimation(.easeOut(duration: 0.15)) { said = badge }
         sayTask = Task { @MainActor in
