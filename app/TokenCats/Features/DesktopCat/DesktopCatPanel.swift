@@ -8,11 +8,15 @@ final class DesktopCatPanel {
     private let model = DesktopCatModel.shared
     private var catPanel: NSPanel?
     private var trayPanel: NSPanel?
+    private var bubblePanel: NSPanel?
     private var subscriptions: Set<AnyCancellable> = []
 
     private init() {
         model.$selection.map(\.catID).removeDuplicates().sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
+        }.store(in: &subscriptions)
+        model.$selection.map(\.catSize).removeDuplicates().dropFirst().sink { [weak self] _ in
+            DispatchQueue.main.async { self?.resize() }
         }.store(in: &subscriptions)
         model.$temporarilyHidden.sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
@@ -50,10 +54,13 @@ final class DesktopCatPanel {
         guard model.visibleCatID != nil else {
             catPanel?.orderOut(nil)
             trayPanel?.orderOut(nil)
+            bubblePanel?.orderOut(nil)
+            DesktopCatUsageModel.shared.setActive(false)
             return
         }
-        if catPanel == nil { catPanel = makePanel(size: NSSize(width: 112, height: 112)) }
+        if catPanel == nil { catPanel = makePanel(size: panelSize) }
         guard let catPanel else { return }
+        catPanel.setContentSize(panelSize)
         catPanel.contentView = NSHostingView(rootView: DesktopCatView(
             onTap: { [weak self] in self?.toggleTray() },
             onDrag: { [weak self] delta in self?.drag(by: delta) },
@@ -64,6 +71,49 @@ final class DesktopCatPanel {
             catPanel.setFrameOrigin(NSPoint(x: screen.visibleFrame.maxX - 152, y: screen.visibleFrame.minY + 70))
         }
         catPanel.orderFrontRegardless()
+        showBubble()
+        DesktopCatUsageModel.shared.setActive(true)
+    }
+
+    private var panelSize: NSSize {
+        let side = model.selection.catSize + DesktopCatView.margin
+        return NSSize(width: side, height: side)
+    }
+
+    /// Grows and shrinks around the cat's feet, so it stays where it was put.
+    private func resize() {
+        guard let catPanel, model.visibleCatID != nil else { return }
+        let old = catPanel.frame
+        let size = panelSize
+        let origin = clamped(NSPoint(x: old.midX - size.width / 2, y: old.minY), size: size)
+        catPanel.setFrame(NSRect(origin: origin, size: size), display: true)
+        model.setPosition(x: origin.x, y: origin.y)
+        trayPanel?.orderOut(nil)
+        placeBubble()
+    }
+
+    /// The bubble is its own click-through panel, so it never blocks what is under it.
+    private func showBubble() {
+        if bubblePanel == nil {
+            let panel = makePanel(size: DesktopCatBubble.size)
+            panel.ignoresMouseEvents = true
+            panel.contentView = NSHostingView(rootView: DesktopCatBubble().localized())
+            bubblePanel = panel
+        }
+        placeBubble()
+        bubblePanel?.orderFrontRegardless()
+    }
+
+    private func placeBubble() {
+        guard let catPanel, let bubblePanel else { return }
+        let size = DesktopCatBubble.size
+        var origin = NSPoint(x: catPanel.frame.midX - size.width / 2, y: catPanel.frame.maxY - 6)
+        // No room above (cat at the top of the screen): the bubble hangs below instead.
+        if let visible = (NSScreen.screens.first { $0.frame.intersects(catPanel.frame) } ?? NSScreen.main)?.visibleFrame,
+           origin.y + size.height > visible.maxY {
+            origin.y = catPanel.frame.minY - size.height + 6
+        }
+        bubblePanel.setFrameOrigin(origin)
     }
 
     private func makePanel(size: NSSize) -> NSPanel {
@@ -80,6 +130,8 @@ final class DesktopCatPanel {
 
     private func toggleTray() {
         if let trayPanel, trayPanel.isVisible { trayPanel.orderOut(nil); return }
+        DesktopCatUsageModel.shared.refreshTokens()
+        DesktopCatUsageModel.shared.refreshLimits()
         let hub = AgentHub.shared
         let count = hub.sessions.count + hub.results.filter { result in
             !hub.sessions.contains(where: { $0.id == result.id })
@@ -104,6 +156,7 @@ final class DesktopCatPanel {
         let point = clamped(NSPoint(x: origin.x + delta.width, y: origin.y - delta.height), size: catPanel.frame.size)
         catPanel.setFrameOrigin(point)
         trayPanel?.orderOut(nil)
+        placeBubble()
     }
 
     private func savePosition() {
@@ -117,6 +170,7 @@ final class DesktopCatPanel {
         catPanel.setFrameOrigin(point)
         model.setPosition(x: point.x, y: point.y)
         trayPanel?.orderOut(nil)
+        placeBubble()
     }
 
     private func clamped(_ point: NSPoint, size: NSSize) -> NSPoint {

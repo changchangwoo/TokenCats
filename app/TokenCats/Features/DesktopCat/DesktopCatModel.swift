@@ -30,6 +30,8 @@ final class DesktopCatModel: ObservableObject {
 
     func setSound(_ enabled: Bool) { selection.soundEnabled = enabled; save() }
 
+    func setSize(_ size: Double) { selection.size = size; save() }
+
     func setPosition(x: Double, y: Double) {
         selection.x = x
         selection.y = y

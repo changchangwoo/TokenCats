@@ -40,7 +40,7 @@
 </p>
 
 - With the notch closed, the cats sit on either side of it.
-- Right-click a room cat in Collection and choose **Take to desktop** to keep one cat beside your work. Click it to see Claude Code and Codex session states; click a session to return to its recorded terminal tab. A finished turn makes the cat groom and, if sound is enabled, meow. Drag the cat to reposition it, or return it to the notch from its menu. Only the visible desktop cat earns passive bond points; petting in the room and churu still work as before.
+- Right-click a room cat in Collection and choose **Take to desktop** to keep one cat beside your work. A mark beside it shows whether a session needs approval, failed, finished or is working. Hover it for today's tokens; it speaks up when a usage limit passes 70% and 90%. Click it to see today's usage, limits and Claude Code and Codex session states; click a session to return to its recorded terminal tab. A finished turn makes the cat groom and, if sound is enabled, meow. Drag the cat to reposition it, and right-click it to change its size (48–384 px), mute the meow or return it to the notch. Only the visible desktop cat earns passive bond points; petting in the room and churu still work as before.
 - Hover the notch and the room opens. Inside, the cats walk around, groom themselves, and float a heart when you pet them.
 - Pet a cat, or right-click it to give churu, and its bond level climbs toward 99. Hover a cat to see the level, and switch on "Cat bond levels" in Settings › GitHub profile to show it on your card.
 - Give a cat its own name by right-clicking it in the collection. Up to 16 characters, and a blank name brings back the coat name.

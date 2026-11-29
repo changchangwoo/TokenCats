@@ -5,6 +5,9 @@ struct DesktopSessionTray: View {
     @ObservedObject private var hub = AgentHub.shared
     @ObservedObject private var model = DesktopCatModel.shared
     @ObservedObject private var store = StoreModel.shared
+    @ObservedObject private var churu = ChuruModel.shared
+    @ObservedObject private var limits = UsageLimitsModel.shared
+    @ObservedObject private var display = UIDisplayModel.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
     @State private var notice: LocalizedStringResource?
     let onDismiss: () -> Void
@@ -18,6 +21,7 @@ struct DesktopSessionTray: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
+            usage.padding(.top, 10)
             if live.isEmpty && past.isEmpty {
                 emptyState.padding(.vertical, 18)
             } else {
@@ -62,7 +66,65 @@ struct DesktopSessionTray: View {
     private var trayHeight: CGFloat { Self.preferredHeight(rowCount: live.count + past.count, hasStatus: hasStatus) }
 
     static func preferredHeight(rowCount: Int, hasStatus: Bool) -> CGFloat {
-        rowCount == 0 ? 176 : min(400, max(176, CGFloat(110 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0))))
+        usageHeight + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(110 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
+    }
+
+    /// Today's line and one line per provider, on a card.
+    private static let usageHeight: CGFloat = 78
+
+    private var cards: [UsageCard] {
+        UsagePresentation.cards(sources: limits.sources, settings: display.settings.home, now: Date())
+    }
+
+    private var usage: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 5) {
+                Text("Today").font(.system(size: 10, weight: .bold, design: .rounded))
+                Spacer()
+                if let tokens = churu.snapshot?.todayTokens {
+                    Text("\(TokenCount.compact(tokens)) tokens")
+                        .font(.system(size: 10, weight: .heavy, design: .rounded)).monospacedDigit()
+                } else {
+                    Text(verbatim: "…").font(.system(size: 10, weight: .heavy, design: .rounded))
+                }
+            }
+            ForEach(cards.prefix(2)) { card in
+                HStack(spacing: 6) {
+                    Text(verbatim: card.name).font(.system(size: 10, weight: .bold, design: .rounded))
+                    Spacer(minLength: 4)
+                    if card.details.isEmpty {
+                        Text(card.summary.text).font(.system(size: 9, weight: .medium, design: .rounded))
+                            .foregroundStyle(theme.ink.swiftUI.opacity(0.7))
+                    } else {
+                        ForEach(Array(card.details.prefix(3).enumerated()), id: \.offset) { _, detail in
+                            limitChip(detail)
+                        }
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 9).padding(.vertical, 7)
+        .frame(height: Self.usageHeight - 10, alignment: .top)
+        .background(RoundedRectangle(cornerRadius: 8).fill(theme.surface.swiftUI))
+    }
+
+    private func limitChip(_ detail: UsageDetail) -> some View {
+        let color: Color = switch detail.tier {
+        case .critical: .red
+        case .warning: .orange
+        case .normal: theme.ink.swiftUI
+        }
+        return HStack(spacing: 3) {
+            Text(detail.kind.title).foregroundStyle(theme.ink.swiftUI.opacity(0.7))
+            if let value = detail.value {
+                Text(verbatim: value).foregroundStyle(color).monospacedDigit()
+            } else if detail.notes.contains(.reset) {
+                Text("Reset").foregroundStyle(theme.ink.swiftUI.opacity(0.7))
+            }
+        }
+        .font(.system(size: 9, weight: .bold, design: .rounded))
+        .lineLimit(1)
     }
 
     private var header: some View {

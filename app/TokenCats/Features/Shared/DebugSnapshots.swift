@@ -33,9 +33,25 @@ enum DebugSnapshots {
                 let summary = AgentHub.shared.summary
                 let hasStatus = summary.needsApproval + summary.working + summary.unseenDone > 0
                 let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
+                await ChuruModel.shared.refresh()
+                await UsageLimitsModel.shared.refresh()
+                let out = URL(fileURLWithPath: dir)
                 await drawInWindow(DesktopSessionTray(onDismiss: {}),
                                    size: CGSize(width: 330, height: height),
-                                   to: URL(fileURLWithPath: dir).appendingPathComponent("desktop-tray-\(scenario).png"))
+                                   to: out.appendingPathComponent("desktop-tray-\(scenario).png"))
+                // The cat with its badge and the hover bubble, on the first room cat.
+                if DesktopCatModel.shared.cat == nil {
+                    DesktopCatModel.shared.select(StoreModel.shared.household.roomResidents.first?.id)
+                }
+                DesktopCatUsageModel.shared.hovering = true
+                let side = DesktopCatModel.shared.selection.catSize + DesktopCatView.margin
+                await drawInWindow(
+                    VStack(spacing: 0) {
+                        DesktopCatBubble()
+                        DesktopCatView(onTap: {}, onDrag: { _ in }, onDragEnd: {})
+                    }.background(Color.gray.opacity(0.35)),
+                    size: CGSize(width: DesktopCatBubble.size.width, height: DesktopCatBubble.size.height + side),
+                    to: out.appendingPathComponent("desktop-cat-\(scenario).png"))
                 NSApp.terminate(nil)
             }
             return
