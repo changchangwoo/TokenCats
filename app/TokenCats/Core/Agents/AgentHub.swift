@@ -21,6 +21,7 @@ final class AgentHub: ObservableObject {
     @Published private(set) var openAIStatus: ServiceStatus?
     @Published private(set) var openAIIncidentNotice: ServiceStatus?
     @Published private(set) var claudeRequestFailed = false
+    @Published private(set) var desktopCompletion: DesktopCatReaction?
 
     private let storage: DataFiles
     private let now: () -> Date
@@ -77,6 +78,7 @@ final class AgentHub: ObservableObject {
             book.restore(session, now: nowSeconds)
             if let handle = session.orcaTerminal, session.terminalTitle == nil { requestTitle(handle) }
         }
+        book.dropSuperseded(now: nowSeconds)
         restoreFinished = true
         publish()
     }
@@ -91,8 +93,11 @@ final class AgentHub: ObservableObject {
     }
 
     /// The user confirmed a result in its card.
-    func markSeen(_ id: String) {
-        guard recent.markSeen(id) else { return }
+    func markSeen(_ id: String) { markSeen([id] as Set<String>) }
+
+    /// Several results confirmed together, saved once.
+    func markSeen(_ ids: Set<String>) {
+        guard recent.markSeen(ids) else { return }
         storage.results.save(recent)
         publish()
     }
@@ -143,6 +148,7 @@ final class AgentHub: ObservableObject {
     /// Removes sessions whose claude/codex process has exited (Ctrl+C, closed terminal, crash).
     func pruneDeadSessions() {
         book.removeDead(isAlive: locator.isAlive)
+        book.dropSuperseded(now: now().timeIntervalSince1970)
         publish()
     }
 
@@ -157,12 +163,17 @@ final class AgentHub: ObservableObject {
     }
 
     private func apply(_ envelope: HookEnvelope, agent: AgentIdentity?) {
-        book.apply(envelope, agent: agent)
         let id = "\(envelope.provider.rawValue):\(envelope.sessionId)"
+        if let latest = book.sessions[id], envelope.ts < latest.lastEventAt { return }
+        let previousState = book.sessions[id]?.state
+        book.apply(envelope, agent: agent)
+        if let reaction = DesktopCatReaction.forEvent(envelope, previous: previousState) {
+            desktopCompletion = reaction
+        }
         if let session = book.sessions[id] {
             switch envelope.event {
             case "Stop":
-                recordResult(session, .success)
+                if previousState != .turnDone { recordResult(session, .success) }
                 if envelope.provider == .claude {
                     claudeRequestFailed = false
                     pendingFailureKind = nil

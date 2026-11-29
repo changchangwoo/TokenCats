@@ -122,6 +122,17 @@
         }
       }
     },
+    "%@ hit an error": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 오류가 났어요"
+          }
+        }
+      }
+    },
     "%@ hook removed": {
       "extractionState": "manual",
       "localizations": {
@@ -129,6 +140,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 훅 제거됨"
+          }
+        }
+      }
+    },
+    "%@ is done": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 작업 끝!"
+          }
+        }
+      }
+    },
+    "%@ needs you": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 확인이 필요해요"
           }
         }
       }
@@ -710,6 +743,17 @@
         }
       }
     },
+    "Agent sessions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트 세션"
+          }
+        }
+      }
+    },
     "Agent usage limits": {
       "extractionState": "manual",
       "localizations": {
@@ -750,6 +794,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "준비 끝!"
+          }
+        }
+      }
+    },
+    "Allow TokenCats to control Terminal in macOS settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 설정에서 TokenCats의 터미널 제어를 허용해 주세요"
           }
         }
       }
@@ -1007,6 +1062,17 @@
         }
       }
     },
+    "Bond level %lld, on desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친밀도 레벨 %lld, 데스크탑에 있음"
+          }
+        }
+      }
+    },
     "Bought the %@ background": {
       "extractionState": "manual",
       "localizations": {
@@ -1128,6 +1194,17 @@
         }
       }
     },
+    "Cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고양이"
+          }
+        }
+      }
+    },
     "Cat bond levels": {
       "extractionState": "manual",
       "localizations": {
@@ -1146,6 +1223,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 방"
+          }
+        }
+      }
+    },
+    "Cat settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고양이 설정"
           }
         }
       }
@@ -1953,6 +2041,17 @@
         }
       }
     },
+    "Counting today's tokens…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 토큰을 세는 중…"
+          }
+        }
+      }
+    },
     "Counting today's usage": {
       "extractionState": "manual",
       "localizations": {
@@ -2118,6 +2217,17 @@
         }
       }
     },
+    "Desktop cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데스크탑 고양이"
+          }
+        }
+      }
+    },
     "Details": {
       "extractionState": "manual",
       "localizations": {
@@ -2257,6 +2367,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "확률"
+          }
+        }
+      }
+    },
+    "Enable external socket access in cmux settings to jump to this session": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 세션으로 이동하려면 cmux 외부 소켓 접근을 허용해야 합니다"
+          }
+        }
+      }
+    },
+    "Error": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류"
           }
         }
       }
@@ -2778,6 +2910,17 @@
         }
       }
     },
+    "Large": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크게"
+          }
+        }
+      }
+    },
     "Last 365 days": {
       "extractionState": "manual",
       "localizations": {
@@ -3031,6 +3174,17 @@
         }
       }
     },
+    "Meow on completion": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 완료 시 야옹 소리"
+          }
+        }
+      }
+    },
     "Middle floor": {
       "extractionState": "manual",
       "localizations": {
@@ -3119,6 +3273,17 @@
         }
       }
     },
+    "Needs approval": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인 필요"
+          }
+        }
+      }
+    },
     "Needs connection": {
       "extractionState": "manual",
       "localizations": {
@@ -3185,6 +3350,17 @@
         }
       }
     },
+    "No agent sessions yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 에이전트 세션이 없습니다"
+          }
+        }
+      }
+    },
     "No agents to show": {
       "extractionState": "manual",
       "localizations": {
@@ -3214,6 +3390,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "한도 정보 없음"
+          }
+        }
+      }
+    },
+    "None": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
           }
         }
       }
@@ -3328,6 +3515,17 @@
         }
       }
     },
+    "On desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데스크탑에 있음"
+          }
+        }
+      }
+    },
     "On your profile": {
       "extractionState": "manual",
       "localizations": {
@@ -3361,6 +3559,17 @@
         }
       }
     },
+    "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량이, 우클릭하면 크기 같은 메뉴가 나와요."
+          }
+        }
+      }
+    },
     "One cat has to stay in the room": {
       "extractionState": "manual",
       "localizations": {
@@ -3379,6 +3588,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 갱신할 때만"
+          }
+        }
+      }
+    },
+    "Opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투명도"
           }
         }
       }
@@ -3500,6 +3720,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "패널 열기/닫기"
+          }
+        }
+      }
+    },
+    "Open sessions and usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션과 사용량 열기"
           }
         }
       }
@@ -4219,6 +4450,17 @@
         }
       }
     },
+    "Return to notch": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "노치로 돌려보내기"
+          }
+        }
+      }
+    },
     "Returns the cats and churu history to a fresh start. The current data stays in backups.": {
       "extractionState": "manual",
       "localizations": {
@@ -4237,6 +4479,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "바닥 오른쪽"
+          }
+        }
+      }
+    },
+    "Right-click a room cat to take it to desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방 고양이를 우클릭해 데스크탑으로 데려가세요"
           }
         }
       }
@@ -4369,6 +4622,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "장애 공지 중"
+          }
+        }
+      }
+    },
+    "Sessions and usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션과 사용량"
           }
         }
       }
@@ -4538,6 +4802,17 @@
         }
       }
     },
+    "Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크기"
+          }
+        }
+      }
+    },
     "Skip": {
       "extractionState": "manual",
       "localizations": {
@@ -4545,6 +4820,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "건너뛰기"
+          }
+        }
+      }
+    },
+    "Small": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작게"
           }
         }
       }
@@ -4754,6 +5040,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "고등어"
+          }
+        }
+      }
+    },
+    "Take to desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데스크탑으로 데려가기"
           }
         }
       }
@@ -5077,6 +5374,28 @@
         }
       }
     },
+    "This session has no terminal address": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 세션의 터미널 위치를 알 수 없습니다"
+          }
+        }
+      }
+    },
+    "This terminal is not supported yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 지원하지 않는 터미널입니다"
+          }
+        }
+      }
+    },
     "Thu": {
       "extractionState": "manual",
       "localizations": {
@@ -5106,6 +5425,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘"
+          }
+        }
+      }
+    },
+    "Today %@ tokens": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %@ 토큰"
           }
         }
       }
@@ -5568,6 +5898,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "창 그림자"
+          }
+        }
+      }
+    },
+    "Working": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 중"
           }
         }
       }

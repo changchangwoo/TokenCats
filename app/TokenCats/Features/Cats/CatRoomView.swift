@@ -12,6 +12,7 @@ struct CatRoomView: View {
     @AppStorage(AppSettings.Key.batterySaver) private var batterySaver = AppSettings.Default.batterySaver
     @ObservedObject private var store = StoreModel.shared
     @ObservedObject private var bonds = CatBondModel.shared
+    @ObservedObject private var desktop = DesktopCatModel.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var notice = Notice()
 
@@ -49,13 +50,24 @@ struct CatRoomView: View {
                         onPetEnd: { stage.endPet(at: Date()) },
                         onHover: { point in stage.hoverPoint = point },
                         contextMenu: { point in
-                            guard let id = stage.catID(at: point, baseline: baseline),
-                                  let price = store.catalog?.treatPrice,
-                                  bonds.level(of: id) < CatBondRules.maxLevel else { return [] }
-                            let priceText = AppLanguage.shared.string(StoreFormat.churu(price))
-                            return [RoomMenuItem(title: AppLanguage.shared.string("Give churu · \(priceText)")) {
-                                Task { await giveTreat(to: id) }
-                            }]
+                            guard let id = stage.catID(at: point, baseline: baseline) else { return [] }
+                            var items: [RoomMenuItem] = []
+                            if let price = store.catalog?.treatPrice, bonds.level(of: id) < CatBondRules.maxLevel {
+                                let priceText = AppLanguage.shared.string(StoreFormat.churu(price))
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Give churu · \(priceText)")) {
+                                    Task { await giveTreat(to: id) }
+                                })
+                            }
+                            if desktop.selection.catID == id {
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Return to notch")) {
+                                    desktop.select(nil)
+                                })
+                            } else {
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Take to desktop")) {
+                                    desktop.select(id)
+                                })
+                            }
+                            return items
                         })
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -63,8 +75,11 @@ struct CatRoomView: View {
                     if let hovered, let cat = cats.first(where: { $0.id == hovered }) {
                         // One badge per cat (`id`): moving to another cat fades a new badge in there instead of
                         // sliding this one across the room.
-                        BondBadge(level: bonds.level(of: hovered), progress: bonds.progress(of: hovered), theme: theme)
-                            .position(x: min(max(cat.x, 60), geometry.size.width - 60), y: baseline - 108)
+                        let onDesktop = desktop.selection.catID == hovered
+                        BondBadge(level: bonds.level(of: hovered), progress: bonds.progress(of: hovered), theme: theme,
+                                  onDesktop: onDesktop)
+                            .position(x: min(max(cat.x, 60), geometry.size.width - 60),
+                                      y: baseline - (onDesktop ? 114 : 108))
                             .allowsHitTesting(false)
                             .transition(reduceMotion ? .identity : .opacity)
                             .id(hovered)

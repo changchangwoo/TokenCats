@@ -10,7 +10,9 @@ struct AgentLocator: Sendable {
         var current = pid
         for _ in 0..<Self.maxDepth {
             guard let pid = current, pid > 1, let detail = inspector.detail(of: pid) else { return nil }
-            if Self.isAgent(detail, provider: provider) { return AgentIdentity(pid: pid, startedAt: detail.startedAt) }
+            if Self.isAgent(detail, provider: provider) {
+                return AgentIdentity(pid: pid, startedAt: detail.startedAt, tty: detail.tty)
+            }
             current = detail.parentPid
         }
         return nil

@@ -10,7 +10,7 @@ enum CatBondRules {
     static let presenceDailyCap = 1_000
     /// Four points a minute: 250 minutes of running fill a day, one level every 75 minutes.
     static let presencePointsPerMinute = 4
-    /// Elapsed time beyond this is dropped, so sleep and pauses never credit in a lump.
+    /// A gap beyond this is discarded, so sleep and pauses never credit unseen time.
     static let presenceMaxGapMinutes = 5.0
     /// Per accepted heart; the heart cooldown (`CatHeartInteraction.cooldown`) paces it.
     static let petPoints = 10
@@ -59,9 +59,20 @@ struct CatBondBook: Codable, Equatable, Sendable {
     /// A released cat.
     mutating func forget(_ id: String) { bonds[id] = nil }
 
-    /// Credits the time since each cat's last tick, at most `presenceMaxGapMinutes`, within today's cap. The first
-    /// tick only starts the clock. Cats not listed keep their clock, so a cat moved back into the room gets at most
-    /// one capped gap, never the time it was stored. When nothing is credited (cap reached, Lv.99, under a minute)
+    /// Discards the clock when the cat leaves the desktop or is hidden.
+    mutating func pausePresence(for id: String) {
+        guard var record = bonds[id] else { return }
+        record.lastPresenceAt = nil
+        bonds[id] = record
+    }
+
+    mutating func pauseAllPresence() {
+        for id in bonds.keys { pausePresence(for: id) }
+    }
+
+    /// Credits the time since each cat's last tick within today's cap; a long gap is discarded. The first
+    /// tick only starts the clock. Cats not listed keep their clock, but a returning cat cannot earn the hidden gap.
+    /// When nothing is credited (cap reached, Lv.99, under a minute)
     /// the clock stays where it was, so the book is unchanged and nothing needs writing.
     mutating func accruePresence(for ids: [String], now: Date, calendar: Calendar = .current) {
         let today = ChuruLedger.dayKey(now, calendar)
@@ -79,6 +90,12 @@ struct CatBondBook: Codable, Equatable, Sendable {
             let elapsed = now.timeIntervalSince(last) / 60
             if elapsed < 0 {
                 // The clock went backwards; measure from here on.
+                record.lastPresenceAt = now
+                bonds[id] = record
+                continue
+            }
+            if elapsed > CatBondRules.presenceMaxGapMinutes {
+                // The app was asleep, suspended or not visible; none of that interval earns points.
                 record.lastPresenceAt = now
                 bonds[id] = record
                 continue

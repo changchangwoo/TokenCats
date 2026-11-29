@@ -6,6 +6,7 @@ struct RecoveredSession: Equatable, Sendable {
     let cwd: String
     let agent: AgentIdentity
     let orcaTerminal: String?
+    var jumpTarget: SessionJumpTarget? = nil
     let terminalTitle: String?
     let branch: String?
     let state: AgentState
@@ -35,23 +36,33 @@ struct SessionRecovery {
         var found: [String: RecoveredSession] = [:]
         var claimedPids: Set<Int32> = []
 
+        // The newest file write of a process speaks for its newest session only: when one process hosts several
+        // saved sessions, each keeps its own last event, or every launch would make the old ones look fresh.
+        let sessionsPerPid = Dictionary(grouping: snapshots, by: \.agentPid).mapValues(\.count)
         for s in snapshots {
-            let agent = AgentIdentity(pid: s.agentPid, startedAt: s.agentStartedAt)
+            let agent = AgentIdentity(pid: s.agentPid, startedAt: s.agentStartedAt,
+                                      tty: inspector.detail(of: s.agentPid)?.tty)
             guard locator.isAlive(agent) else { continue }
             found[s.id] = RecoveredSession(
                 provider: s.provider, sessionId: s.sessionId, cwd: s.cwd, agent: agent, orcaTerminal: s.orcaTerminal,
+                jumpTarget: s.jumpTarget,
                 terminalTitle: s.terminalTitle, branch: s.branch, state: .unknown,
-                lastActivity: latest(s.lastEventAt, fileActivity(provider: s.provider, pid: s.agentPid)))
+                lastActivity: (sessionsPerPid[s.agentPid] ?? 1) > 1 && s.lastEventAt != nil
+                    ? s.lastEventAt
+                    : latest(s.lastEventAt, fileActivity(provider: s.provider, pid: s.agentPid)))
             claimedPids.insert(s.agentPid)
         }
 
         for pid in inspector.allPids() where !claimedPids.contains(pid) {
             guard let detail = inspector.detail(of: pid) else { continue }
-            let agent = AgentIdentity(pid: pid, startedAt: detail.startedAt)
-            let terminal = inspector.environment(of: pid)["ORCA_TERMINAL_HANDLE"]
+            let agent = AgentIdentity(pid: pid, startedAt: detail.startedAt, tty: detail.tty)
+            let environment = inspector.environment(of: pid)
+            let terminal = environment["ORCA_TERMINAL_HANDLE"]
+            let target = SessionJumpTarget.detect(environment: environment, tty: detail.tty)
             if AgentLocator.isAgent(detail, provider: .claude), let file = claudeFile(pid) {
                 let r = RecoveredSession(
                     provider: .claude, sessionId: file.sessionId, cwd: file.cwd, agent: agent, orcaTerminal: terminal,
+                    jumpTarget: target,
                     terminalTitle: nil, branch: nil, state: file.state,
                     lastActivity: fileActivity(provider: .claude, pid: pid))
                 if found[r.id] == nil { found[r.id] = r }
@@ -59,6 +70,7 @@ struct SessionRecovery {
                       let id = Self.codexSessionId(fromPath: rollout) {
                 let r = RecoveredSession(
                     provider: .codex, sessionId: id, cwd: detail.cwd ?? "", agent: agent, orcaTerminal: terminal,
+                    jumpTarget: target,
                     terminalTitle: nil, branch: nil, state: .unknown, lastActivity: modifiedAt(rollout))
                 if found[r.id] == nil { found[r.id] = r }
             }

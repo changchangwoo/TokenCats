@@ -7,6 +7,59 @@ import SwiftUI
 enum DebugSnapshots {
     static func runIfRequested() {
         guard let dir = ProcessInfo.processInfo.environment["NC_SNAPSHOT_DIR"] else { return }
+        if ProcessInfo.processInfo.environment["NC_SNAPSHOT_DESKTOP_TRAY"] != nil {
+            Task { @MainActor in
+                let scenario = ProcessInfo.processInfo.environment["NC_SNAPSHOT_DESKTOP_STATE"] ?? "empty"
+                let states: [(AgentProvider, AgentState, String)]
+                switch scenario {
+                case "working": states = [(.claude, .working, "TokenCats · UI work")]
+                case "approval": states = [(.codex, .needsApproval, "side-project · tests")]
+                case "done": states = [(.claude, .turnDone, "TokenCats · UI work")]
+                case "error": states = [(.codex, .error, "side-project · tests")]
+                case "mixed": states = [(.claude, .needsApproval, "TokenCats · UI work"),
+                                         (.codex, .working, "side-project · tests"),
+                                         (.claude, .turnDone, "docs · review")]
+                default: states = []
+                }
+                if !states.isEmpty {
+                    let recovered = states.enumerated().map { index, item in
+                        RecoveredSession(provider: item.0, sessionId: "snapshot-\(index)", cwd: "/tmp/\(item.2)",
+                                         agent: AgentIdentity(pid: Int32(1000 + index), startedAt: "snapshot"),
+                                         orcaTerminal: nil, terminalTitle: item.2, branch: nil, state: item.1)
+                    }
+                    AgentHub.shared.finishRestore(recovered)
+                }
+                let count = DesktopSessionList.rows(sessions: AgentHub.shared.sessions, results: AgentHub.shared.results,
+                                                    now: Date()).count
+                let summary = AgentHub.shared.summary
+                let hasStatus = summary.needsApproval + summary.working + summary.unseenDone > 0
+                let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
+                await ChuruModel.shared.refresh()
+                await UsageLimitsModel.shared.refresh()
+                let out = URL(fileURLWithPath: dir)
+                await drawInWindow(DesktopSessionTray(onDismiss: {}),
+                                   size: CGSize(width: 330, height: height),
+                                   to: out.appendingPathComponent("desktop-tray-\(scenario).png"))
+                // The cat with its badge and the hover bubble, on the first room cat.
+                if DesktopCatModel.shared.cat == nil {
+                    DesktopCatModel.shared.select(StoreModel.shared.household.roomResidents.first?.id)
+                }
+                await drawInWindow(DesktopSessionTray(startInSettings: true, onDismiss: {}),
+                                   size: CGSize(width: 330, height: height),
+                                   to: out.appendingPathComponent("desktop-settings-\(scenario).png"))
+                DesktopCatUsageModel.shared.hovering = true
+                let side = DesktopCatModel.shared.selection.catSize + DesktopCatView.margin
+                await drawInWindow(
+                    VStack(spacing: 0) {
+                        DesktopCatBubble()
+                        DesktopCatView(onTap: {}, onDragTo: { _ in }, onDragEnd: {})
+                    }.background(Color.gray.opacity(0.35)),
+                    size: CGSize(width: DesktopCatBubble.size.width, height: DesktopCatBubble.size.height + side),
+                    to: out.appendingPathComponent("desktop-cat-\(scenario).png"))
+                NSApp.terminate(nil)
+            }
+            return
+        }
         // With NC_SNAPSHOT_CARDS=1, writes the profile card once per background instead of the screens.
         if ProcessInfo.processInfo.environment["NC_SNAPSHOT_CARDS"] != nil {
             Task { @MainActor in

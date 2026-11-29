@@ -42,8 +42,10 @@ struct SessionRecoveryTests {
         let result = SessionRecovery(inspector: inspector, claudeSessionsDirectory: dir, modifiedAt: { $0 == file ? 500 : nil })
             .recover(snapshots: [])
         #expect(result == [RecoveredSession(
-            provider: .claude, sessionId: "b", cwd: "/Users/me/web", agent: AgentIdentity(pid: 200, startedAt: "t0"),
-            orcaTerminal: "term_9", terminalTitle: nil, branch: nil, state: .working, lastActivity: 500)])
+            provider: .claude, sessionId: "b", cwd: "/Users/me/web",
+            agent: AgentIdentity(pid: 200, startedAt: "t0", tty: "ttys001"),
+            orcaTerminal: "term_9", jumpTarget: .init(host: .orca("term_9"), tmux: nil),
+            terminalTitle: nil, branch: nil, state: .working, lastActivity: 500)])
     }
 
     @Test func claudeFileWithoutRequiredFieldsIsSkipped() throws {

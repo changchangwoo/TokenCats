@@ -82,11 +82,11 @@ struct CatBondTests {
         #expect(book.record(of: "black-1").presenceToday == 12)
     }
 
-    @Test func longGapsCreditAtMostFiveMinutes() {
+    @Test func longGapsCreditNothing() {
         var book = CatBondBook()
         book.accruePresence(for: ["black-1"], now: at(12, 9), calendar: seoul)
         book.accruePresence(for: ["black-1"], now: at(12, 17), calendar: seoul)   // the Mac slept 8 hours
-        #expect(book.record(of: "black-1").points == 20)
+        #expect(book.record(of: "black-1").points == 0)
     }
 
     @Test func clockSetBackCreditsNothing() {
@@ -110,11 +110,11 @@ struct CatBondTests {
         }
         #expect(book.record(of: "black-1").points == 1_000)
         #expect(book.record(of: "black-1").presenceToday == 1_000)
-        // Next morning: the day resets, and the long gap still credits only five minutes.
+        // Next morning: the day resets, but the sleeping interval earns nothing.
         book.accruePresence(for: ["black-1"], now: at(13, 9), calendar: seoul)
         #expect(book.record(of: "black-1").day == "2026-10-13")
-        #expect(book.record(of: "black-1").presenceToday == 20)
-        #expect(book.record(of: "black-1").points == 1_020)
+        #expect(book.record(of: "black-1").presenceToday == 0)
+        #expect(book.record(of: "black-1").points == 1_000)
     }
 
     @Test func catsNotListedAreUntouched() {
@@ -124,9 +124,9 @@ struct CatBondTests {
         #expect(book.record(of: "black-1").points == 8)
         #expect(book.record(of: "white-1").points == 0)
         #expect(book.record(of: "white-1").lastPresenceAt == at(12, 9))
-        // Back in the room an hour later: one capped gap, not the hour.
+        // Back after an hour: the hidden interval earns nothing.
         book.accruePresence(for: ["black-1", "white-1"], now: at(12, 10), calendar: seoul)
-        #expect(book.record(of: "white-1").points == 20)
+        #expect(book.record(of: "white-1").points == 0)
     }
 
     @Test func unknownCatIsLevelOneUntilTouched() {

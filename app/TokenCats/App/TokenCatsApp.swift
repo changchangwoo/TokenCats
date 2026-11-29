@@ -78,6 +78,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         AppSettings.migrateLegacy()
         AgentHub.shared.start()
         AgentHub.shared.restoreLive()
+        DesktopCatPanel.shared.start()
         serviceNoticeSubscription = AgentHub.shared.$serviceNotice
             .compactMap { $0 }
             .sink { [weak self] notice in

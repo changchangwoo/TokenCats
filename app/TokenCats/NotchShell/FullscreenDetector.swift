@@ -20,19 +20,29 @@ final class FullscreenDetector: ObservableObject {
         let workspace = NSWorkspace.shared.notificationCenter
         for name in [NSWorkspace.didActivateApplicationNotification, NSWorkspace.activeSpaceDidChangeNotification] {
             observers.append(workspace.addObserver(forName: name, object: nil, queue: .main) { _ in
-                Task { @MainActor in FullscreenDetector.shared.refresh() }
+                Task { @MainActor in FullscreenDetector.shared.refreshSoon() }
             })
         }
         observers.append(NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { _ in
-            Task { @MainActor in FullscreenDetector.shared.refresh() }
+            Task { @MainActor in FullscreenDetector.shared.refreshSoon() }
         })
         let timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { _ in
             Task { @MainActor in FullscreenDetector.shared.refresh() }
         }
         timer.tolerance = 10
         self.timer = timer
+    }
+
+    /// Checks now and again shortly after. The Space-change notice arrives while the leaving full-screen window
+    /// still covers the display, so a single check there reads "still full screen" and nothing corrects it until
+    /// the slow poll, up to half a minute later.
+    func refreshSoon() {
+        refresh()
+        for delay in [0.7, 1.6] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { FullscreenDetector.shared.refresh() }
+        }
     }
 
     func refresh() {

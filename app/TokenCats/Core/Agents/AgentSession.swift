@@ -14,6 +14,7 @@ struct HookEnvelope: Decodable, Equatable, Sendable {
     let tool: String?
     let toolSummary: String?
     let orcaTerminal: String?
+    var terminalEnvironment: [String: String]? = nil
     let ts: Double
     /// Parent of the hook process; the app walks up from it to find the agent process.
     let hookPpid: Int32?
@@ -25,6 +26,7 @@ struct HookEnvelope: Decodable, Equatable, Sendable {
         case sessionId = "session_id"
         case toolSummary = "tool_summary"
         case orcaTerminal = "orca_terminal"
+        case terminalEnvironment = "terminal_target"
         case hookPpid = "hook_ppid"
         case failureKind = "failure_kind"
     }
@@ -34,6 +36,7 @@ struct HookEnvelope: Decodable, Equatable, Sendable {
 struct AgentIdentity: Equatable, Sendable {
     let pid: Int32
     let startedAt: String
+    var tty: String? = nil
 }
 
 enum AgentState: String, Sendable {
@@ -47,6 +50,7 @@ struct AgentSession: Equatable, Identifiable, Sendable {
     var cwd: String
     var state: AgentState
     var orcaTerminal: String?
+    var jumpTarget: SessionJumpTarget? = nil
     var lastEventAt: Double
     var agent: AgentIdentity? = nil
     /// Orca tab title, fetched once; tells apart sessions in the same folder.

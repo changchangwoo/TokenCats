@@ -40,6 +40,7 @@
 </p>
 
 - With the notch closed, the cats sit on either side of it.
+- Right-click a cat in the room or in Collection and choose **Take to desktop** (or pick it in Settings › General) to keep one cat beside your work. A mark beside it shows whether a session needs approval, failed, finished or is working. Hover it for today's tokens; it speaks up when a usage limit passes 70% and 90%. Click it to see today's usage, limits and Claude Code and Codex session states; click a session to return to its recorded terminal tab. A finished turn makes the cat groom and, if sound is enabled, meow. Drag the cat to reposition it, and right-click it to change its size (small, medium or large), mute the meow or return it to the notch. The cat stays in the notch room too; its hover badge says it is on the desktop. Only the visible desktop cat earns passive bond points; petting in the room and churu still work as before.
 - Hover the notch and the room opens. Inside, the cats walk around, groom themselves, and float a heart when you pet them.
 - Pet a cat, or right-click it to give churu, and its bond level climbs toward 99. Hover a cat to see the level, and switch on "Cat bond levels" in Settings › GitHub profile to show it on your card.
 - Give a cat its own name by right-clicking it in the collection. Up to 16 characters, and a blank name brings back the coat name.
@@ -47,6 +48,10 @@
 - Home shows Claude Code's service status below its usage limits. If a Claude request fails, TokenCats checks the public status page, marks the row red, and explains any reported issue in a banner.
 - The Codex tab shows OpenAI's published Codex Desktop status in the same row. OpenAI does not publish a separate Codex CLI component, and Codex does not currently send TokenCats a reliable API-failure hook.
 - When Claude Code's `/usage` command reports a separate Fable weekly limit, Home shows it beside the 5-hour and weekly limits.
+
+**Session list:** it shows sessions that are working, waiting on you or failed, and turns that ended in the last 30 minutes. The cat says which session finished, and hides while a full-screen app covers its display. A row has an arrow only when its terminal tab was recorded.
+
+**Session jumping:** TokenCats records terminal IDs rather than matching project folders or tab names. Orca, Terminal.app, iTerm2, WezTerm, and cmux have navigation adapters; nested tmux panes are also addressed by pane ID. Terminal.app and iTerm2 may request macOS Automation permission. cmux requires external socket access explicitly enabled by the user (`CMUX_SOCKET_MODE=allowAll`); its default socket mode rejects external apps. If a session or terminal is gone, TokenCats keeps the result unread and shows an error. This feature targets terminal based agent sessions, not chats owned by the Codex desktop app. The adapters outside Orca have not yet been verified end to end on their respective apps.
 
 ### How it works
 

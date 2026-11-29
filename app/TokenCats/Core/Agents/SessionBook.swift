@@ -3,6 +3,8 @@ import Foundation
 /// Pure state rules: hook events in, per-session state out. No I/O.
 struct SessionBook {
     static let dropAfter: Double = 6 * 3600
+    /// How long a finished session stays when its process has moved on to other sessions.
+    static let supersededAfter: Double = 3600
 
     private(set) var sessions: [String: AgentSession] = [:]
 
@@ -21,6 +23,13 @@ struct SessionBook {
         let previousState = session.state
         if !e.cwd.isEmpty { session.cwd = e.cwd }
         if let terminal = e.orcaTerminal { session.orcaTerminal = terminal }
+        var terminalEnvironment = e.terminalEnvironment ?? [:]
+        if terminalEnvironment["ORCA_TERMINAL_HANDLE"] == nil, let orca = e.orcaTerminal {
+            terminalEnvironment["ORCA_TERMINAL_HANDLE"] = orca
+        }
+        if let target = SessionJumpTarget.detect(environment: terminalEnvironment, tty: agent?.tty) {
+            session.jumpTarget = target
+        }
         if session.agent == nil { session.agent = agent }
         session.lastEventAt = e.ts
 
@@ -65,6 +74,7 @@ struct SessionBook {
             stateSince: r.lastActivity ?? now)
         session.terminalTitle = r.terminalTitle
         session.branch = r.branch
+        session.jumpTarget = r.jumpTarget
         sessions[r.id] = session
     }
 
@@ -107,6 +117,22 @@ struct SessionBook {
     mutating func markStale(now: Double) {
         for (key, session) in sessions where session.agent == nil && now - session.lastEventAt > Self.dropAfter {
             sessions[key] = nil
+        }
+    }
+
+    /// One long-lived process can host many sessions over days (the Codex app server does). The liveness check
+    /// never removes them, because the process is alive. So among sessions of one process, the ones that are not
+    /// working, not waiting on the user, already looked at and silent for an hour are dropped; the newest stays.
+    mutating func dropSuperseded(now: Double) {
+        let hosted = Dictionary(grouping: sessions.values.filter { $0.agent != nil }) { session in
+            "\(session.agent?.pid ?? 0):\(session.agent?.startedAt ?? "")"
+        }
+        for group in hosted.values where group.count > 1 {
+            let newest = group.max { $0.lastEventAt < $1.lastEventAt }?.id
+            for session in group where session.id != newest {
+                let busy = session.state == .working || session.state == .needsApproval || session.unseenDone
+                if !busy, now - session.lastEventAt > Self.supersededAfter { sessions[session.id] = nil }
+            }
         }
     }
 

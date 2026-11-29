@@ -24,8 +24,26 @@ struct BondBadge: View {
     let level: Int
     let progress: Double
     let theme: RoomTheme
+    /// This cat is also sitting on the desktop; the badge says so.
+    var onDesktop = false
 
     var body: some View {
+        VStack(spacing: 3) {
+            levelRow
+            if onDesktop {
+                Label("On desktop", systemImage: "macwindow")
+                    .font(.system(size: 9, weight: .bold, design: .rounded))
+                    .labelStyle(.titleAndIcon)
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(RoundedRectangle(cornerRadius: onDesktop ? 9 : 11).fill(.black.opacity(0.55)))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(onDesktop ? Text("Bond level \(level), on desktop") : Text("Bond level \(level)"))
+    }
+
+    private var levelRow: some View {
         HStack(spacing: 5) {
             Image(systemName: "heart.fill")
                 .font(.system(size: 9, weight: .bold))
@@ -37,10 +55,5 @@ struct BondBadge: View {
             BondBar(progress: progress, theme: theme)
                 .frame(width: 44)
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 8).padding(.vertical, 4)
-        .background(Capsule().fill(.black.opacity(0.55)))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Bond level \(level)"))
     }
 }

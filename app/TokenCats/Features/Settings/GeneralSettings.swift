@@ -7,6 +7,8 @@ import SwiftUI
 struct GeneralSettings: View {
     @ObservedObject private var language = AppLanguage.shared
     @ObservedObject private var coordinator = NotchCoordinator.shared
+    @ObservedObject private var desktop = DesktopCatModel.shared
+    @ObservedObject private var store = StoreModel.shared
     @AppStorage(AppSettings.Key.shellPreference) private var shellPreference = ShellPreference.default.rawValue
 
     /// The shell the stored choice would run, against the one running now: they differ until a relaunch.
@@ -41,6 +43,20 @@ struct GeneralSettings: View {
                 }
             } footer: {
                 Text("Automatic uses the notch on a Mac with a camera notch and the menu bar everywhere else, where a drawn notch would cover browser tabs.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                Picker("Desktop cat", selection: Binding(get: { desktop.selection.catID ?? "" },
+                                                        set: { desktop.select($0.isEmpty ? nil : $0) })) {
+                    Text("None").tag("")
+                    ForEach(store.household.roomResidentsByEntry, id: \.id) { cat in
+                        Text(CatNames.display(cat, in: store.household).text).tag(cat.id)
+                    }
+                }
+                Toggle("Meow on completion", isOn: Binding(get: { desktop.selection.soundEnabled },
+                                                           set: { desktop.setSound($0) }))
+            } footer: {
+                Text("One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.")
                     .foregroundStyle(.secondary)
             }
             Section("Startup") {
