@@ -9,6 +9,7 @@ final class DesktopCatPanel {
     private var catPanel: NSPanel?
     private var trayPanel: NSPanel?
     private var bubblePanel: NSPanel?
+    private var outsideClickMonitors: [Any] = []
     private var subscriptions: Set<AnyCancellable> = []
 
     private init() {
@@ -53,7 +54,7 @@ final class DesktopCatPanel {
     private func sync() {
         guard model.visibleCatID != nil else {
             catPanel?.orderOut(nil)
-            trayPanel?.orderOut(nil)
+            closeTray()
             bubblePanel?.orderOut(nil)
             DesktopCatUsageModel.shared.setActive(false)
             return
@@ -88,7 +89,7 @@ final class DesktopCatPanel {
         let origin = clamped(NSPoint(x: old.midX - size.width / 2, y: old.minY), size: size)
         catPanel.setFrame(NSRect(origin: origin, size: size), display: true)
         model.setPosition(x: origin.x, y: origin.y)
-        trayPanel?.orderOut(nil)
+        closeTray()
         placeBubble()
     }
 
@@ -129,7 +130,7 @@ final class DesktopCatPanel {
     }
 
     private func toggleTray() {
-        if let trayPanel, trayPanel.isVisible { trayPanel.orderOut(nil); return }
+        if let trayPanel, trayPanel.isVisible { closeTray(); return }
         DesktopCatUsageModel.shared.refreshTokens()
         DesktopCatUsageModel.shared.refreshLimits()
         // Opening the list is looking at it: finished and failed marks clear, the rows stay.
@@ -145,17 +146,40 @@ final class DesktopCatPanel {
         trayPanel.setContentSize(NSSize(width: 330, height: height))
         trayPanel.hasShadow = true
         trayPanel.contentView = NSHostingView(rootView: DesktopSessionTray(onDismiss: { [weak self] in
-            self?.trayPanel?.orderOut(nil)
+            self?.closeTray()
         }).localized())
         let candidate = NSPoint(x: catPanel.frame.midX - 165, y: catPanel.frame.maxY + 8)
         trayPanel.setFrameOrigin(clamped(candidate, size: trayPanel.frame.size))
         trayPanel.orderFrontRegardless()
+        watchOutsideClicks()
+    }
+
+    private func closeTray() {
+        trayPanel?.orderOut(nil)
+        outsideClickMonitors.forEach(NSEvent.removeMonitor)
+        outsideClickMonitors = []
+    }
+
+    /// The list closes on a click anywhere else: in another app (global) or in another TokenCats window (local).
+    /// A click on the cat is left to the cat, which toggles the list itself.
+    private func watchOutsideClicks() {
+        guard outsideClickMonitors.isEmpty else { return }
+        let mask: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        if let global = NSEvent.addGlobalMonitorForEvents(matching: mask, handler: { [weak self] _ in
+            MainActor.assumeIsolated { self?.closeTray() }
+        }) { outsideClickMonitors.append(global) }
+        if let local = NSEvent.addLocalMonitorForEvents(matching: mask, handler: { [weak self] event in
+            MainActor.assumeIsolated {
+                if let self, event.window !== self.trayPanel, event.window !== self.catPanel { self.closeTray() }
+            }
+            return event
+        }) { outsideClickMonitors.append(local) }
     }
 
     private func move(to origin: NSPoint) {
         guard let catPanel else { return }
         catPanel.setFrameOrigin(clamped(origin, size: catPanel.frame.size))
-        trayPanel?.orderOut(nil)
+        closeTray()
         placeBubble()
     }
 
@@ -169,7 +193,7 @@ final class DesktopCatPanel {
         let point = clamped(catPanel.frame.origin, size: catPanel.frame.size)
         catPanel.setFrameOrigin(point)
         model.setPosition(x: point.x, y: point.y)
-        trayPanel?.orderOut(nil)
+        closeTray()
         placeBubble()
     }
 
