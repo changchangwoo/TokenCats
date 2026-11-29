@@ -43,16 +43,49 @@ drawing over it works too.
 
 ## Room backgrounds: `rooms/<theme>/`
 
-The `wall` and `floor` sources. These are free-size originals: the script scales and crops them to the card width
-(840pt).
+One background is one folder holding a `wall` and a `floor` source (PNG or JPEG). They are 3:1 pictures; the import
+scales them to the card width (840pt) and keeps the band that `top` picks (0 = the top edge, 1 = the bottom edge):
+132pt for the wall and 68pt for the floor.
 
 ```bash
 swift scripts/import-room-art.swift wall  art-src/rooms/<theme>/wall.png  <theme> [top]
 swift scripts/import-room-art.swift floor art-src/rooms/<theme>/floor.png <theme> [top]
 ```
 
-The output is `app/TokenCats/Resources/RoomArt/room-<theme>-wall.png` and `-floor.png` (1x and @2x). A new theme also
-goes into `Resources/room-themes.json` (colours) and `store-catalog.json` (price).
+The output is `app/TokenCats/Resources/RoomArt/room-<theme>-wall.png` and `-floor.png` (1x and @2x). Import again with
+the same `top` and you get the same pictures, so redo a room with the values below (keep `top` to two decimals). They
+reproduce the shipped 1x and @2x pictures exactly; `swift scripts/build-room-art-refs.swift` measures them again and
+fails if a picture no longer comes from its source.
+
+| Background | Name | Wall `top` | Floor `top` |
+|---|---|---|---|
+| `cozy` (`.jpg`) | 포근한 방 | 0 | 0 |
+| `night` | 밤 | 0.3 | 0 |
+| `sakura` | 벚꽃 | 0 | 0 |
+| `forest` | 숲 | 0.5 | 0 |
+| `halloween` | 할로윈 | 0.8 | 0 |
+| `snowfall` | 함박눈 | 0.98 | 0 |
+| `christmas-cabin` | 크리스마스 오두막 | 0.86 | 0.22 |
+
+[`docs/design/room-art/rooms-lineup.png`](../docs/design/room-art/rooms-lineup.png) shows every background as the card
+shows it. A new background also goes into `Resources/room-themes.json` (colours) and `store-catalog.json` (price). The
+rules (what the card and the notch show, the colour contrast minimums, the steps for adding one) are in
+**[`room.rules` in `AGENTS.md`](../AGENTS.md#roomrules)**. To generate a new background or prop that matches the
+existing ones (prompts and style reference sheets), see
+[`docs/design/room-art-prompts.md`](../docs/design/room-art-prompts.md).
+
+## Room props
+
+Props (the hiding box, cat tower, yarn ball) have no source in this folder. Each is imported from one picture on a
+solid black backdrop:
+
+```bash
+swift scripts/import-prop-art.swift <picture> prop-<name> <height in points>
+```
+
+It writes `RoomArt/prop-<name>.png` (1x and @2x) and prints the size to put in `RoomProp.art`. The black backdrop is
+removed only from a picture without an alpha channel, and registering a prop takes a few code changes; both are in
+**[`room.rules`](../AGENTS.md#roomrules)**.
 
 ## Menu bar icon: `menubar/cat-face.png`
 
