@@ -51,6 +51,16 @@
         "panel": "#3A2A4A", "ink": "#F6ECFA", "accent": "#F6B060", "stamp": "#7A3E12"
       },
       "levels": ["#1F1529", "#7A4A6A", "#C2703E", "#F6B060"]
+    },
+    {
+      "id": "snowfall",
+      "name": { "en": "Snowfall", "ko": "함박눈" },
+      "art": { "wall": "room-snowfall-wall", "floor": "room-snowfall-floor" },
+      "colors": {
+        "wall": "#BCD3EB", "floor": "#D1DCF3", "edge": "#29386D", "floorEdge": "#CADAF0",
+        "panel": "#1F2238", "ink": "#F1F5FF", "accent": "#E8F6FF", "stamp": "#3A547D"
+      },
+      "levels": ["#30365A", "#4F6AB8", "#86A2EE", "#E8F6FF"]
     }
   ]
 }
