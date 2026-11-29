@@ -51,14 +51,17 @@ struct DesktopCatView: View {
         .accessibilityElement()
         .accessibilityLabel("Open sessions and usage")
         .accessibilityAddTraits(.isButton)
-        .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { _ in
+        .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { reaction in
             guard model.visibleCatID != nil else { return }
             groom()
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
-            say(.done)
+            say(.done, about: reaction.sessionID)
         }
         .onChange(of: unseenErrors) { old, new in
-            if !new.subtracting(old).isEmpty { say(.error) }
+            if let id = new.subtracting(old).first { say(.error, about: id) }
+        }
+        .onChange(of: awaitingApproval) { old, new in
+            if let id = new.subtracting(old).first { say(.needsApproval, about: id) }
         }
         .onAppear(perform: startIdleLife)
         .onDisappear {
@@ -97,7 +100,16 @@ struct DesktopCatView: View {
         }
     }
 
-    private func say(_ badge: DesktopCatBadge) {
+    private var awaitingApproval: Set<String> {
+        Set(hub.sessions.filter { $0.state == .needsApproval }.map(\.id))
+    }
+
+    /// The pixel mark by the cat, and the session's name in the bubble above it.
+    private func say(_ badge: DesktopCatBadge, about id: String) {
+        let title = hub.sessions.first { $0.id == id }.map { $0.terminalTitle ?? $0.folderName }
+            ?? hub.results.first { $0.id == id }?.title
+        if let title { DesktopCatUsageModel.shared.announce(badge, title: title) }
+        guard badge != .needsApproval else { return }
         sayTask?.cancel()
         withAnimation(.easeOut(duration: 0.15)) { said = badge }
         sayTask = Task { @MainActor in

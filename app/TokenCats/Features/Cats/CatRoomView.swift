@@ -50,13 +50,24 @@ struct CatRoomView: View {
                         onPetEnd: { stage.endPet(at: Date()) },
                         onHover: { point in stage.hoverPoint = point },
                         contextMenu: { point in
-                            guard let id = stage.catID(at: point, baseline: baseline),
-                                  let price = store.catalog?.treatPrice,
-                                  bonds.level(of: id) < CatBondRules.maxLevel else { return [] }
-                            let priceText = AppLanguage.shared.string(StoreFormat.churu(price))
-                            return [RoomMenuItem(title: AppLanguage.shared.string("Give churu · \(priceText)")) {
-                                Task { await giveTreat(to: id) }
-                            }]
+                            guard let id = stage.catID(at: point, baseline: baseline) else { return [] }
+                            var items: [RoomMenuItem] = []
+                            if let price = store.catalog?.treatPrice, bonds.level(of: id) < CatBondRules.maxLevel {
+                                let priceText = AppLanguage.shared.string(StoreFormat.churu(price))
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Give churu · \(priceText)")) {
+                                    Task { await giveTreat(to: id) }
+                                })
+                            }
+                            if desktop.selection.catID == id {
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Return to notch")) {
+                                    desktop.select(nil)
+                                })
+                            } else {
+                                items.append(RoomMenuItem(title: AppLanguage.shared.string("Take to desktop")) {
+                                    desktop.select(id)
+                                })
+                            }
+                            return items
                         })
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }

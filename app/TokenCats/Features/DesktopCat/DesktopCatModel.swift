@@ -5,7 +5,10 @@ import Foundation
 final class DesktopCatModel: ObservableObject {
     static let shared = DesktopCatModel()
     @Published private(set) var selection: DesktopCatSelection
-    @Published var temporarilyHidden = false
+    /// Hidden for now by the system state, not by the user's choice; the selection is kept.
+    @Published private(set) var temporarilyHidden = false
+    enum HideReason: Hashable { case screenLocked, fullscreen }
+    private var hideReasons: Set<HideReason> = []
     private var householdChanges: AnyCancellable?
 
     private init() {
@@ -38,10 +41,12 @@ final class DesktopCatModel: ObservableObject {
         save()
     }
 
-    func setHidden(_ hidden: Bool) {
-        guard temporarilyHidden != hidden else { return }
-        temporarilyHidden = hidden
-        if hidden { CatBondModel.shared.pausePresence(for: selection.catID) }
+    func setHidden(_ hidden: Bool, for reason: HideReason) {
+        if hidden { hideReasons.insert(reason) } else { hideReasons.remove(reason) }
+        let next = !hideReasons.isEmpty
+        guard temporarilyHidden != next else { return }
+        temporarilyHidden = next
+        if next { CatBondModel.shared.pausePresence(for: selection.catID) }
     }
 
     private func save() { _ = DataFiles.live.desktopCat.save(selection) }

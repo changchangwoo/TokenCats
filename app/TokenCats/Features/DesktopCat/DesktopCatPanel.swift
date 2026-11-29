@@ -22,6 +22,9 @@ final class DesktopCatPanel {
         model.$temporarilyHidden.sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
         }.store(in: &subscriptions)
+        FullscreenDetector.shared.$fullscreenStatus.sink { [weak self] status in
+            DispatchQueue.main.async { self?.applyFullscreen(status) }
+        }.store(in: &subscriptions)
     }
 
     private var observing = false
@@ -37,11 +40,11 @@ final class DesktopCatPanel {
         observing = true
         let distributed = DistributedNotificationCenter.default()
         distributed.addObserver(forName: .init("com.apple.screenIsLocked"), object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { DesktopCatModel.shared.setHidden(true) }
+            MainActor.assumeIsolated { DesktopCatModel.shared.setHidden(true, for: .screenLocked) }
         }
         distributed.addObserver(forName: .init("com.apple.screenIsUnlocked"), object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
-                DesktopCatModel.shared.setHidden(false)
+                DesktopCatModel.shared.setHidden(false, for: .screenLocked)
                 self?.reclamp()
             }
         }
@@ -74,6 +77,15 @@ final class DesktopCatPanel {
         catPanel.orderFrontRegardless()
         showBubble()
         DesktopCatUsageModel.shared.setActive(true)
+    }
+
+    /// A full-screen app on the cat's display (a video, a talk, a game) sends the cat away until it ends.
+    private func applyFullscreen(_ status: [String: Bool]) {
+        let spot = catPanel.map { NSPoint(x: $0.frame.midX, y: $0.frame.midY) }
+            ?? model.selection.x.flatMap { x in model.selection.y.map { NSPoint(x: x, y: $0) } }
+        let screen = spot.flatMap { point in NSScreen.screens.first { $0.frame.contains(point) } } ?? NSScreen.main
+        let covered = screen?.displayUUID.flatMap { status[$0] } ?? false
+        model.setHidden(covered, for: .fullscreen)
     }
 
     private var panelSize: NSSize {
@@ -133,12 +145,8 @@ final class DesktopCatPanel {
         if let trayPanel, trayPanel.isVisible { closeTray(); return }
         DesktopCatUsageModel.shared.refreshTokens()
         DesktopCatUsageModel.shared.refreshLimits()
-        // Opening the list is looking at it: finished and failed marks clear, the rows stay.
-        for result in AgentHub.shared.results where !result.seen { AgentHub.shared.markSeen(result.id) }
         let hub = AgentHub.shared
-        let count = hub.sessions.count + hub.results.filter { result in
-            !hub.sessions.contains(where: { $0.id == result.id })
-        }.count
+        let count = DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, now: Date()).count
         let hasStatus = hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0
         let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
         if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height)) }
@@ -155,6 +163,10 @@ final class DesktopCatPanel {
     }
 
     private func closeTray() {
+        if trayPanel?.isVisible == true {
+            // The list was looked at: finished and failed marks clear once it closes, so its rows stay while open.
+            for result in AgentHub.shared.results where !result.seen { AgentHub.shared.markSeen(result.id) }
+        }
         trayPanel?.orderOut(nil)
         outsideClickMonitors.forEach(NSEvent.removeMonitor)
         outsideClickMonitors = []
@@ -186,6 +198,7 @@ final class DesktopCatPanel {
     private func savePosition() {
         guard let point = catPanel?.frame.origin else { return }
         model.setPosition(x: point.x, y: point.y)
+        applyFullscreen(FullscreenDetector.shared.fullscreenStatus)
     }
 
     func reclamp() {

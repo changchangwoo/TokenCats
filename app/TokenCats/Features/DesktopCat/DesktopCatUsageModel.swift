@@ -10,6 +10,23 @@ final class DesktopCatUsageModel: ObservableObject {
     /// The same warning while the cat is saying it unprompted.
     @Published private(set) var spokenAlert: DesktopLimitAlert?
     @Published var hovering = false
+    /// What just happened and where, said for a few seconds: "TokenCats is done".
+    @Published private(set) var event: Event?
+    private var eventTask: Task<Void, Never>?
+
+    struct Event: Equatable {
+        let badge: DesktopCatBadge
+        let title: String
+    }
+
+    func announce(_ badge: DesktopCatBadge, title: String) {
+        eventTask?.cancel()
+        event = Event(badge: badge, title: title.count > 26 ? String(title.prefix(25)) + "…" : title)
+        eventTask = Task {
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { event = nil }
+        }
+    }
     private var gate = DesktopLimitAlertGate()
     private var timer: Timer?
     private var speakTask: Task<Void, Never>?
@@ -23,6 +40,8 @@ final class DesktopCatUsageModel: ObservableObject {
             timer = nil
             speakTask?.cancel()
             spokenAlert = nil
+            eventTask?.cancel()
+            event = nil
             hovering = false
             return
         }

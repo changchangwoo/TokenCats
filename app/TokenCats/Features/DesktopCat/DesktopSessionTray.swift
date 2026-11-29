@@ -13,16 +13,15 @@ struct DesktopSessionTray: View {
     let onDismiss: () -> Void
 
     private var theme: RoomTheme { store.theme(id: backgroundID) }
-    private var live: [AgentSession] { hub.sessions.sorted { priority($0) < priority($1) } }
-    private var past: [RecentResult] {
-        hub.results.filter { result in !hub.sessions.contains(where: { $0.id == result.id }) }
+    private var rows: [DesktopSessionRow] {
+        DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, now: Date())
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
             usage.padding(.top, 10)
-            if live.isEmpty && past.isEmpty {
+            if rows.isEmpty {
                 emptyState.padding(.vertical, 18)
             } else {
                 if hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0 {
@@ -30,17 +29,7 @@ struct DesktopSessionTray: View {
                 }
                 ScrollView {
                     VStack(spacing: 6) {
-                        ForEach(live) { session in
-                            row(title: session.terminalTitle ?? session.folderName,
-                                provider: session.provider, status: state(session.state),
-                                color: stateColor(session.state), target: session.jumpTarget, id: session.id)
-                        }
-                        ForEach(past) { result in
-                            row(title: result.title, provider: result.provider,
-                                status: result.outcome == .error ? "Error" : "Done",
-                                color: result.outcome == .error ? .red : theme.accent.swiftUI,
-                                target: result.jumpTarget, id: result.id)
-                        }
+                        ForEach(rows) { row in sessionRow(row) }
                     }
                     .padding(.top, 10)
                 }
@@ -65,10 +54,10 @@ struct DesktopSessionTray: View {
     }
 
     private var hasStatus: Bool { hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0 }
-    private var trayHeight: CGFloat { Self.preferredHeight(rowCount: live.count + past.count, hasStatus: hasStatus) }
+    private var trayHeight: CGFloat { Self.preferredHeight(rowCount: rows.count, hasStatus: hasStatus) }
 
     static func preferredHeight(rowCount: Int, hasStatus: Bool) -> CGFloat {
-        usageHeight + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(110 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
+        usageHeight + (rowCount == 0 ? 176 : min(400, max(176, CGFloat(124 + min(rowCount, 7) * 40 + (hasStatus ? 30 : 0)))))
     }
 
     /// Today's line and one line per provider, on a card.
@@ -180,29 +169,34 @@ struct DesktopSessionTray: View {
         .background(Capsule().fill(theme.surface.swiftUI))
     }
 
-    private func row(title: String, provider: AgentProvider, status: LocalizedStringResource,
-                     color: Color, target: SessionJumpTarget?, id: String) -> some View {
-        Button { jump(to: id, target: target, notice: $notice) } label: {
+    private func sessionRow(_ row: DesktopSessionRow) -> some View {
+        let color = color(row.status)
+        return Button { jump(to: row.id, target: row.jumpTarget, notice: $notice) } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 3, height: 28)
-                providerIcon(provider)
+                providerIcon(row.provider)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 11, weight: .bold, design: .rounded)).lineLimit(1)
-                    Text(provider == .claude ? "Claude Code" : "Codex")
+                    Text(row.title).font(.system(size: 11, weight: .bold, design: .rounded)).lineLimit(1)
+                    Text(row.provider == .claude ? "Claude Code" : "Codex")
                         .font(.system(size: 9, weight: .medium, design: .rounded))
                         .foregroundStyle(theme.ink.swiftUI.opacity(0.7))
                 }
                 Spacer(minLength: 3)
-                Text(status).font(.system(size: 9, weight: .bold, design: .rounded))
+                Text(label(row.status)).font(.system(size: 9, weight: .bold, design: .rounded))
                     .foregroundStyle(color)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(theme.ink.swiftUI.opacity(0.55))
+                // The arrow promises a jump, so it shows only where one can happen.
+                if row.canJump {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(theme.ink.swiftUI.opacity(0.55))
+                }
             }
             .padding(.horizontal, 9).padding(.vertical, 7)
             .background(RoundedRectangle(cornerRadius: 8).fill(theme.surface.swiftUI))
         }
         .buttonStyle(.plain)
+        // Not `.disabled`: that would dim a row that is still worth reading.
+        .allowsHitTesting(row.canJump)
     }
 
     private func providerIcon(_ provider: AgentProvider) -> some View {
@@ -238,32 +232,20 @@ struct DesktopSessionTray: View {
         }
     }
 
-    private func priority(_ session: AgentSession) -> Int {
-        switch session.state {
-        case .needsApproval: 0
-        case .error: 1
-        case .turnDone: 2
-        case .working: 3
-        default: 4
-        }
-    }
-
-    private func state(_ value: AgentState) -> LocalizedStringResource {
-        switch value {
+    private func label(_ status: DesktopSessionRow.Status) -> LocalizedStringResource {
+        switch status {
         case .needsApproval: "Needs approval"
         case .error: "Error"
-        case .turnDone: "Done"
+        case .done: "Done"
         case .working: "Working"
-        default: "Idle"
         }
     }
 
-    private func stateColor(_ value: AgentState) -> Color {
-        switch value {
+    private func color(_ status: DesktopSessionRow.Status) -> Color {
+        switch status {
         case .needsApproval: .orange
         case .error: .red
-        case .working, .turnDone: theme.accent.swiftUI
-        default: theme.ink.swiftUI.opacity(0.65)
+        case .done, .working: theme.accent.swiftUI
         }
     }
 }

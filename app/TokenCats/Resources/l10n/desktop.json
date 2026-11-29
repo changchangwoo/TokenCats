@@ -3,7 +3,6 @@
   "Needs approval": "확인 필요",
   "Working": "작업 중",
   "Error": "오류",
-  "Idle": "대기 중",
   "No agent sessions yet": "아직 에이전트 세션이 없습니다",
   "Meow on completion": "작업 완료 시 야옹 소리",
   "Return cat to notch": "고양이를 노치로 돌려보내기",
@@ -20,5 +19,11 @@
   "Open sessions and usage": "세션과 사용량 열기",
   "Today %@ tokens": "오늘 %@ 토큰",
   "Counting today's tokens…": "오늘 토큰을 세는 중…",
-  "Bond level %lld, on desktop": "친밀도 레벨 %lld, 데스크탑에 있음"
+  "Bond level %lld, on desktop": "친밀도 레벨 %lld, 데스크탑에 있음",
+  "%@ needs you": "%@ 확인이 필요해요",
+  "%@ hit an error": "%@ 오류가 났어요",
+  "%@ is done": "%@ 작업 끝!",
+  "Desktop cat": "데스크탑 고양이",
+  "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량이, 우클릭하면 크기 같은 메뉴가 나와요.",
+  "None": "없음"
 }

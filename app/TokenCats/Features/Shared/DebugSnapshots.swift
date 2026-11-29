@@ -29,7 +29,8 @@ enum DebugSnapshots {
                     }
                     AgentHub.shared.finishRestore(recovered)
                 }
-                let count = AgentHub.shared.sessions.count + AgentHub.shared.results.count
+                let count = DesktopSessionList.rows(sessions: AgentHub.shared.sessions, results: AgentHub.shared.results,
+                                                    now: Date()).count
                 let summary = AgentHub.shared.summary
                 let hasStatus = summary.needsApproval + summary.working + summary.unseenDone > 0
                 let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)

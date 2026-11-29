@@ -122,6 +122,17 @@
         }
       }
     },
+    "%@ hit an error": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 오류가 났어요"
+          }
+        }
+      }
+    },
     "%@ hook removed": {
       "extractionState": "manual",
       "localizations": {
@@ -129,6 +140,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 훅 제거됨"
+          }
+        }
+      }
+    },
+    "%@ is done": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 작업 끝!"
+          }
+        }
+      }
+    },
+    "%@ needs you": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 확인이 필요해요"
           }
         }
       }
@@ -2162,6 +2195,17 @@
         }
       }
     },
+    "Desktop cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데스크탑 고양이"
+          }
+        }
+      }
+    },
     "Details": {
       "extractionState": "manual",
       "localizations": {
@@ -2719,17 +2763,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "홈의 고양이 방을 1초에 몇 번 다시 그릴지 정합니다. 낮을수록 전력을 덜 씁니다."
-          }
-        }
-      }
-    },
-    "Idle": {
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "대기 중"
           }
         }
       }
@@ -3328,6 +3361,17 @@
         }
       }
     },
+    "None": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        }
+      }
+    },
     "Norwegian": {
       "extractionState": "manual",
       "localizations": {
@@ -3478,6 +3522,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "하루 한 번 + 방이 바뀔 때"
+          }
+        }
+      }
+    },
+    "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량이, 우클릭하면 크기 같은 메뉴가 나와요."
           }
         }
       }
