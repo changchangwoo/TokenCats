@@ -8,7 +8,6 @@ struct ClosedNotchView: View {
 
     @EnvironmentObject var vm: NotchViewModel
     @ObservedObject private var store = StoreModel.shared
-    @ObservedObject private var desktop = DesktopCatModel.shared
 
     /// Width of one wing; ContentView uses it to size the notch chin, so both must agree.
     static func wingWidth(iconSize: CGFloat, count: Int) -> CGFloat {
@@ -18,9 +17,7 @@ struct ClosedNotchView: View {
 
     /// The room's cats that have art, in room order.
     @MainActor static func cats(in household: CatHousehold) -> [CatResidentRecord] {
-        household.roomResidentsByEntry.filter {
-            CatSprites.shared.hasArt(coat: $0.coat) && $0.id != DesktopCatModel.shared.selection.catID
-        }
+        household.roomResidentsByEntry.filter { CatSprites.shared.hasArt(coat: $0.coat) }
     }
 
     var body: some View {

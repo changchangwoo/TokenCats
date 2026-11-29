@@ -12,6 +12,7 @@ struct CatRoomView: View {
     @AppStorage(AppSettings.Key.batterySaver) private var batterySaver = AppSettings.Default.batterySaver
     @ObservedObject private var store = StoreModel.shared
     @ObservedObject private var bonds = CatBondModel.shared
+    @ObservedObject private var desktop = DesktopCatModel.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var notice = Notice()
 
@@ -63,8 +64,11 @@ struct CatRoomView: View {
                     if let hovered, let cat = cats.first(where: { $0.id == hovered }) {
                         // One badge per cat (`id`): moving to another cat fades a new badge in there instead of
                         // sliding this one across the room.
-                        BondBadge(level: bonds.level(of: hovered), progress: bonds.progress(of: hovered), theme: theme)
-                            .position(x: min(max(cat.x, 60), geometry.size.width - 60), y: baseline - 108)
+                        let onDesktop = desktop.selection.catID == hovered
+                        BondBadge(level: bonds.level(of: hovered), progress: bonds.progress(of: hovered), theme: theme,
+                                  onDesktop: onDesktop)
+                            .position(x: min(max(cat.x, 60), geometry.size.width - 60),
+                                      y: baseline - (onDesktop ? 114 : 108))
                             .allowsHitTesting(false)
                             .transition(reduceMotion ? .identity : .opacity)
                             .id(hovered)

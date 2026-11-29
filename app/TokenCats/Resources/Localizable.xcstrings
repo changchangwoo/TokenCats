@@ -1029,6 +1029,17 @@
         }
       }
     },
+    "Bond level %lld, on desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친밀도 레벨 %lld, 데스크탑에 있음"
+          }
+        }
+      }
+    },
     "Bought the %@ background": {
       "extractionState": "manual",
       "localizations": {

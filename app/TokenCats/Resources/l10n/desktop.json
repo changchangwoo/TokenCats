@@ -19,5 +19,6 @@
   "Size": "크기",
   "Open sessions and usage": "세션과 사용량 열기",
   "Today %@ tokens": "오늘 %@ 토큰",
-  "Counting today's tokens…": "오늘 토큰을 세는 중…"
+  "Counting today's tokens…": "오늘 토큰을 세는 중…",
+  "Bond level %lld, on desktop": "친밀도 레벨 %lld, 데스크탑에 있음"
 }

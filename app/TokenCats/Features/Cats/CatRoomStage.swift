@@ -8,7 +8,6 @@ final class CatRoomStage {
     private var room: CatRoom
     private var lastTick: Date?
     private var householdChanges: AnyCancellable?
-    private var desktopChanges: AnyCancellable?
     var hiddenCount: Int { room.hiddenCount }
     /// Where the pointer is over the room, or nil. Plain storage, not published: the room view reads it once per
     /// timeline frame, so pointer motion never redraws the room on its own.
@@ -20,16 +19,11 @@ final class CatRoomStage {
         householdChanges = store.$household.dropFirst().sink { [weak self] household in
             self?.room.sync(Self.drawable(household))
         }
-        desktopChanges = DesktopCatModel.shared.$selection.map(\.catID).removeDuplicates().dropFirst().sink { [weak self] _ in
-            self?.room.sync(Self.drawable(store.household))
-        }
     }
 
     /// Coats without art (e.g. removed from the catalog) are left out instead of drawing nothing.
     private static func drawable(_ household: CatHousehold) -> CatHousehold {
-        CatHousehold(residents: household.residents.filter {
-            CatSprites.shared.hasArt(coat: $0.coat) && $0.id != DesktopCatModel.shared.selection.catID
-        })
+        CatHousehold(residents: household.residents.filter { CatSprites.shared.hasArt(coat: $0.coat) })
     }
 
     func tick(at date: Date, width: Double) -> [CatSceneCat] {
