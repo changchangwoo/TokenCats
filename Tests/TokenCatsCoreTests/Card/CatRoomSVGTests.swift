@@ -38,6 +38,17 @@ struct CatRoomSVGTests {
                                      thresholds: [3_000_000, 10_000_000], calendar: calendar)
     }
 
+    @Test func christmasCardBlendsTheFloorIntoTheGraphPanel() {
+        let theme = RoomTheme(id: "christmas-cabin", colors: RoomTheme.cozy.colors)
+        let card = CatRoomSVG.render(calendar: nil, cats: [], frames: [:], year: year(), theme: theme)
+        let roomOnly = CatRoomSVG.render(calendar: nil, cats: [], frames: [:], theme: theme)
+
+        #expect(card.contains(##"<rect y="200" width="840" height="48" fill="url(#floor-to-panel)"/>"##))
+        #expect(card.contains(#"<stop offset="100%" stop-color="\#(theme.panel.hex)"/>"#))
+        #expect(!card.contains(#"<rect y="203" width="840" height="1" fill="\#(theme.panelHighlight.hex)"/>"#))
+        #expect(!roomOnly.contains("floor-to-panel"))
+    }
+
     @Test func cardHasAFixedRatioSoGitHubKeepsItWhole() {
         let svg = CatRoomSVG.render(calendar: nil, cats: [], frames: [:], year: year())
         #expect(svg.hasPrefix(#"<svg xmlns="http://www.w3.org/2000/svg" width="840" height="504" viewBox="0 0 840 504">"#))
