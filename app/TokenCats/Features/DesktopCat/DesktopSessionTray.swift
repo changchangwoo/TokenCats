@@ -46,11 +46,13 @@ struct DesktopSessionTray: View {
                 }
                 .scrollIndicators(.automatic)
             }
+            if notice == nil { Spacer(minLength: 8).frame(height: 8) }
             if let notice {
                 Text(notice)
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundStyle(theme.accent.swiftUI)
-                    .padding(.bottom, 7)
+                    .padding(.top, 9)
+                    .padding(.bottom, 8)
             }
             footer
         }
