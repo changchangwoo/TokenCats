@@ -38,3 +38,20 @@ import Testing
         #expect(book.record(of: "black-1").points == 4)
     }
 }
+
+extension DesktopCatSelectionTests {
+    @Test func aFileFromBeforeSizesStillLoadsAtTheDefaultSize() throws {
+        let old = Data(#"{"catID":"black-1","soundEnabled":false,"x":10,"y":20}"#.utf8)
+        let selection = try JSONDecoder().decode(DesktopCatSelection.self, from: old)
+        #expect(selection.catID == "black-1")
+        #expect(selection.catSize == 96)
+    }
+
+    @Test func aSavedSizeSnapsToAnOfferedOne() {
+        var selection = DesktopCatSelection()
+        selection.size = 200
+        #expect(selection.catSize == 192)
+        selection.size = 10_000
+        #expect(selection.catSize == 384)
+    }
+}
