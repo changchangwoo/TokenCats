@@ -117,25 +117,22 @@ final class DesktopCatPanel {
         fade(bubblePanel, to: 1)
     }
 
-    /// The cat drifts in and out instead of popping: under a full-screen app, on lock, on leaving for the notch.
+    /// Leaving is immediate: a cat that lingers and fades over a full-screen app is worse than one that is gone.
+    /// Coming back fades in, so it does not pop onto the desktop.
     private func fade(_ panel: NSPanel?, to alpha: CGFloat) {
         guard let panel else { return }
-        if alpha > 0 {
-            if !panel.isVisible { panel.alphaValue = 0 }
-            panel.orderFrontRegardless()
-        } else if !panel.isVisible {
+        guard alpha > 0 else {
+            panel.alphaValue = 0
+            panel.orderOut(nil)
             return
         }
-        NSAnimationContext.runAnimationGroup({ context in
-            context.duration = alpha > 0 ? 0.35 : 0.45
-            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        if !panel.isVisible { panel.alphaValue = 0 }
+        panel.orderFrontRegardless()
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.25
+            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             panel.animator().alphaValue = alpha
-        }, completionHandler: { [weak panel] in
-            // A fade-in that started meanwhile wins: only a panel still at zero leaves the screen.
-            MainActor.assumeIsolated {
-                if let panel, alpha == 0, panel.alphaValue == 0 { panel.orderOut(nil) }
-            }
-        })
+        }
     }
 
     private func placeBubble() {
