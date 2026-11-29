@@ -3,36 +3,32 @@
     <channel>
         <title>TokenCats</title>
         <item>
-            <title>0.1.7</title>
-            <pubDate>Sun, 18 Oct 2026 19:15:42 +0900</pubDate>
+            <title>0.2.0</title>
+            <pubDate>Sun, 29 Nov 2026 18:31:05 +0900</pubDate>
             <link>https://github.com/changchangwoo/TokenCats</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.1.7</sparkle:fullReleaseNotesLink>
-            <sparkle:version>8</sparkle:version>
-            <sparkle:shortVersionString>0.1.7</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.0</sparkle:fullReleaseNotesLink>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description xml:lang="en"><![CDATA[<ul>
-<li>Home shows Claude Code's service status under the usage limits. When a Claude request fails with a server or overload error, TokenCats checks Claude's public status page (at most every five minutes, with no session details), turns the row red, explains any reported incident and can send a macOS notification. Connected hooks pick up the new failure event when the app starts, for Claude sessions opened after that</li>
-<li>The Codex tab shows OpenAI's published Codex Desktop status in the same row, and a newly reported issue can send a notification too</li>
-<li>When Claude Code's `/usage` reports a separate Fable weekly limit, Home shows it beside the 5-hour and weekly limits (read at most every 15 minutes while Home is open)</li>
-<li>Statistics is now a card dashboard: today, the last 7 days and your streak on top, the week's tokens stacked by Claude and Codex, and the year graph below</li>
-<li>Every cat now has the same black outline as the black cat, with stray pixels cleaned up</li>
-<li>Update notes like these now come in Korean on Macs set to Korean</li>
-<li>README: new Statistics screenshot, notch GIF and cat portraits</li>
+<li>Desktop cat: take one cat out to sit on your desktop. It tells you when Claude Code or Codex finishes, fails or needs you, and a click shows today's usage and your sessions</li>
+<li>Pet the desktop cat, give it churu, and set its size and opacity</li>
+<li>Menu bar mode: TokenCats can live in the menu bar instead of the notch (Settings › General)</li>
+<li>Two winter rooms in the store: Snowfall and Christmas Cabin</li>
+<li>Bond from time now goes to the cat on your desktop; petting and churu work as before</li>
 </ul>
 <p>If you like the cats, please <a href="https://github.com/changchangwoo/TokenCats">⭐ star the repo on GitHub</a>. It really helps! 🐟</p>
 ]]></description>
             <description xml:lang="ko"><![CDATA[<ul>
-<li>홈의 사용 한도 아래에 Claude Code 서비스 상태가 나와요. Claude 요청이 서버 오류나 과부하로 실패하면 Claude 공개 상태 페이지를 확인하고(최대 5분에 한 번, 세션 정보는 보내지 않아요) 그 줄을 빨갛게 바꾼 뒤, 보고된 장애를 알려 주고 macOS 알림도 보낼 수 있어요. 연결된 훅은 앱이 시작될 때 새 실패 이벤트를 받고, 그 뒤에 연 Claude 세션부터 적용돼요</li>
-<li>Codex 탭에서도 같은 줄에 OpenAI가 공개하는 Codex Desktop 상태가 나오고, 새로 보고된 장애는 알림으로도 알려 줘요</li>
-<li>Claude Code의 `/usage`가 Fable 주간 한도를 따로 알려 주면 홈에서 5시간·주간 한도 옆에 함께 보여 줘요(홈이 열려 있을 때 최대 15분에 한 번 읽어요)</li>
-<li>통계가 카드형 대시보드로 바뀌었어요. 위에는 오늘·최근 7일·연속일, 가운데는 Claude와 Codex로 나눠 쌓은 일주일 토큰, 아래에는 1년 그래프가 있어요</li>
-<li>모든 고양이가 검정 고양이와 같은 검정 외곽선을 갖게 됐고, 자잘하게 튀던 픽셀도 정리했어요</li>
-<li>이런 업데이트 안내가 이제 한국어로 설정된 맥에서는 한국어로 나와요</li>
-<li>README: 통계 화면, 노치 GIF, 고양이 얼굴 그림을 새로 바꿨어요</li>
+<li>데스크탑 고양이: 고양이 한 마리를 데스크탑에 꺼내 둘 수 있어요. Claude Code나 Codex 작업이 끝나거나, 실패하거나, 확인이 필요하면 알려 주고, 클릭하면 오늘 사용량과 세션이 보여요</li>
+<li>데스크탑 고양이를 쓰다듬고 츄르를 줄 수 있고, 크기와 투명도를 바꿀 수 있어요</li>
+<li>메뉴 막대 모드: 노치 대신 메뉴 막대에서 TokenCats를 쓸 수 있어요 (설정 › 일반)</li>
+<li>겨울 방 두 개가 상점에 나왔어요: 함박눈, 크리스마스 오두막</li>
+<li>시간이 지나며 오르는 친밀도는 이제 데스크탑에 나온 고양이가 받아요. 쓰다듬기와 츄르는 그대로예요</li>
 </ul>
 <p>고양이가 마음에 들었다면 <a href="https://github.com/changchangwoo/TokenCats">GitHub에서 ⭐ 스타</a>를 눌러 주세요. 큰 도움이 돼요! 🐟</p>
 ]]></description>
-            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.1.7/TokenCats-0.1.7.zip" length="11596102" type="application/octet-stream" sparkle:edSignature="0WJbuGe5w0T01+XCWFTK3/PPJvQmeFZU3joMrBGyMXsVBswVq+vVS3XVF/BrC0f+7/cqQ4NZk+BE7GRC2basBw=="/>
+            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.2.0/TokenCats-0.2.0.zip" length="14675640" type="application/octet-stream" sparkle:edSignature="n4F+CR9c7k/fMhRRPGNrNozRHO1jVFWuMjZSUA5qSuSiCMn2PR2I9E7+ZyKee0bljznMSz8OXFhn6zY1LUsDCg=="/>
         </item>
     </channel>
 </rss>
