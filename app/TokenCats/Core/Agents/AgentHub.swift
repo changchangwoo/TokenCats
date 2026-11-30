@@ -102,6 +102,12 @@ final class AgentHub: ObservableObject {
         publish()
     }
 
+    func acknowledgeDesktopCompletion(_ ids: Set<String>) {
+        guard recent.acknowledgeDesktopCompletion(ids) else { return }
+        storage.results.save(recent)
+        publish()
+    }
+
     func dismissServiceNotice() { serviceNotice = nil }
     func dismissOpenAIIncidentNotice() { openAIIncidentNotice = nil }
 

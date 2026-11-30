@@ -15,6 +15,7 @@ struct RecentResult: Codable, Equatable, Identifiable, Sendable {
     var endedAt: Date
     var outcome: ResultOutcome
     var seen: Bool
+    var desktopAcknowledged: Bool? = nil
 
     var id: String { "\(provider.rawValue):\(sessionId)" }
 }
@@ -50,6 +51,17 @@ struct RecentResults: Codable, Equatable {
     @discardableResult
     mutating func markSeen(_ ids: Set<String>) -> Bool {
         ids.reduce(false) { changed, id in markSeen(id) || changed }
+    }
+
+    mutating func acknowledgeDesktopCompletion(_ ids: Set<String>) -> Bool {
+        var changed = false
+        for index in items.indices where ids.contains(items[index].id)
+            && items[index].outcome == .success && items[index].desktopAcknowledged != true {
+            items[index].desktopAcknowledged = true
+            items[index].seen = true
+            changed = true
+        }
+        return changed
     }
 
     mutating func prune(now: Date) {
