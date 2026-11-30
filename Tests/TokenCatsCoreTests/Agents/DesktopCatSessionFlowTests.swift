@@ -86,6 +86,22 @@ struct DesktopCatSessionFlowTests {
         let list = rows(hub, at: t0 + 6)
         #expect(list.map(\.status) == [.done])
         #expect(list.first?.title == "app")
+        hub.acknowledgeDesktopCompletion(try #require(list.first).covers)
+        #expect(rows(hub, at: t0 + 7).map(\.status) == [.idle])
+        #expect(hub.results.filter { !$0.seen }.isEmpty)
+
+        _ = source.send(event("SessionEnd", "parent", provider: .codex, at: 8, terminal: "term_c", cwd: "/w/app"))
+        try await waitUntil { hub.sessions.count == 1 }
+        #expect(rows(hub, at: t0 + 9).map(\.status) == [.idle])
+
+        _ = source.send(event("UserPromptSubmit", "child", provider: .codex, at: 10, terminal: "term_c", cwd: "/w/app-wt"))
+        try await waitUntil { hub.sessions.first?.state == .working }
+        #expect(rows(hub, at: t0 + 11).map(\.status) == [.working])
+
+        now.value = t0 + 12
+        _ = source.send(event("Stop", "child", provider: .codex, at: 12, terminal: "term_c", cwd: "/w/app-wt"))
+        try await waitUntil { hub.sessions.first?.state == .turnDone }
+        #expect(rows(hub, at: t0 + 13).map(\.status) == [.done])
     }
 
     @Test func aSessionWithoutATerminalAddressIsListedButCannotBeJumpedTo() async throws {

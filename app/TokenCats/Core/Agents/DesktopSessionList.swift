@@ -2,7 +2,7 @@ import Foundation
 
 /// One line of the desktop cat's session list.
 struct DesktopSessionRow: Equatable, Identifiable, Sendable {
-    enum Status: Int, Sendable { case needsApproval, error, done, working }
+    enum Status: Int, Sendable { case needsApproval, error, done, working, idle }
 
     let id: String
     let title: String
@@ -35,6 +35,7 @@ enum DesktopSessionList {
             case .error: 1
             case .working: 2
             case .done: 3
+            case .idle: 4
             }
         }
         var kept: [DesktopSessionRow] = []
@@ -71,7 +72,8 @@ enum DesktopSessionList {
             case .turnDone:
                 let recent = now.timeIntervalSince1970 - session.stateSince <= recentWindow
                 guard session.unseenDone || recent else { continue }
-                status = .done
+                let acknowledged = results.first { $0.id == session.id }?.desktopAcknowledged == true
+                status = acknowledged ? .idle : .done
             case .idle, .unknown: continue
             }
             rows.append(DesktopSessionRow(id: session.id, title: session.terminalTitle ?? session.folderName,
@@ -81,8 +83,13 @@ enum DesktopSessionList {
         }
         for result in results where !rows.contains(where: { $0.id == result.id }) {
             guard !result.seen || now.timeIntervalSince(result.endedAt) <= recentWindow else { continue }
+            let status: DesktopSessionRow.Status
+            switch result.outcome {
+            case .error: status = .error
+            case .success: status = result.desktopAcknowledged == true ? .idle : .done
+            }
             rows.append(DesktopSessionRow(id: result.id, title: result.title, provider: result.provider,
-                                          status: result.outcome == .error ? .error : .done,
+                                          status: status,
                                           jumpTarget: result.jumpTarget, covers: [result.id]))
             endedAt[result.id] = result.endedAt
         }

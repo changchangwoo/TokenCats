@@ -207,7 +207,10 @@ struct DesktopSessionTray: View {
 
     private func sessionRow(_ row: DesktopSessionRow) -> some View {
         let color = color(row.status)
-        return Button { jump(to: row.id, target: row.jumpTarget, notice: $notice) } label: {
+        return Button {
+            if row.status == .done { hub.acknowledgeDesktopCompletion(row.covers) }
+            if row.canJump { jump(to: row.id, target: row.jumpTarget, notice: $notice) }
+        } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 3, height: 28)
                 providerIcon(row.provider)
@@ -232,7 +235,7 @@ struct DesktopSessionTray: View {
         }
         .buttonStyle(.plain)
         // Not `.disabled`: that would dim a row that is still worth reading.
-        .allowsHitTesting(row.canJump)
+        .allowsHitTesting(row.canJump || row.status == .done)
     }
 
     private func providerIcon(_ provider: AgentProvider) -> some View {
@@ -334,6 +337,7 @@ struct DesktopSessionTray: View {
         case .error: "Error"
         case .done: "Done"
         case .working: "Working"
+        case .idle: "Idle"
         }
     }
 
@@ -342,6 +346,7 @@ struct DesktopSessionTray: View {
         case .needsApproval: .orange
         case .error: .red
         case .done, .working: theme.accent.swiftUI
+        case .idle: theme.ink.swiftUI.opacity(0.7)
         }
     }
 }

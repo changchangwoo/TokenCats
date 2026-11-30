@@ -2789,6 +2789,17 @@
         }
       }
     },
+    "Idle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대기"
+          }
+        }
+      }
+    },
     "In Codex, approve it with /hooks, then start a new session": {
       "extractionState": "manual",
       "localizations": {

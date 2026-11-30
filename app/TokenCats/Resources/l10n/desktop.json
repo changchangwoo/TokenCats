@@ -2,6 +2,7 @@
   "Agent sessions": "에이전트 세션",
   "Needs approval": "확인 필요",
   "Working": "작업 중",
+  "Idle": "대기",
   "Error": "오류",
   "No agent sessions yet": "아직 에이전트 세션이 없습니다",
   "Meow on completion": "작업 완료 시 야옹 소리",
