@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.ko.md">한국어</a>
+  <b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -40,18 +40,19 @@
 </p>
 
 - With the notch closed, the cats sit on either side of it.
-- Right-click a cat in the room or in Collection and choose **Take to desktop** (or pick it in Settings › General) to keep one cat beside your work. A mark beside it shows whether a session needs approval, failed, finished or is working. Hover it for today's tokens; it speaks up when a usage limit passes 70% and 90%. Click it to see today's usage, limits and Claude Code and Codex session states; click a session to return to its recorded terminal tab. A finished turn makes the cat groom and, if sound is enabled, meow. Drag the cat to reposition it, and right-click it to change its size (small, medium or large), mute the meow or return it to the notch. The cat stays in the notch room too; its hover badge says it is on the desktop. Only the visible desktop cat earns passive bond points; petting in the room and churu still work as before.
-- Hover the notch and the room opens. Inside, the cats walk around, groom themselves, and float a heart when you pet them.
-- Pet a cat, or right-click it to give churu, and its bond level climbs toward 99. Hover a cat to see the level, and switch on "Cat bond levels" in Settings › GitHub profile to show it on your card.
-- Give a cat its own name by right-clicking it in the collection. Up to 16 characters, and a blank name brings back the coat name.
-- Below the room you can see your churu, today's tokens, and your Claude and Codex usage limits.
-- Home shows Claude Code's service status below its usage limits. If a Claude request fails, TokenCats checks the public status page, marks the row red, and explains any reported issue in a banner.
-- The Codex tab shows OpenAI's published Codex Desktop status in the same row. OpenAI does not publish a separate Codex CLI component, and Codex does not currently send TokenCats a reliable API-failure hook.
-- When Claude Code's `/usage` command reports a separate Fable weekly limit, Home shows it beside the 5-hour and weekly limits.
+- Hover the notch and the room opens. The cats walk around, groom themselves, and float a heart when you pet them.
+- Pet a cat or give it churu and its bond level climbs toward 99. You can give each cat its own name, too.
+- Below the room you can see your churu, today's tokens, your Claude and Codex usage limits, and whether each service is up.
+- Take one cat to the desktop and it keeps you company while you work. It tells you when a session needs approval, fails or finishes, and speaks up when a usage limit passes 70% and 90%.
 
-**Session list:** it shows sessions that are working, waiting on you or failed, and turns that ended in the last 30 minutes. The cat says which session finished, and hides while a full-screen app covers its display. A row has an arrow only when its terminal tab was recorded.
+<details>
+<summary>More about the desktop cat and sessions</summary>
 
-**Session jumping:** TokenCats records terminal IDs rather than matching project folders or tab names. Orca, Terminal.app, iTerm2, WezTerm, and cmux have navigation adapters; nested tmux panes are also addressed by pane ID. Terminal.app and iTerm2 may request macOS Automation permission. cmux requires external socket access explicitly enabled by the user (`CMUX_SOCKET_MODE=allowAll`); its default socket mode rejects external apps. If a session or terminal is gone, TokenCats keeps the result unread and shows an error. This feature targets terminal based agent sessions, not chats owned by the Codex desktop app. The adapters outside Orca have not yet been verified end to end on their respective apps.
+- Right-click a cat in the room or in Collection and choose **Take to desktop**, or pick one in Settings › General. Drag the cat to move it; right-click it to change its size, mute the meow or send it back to the notch.
+- Hover the cat for today's tokens. Click it for today's usage, limits and your Claude Code and Codex sessions: the ones working, waiting on you or failed, and turns that ended in the last 30 minutes.
+- Click a session with an arrow to return to its terminal tab. This works in Orca, Terminal.app, iTerm2, WezTerm and cmux, including tmux panes. Terminal.app and iTerm2 may ask for Automation permission, and cmux needs `CMUX_SOCKET_MODE=allowAll`. Only Orca has been checked end to end so far. Chats in the Codex desktop app are not included.
+- The cat hides while a full-screen app covers its display.
+</details>
 
 ### How it works
 
@@ -163,11 +164,15 @@ brew install --cask changchangwoo/tap/tokencats
 ```
 
 - Runs on macOS 14 or later. On a Mac without a notch, it sits at menu bar height.
+- The app updates itself: once a day it looks for a new version and asks before installing. You can also run `brew upgrade --cask tokencats`.
+
+<details>
+<summary>If it won't install or open</summary>
+
 - Type the full name as shown above. Homebrew refuses to install the short `tokencats` on its own.
-- To update, run `brew upgrade --cask tokencats`.
-- The app is ad-hoc signed and not notarized. During installation, the Homebrew cask removes macOS quarantine from `TokenCats.app` so it can open.
+- The app is ad-hoc signed and not notarized. The Homebrew cask removes macOS quarantine from `TokenCats.app` so it can open.
 - If you download the zip from [Releases](https://github.com/changchangwoo/TokenCats/releases) instead, macOS will say the app cannot be opened the first time. Open System Settings › Privacy & Security, scroll down and click **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/TokenCats.app` in Terminal.
-- After that, the app updates itself: once a day it looks for a new version and asks before installing (Settings › About).
+</details>
 
 <details>
 <summary><b>Privacy</b> — what it reads, writes, and sends</summary>
@@ -177,7 +182,7 @@ brew install --cask changchangwoo/tap/tokencats
 |---|---|
 | **Reads** | Usage logs under `~/.claude` and `~/.codex`. Only token counts and model names are counted. Prompt contents are never stored or sent |
 | **Writes** | Only when enabled: one hook line in the Claude Code and Codex settings files, and one status line entry for Claude Code. The original settings are backed up, and turning it off restores them |
-| **Sends** | While Home is open, the app requests public status summaries from `status.claude.com` and `status.openai.com`; it also rechecks Claude status after a Claude Code API failure. These requests contain no session details or prompts. To show Fable's weekly limit, it runs the installed Claude Code `/usage` command at most once every 15 minutes while Home is open; Claude Code may contact Anthropic for that account's usage. TokenCats keeps only the Fable percentage, not the full report. If you connect with the GitHub App, device authorization uses `github.com`. When you turn on the GitHub card, the app uploads the card SVG through `api.github.com` and reads and saves your profile README there, changing only the marked section. Once a day the app reads `raw.githubusercontent.com` to see if a newer version exists, and asks before installing one (Settings › About to turn off). Agent usage logs and prompts stay on your Mac |
+| **Sends** | Agent usage logs and prompts stay on your Mac. The app contacts only these:<br>• `status.claude.com` and `status.openai.com` for public service status, while Home is open and after a Claude Code request fails<br>• Claude Code's own `/usage` command, at most once every 15 minutes while Home is open, to show the Fable weekly limit. Claude Code may contact Anthropic; TokenCats keeps only the percentage<br>• `github.com` and `api.github.com`, only if you connect GitHub: to sign in, upload the card, and update the marked section of your profile README<br>• `raw.githubusercontent.com` once a day to look for a new version (Settings › About to turn off) |
 | **Analytics** | None |
 | **Accounts** | Connecting GitHub is optional. Use your gh login, or grant the TokenCats GitHub App access to your profile repository only |
 
