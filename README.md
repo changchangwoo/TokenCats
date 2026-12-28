@@ -100,7 +100,7 @@
 <td width="50%"><img src="docs/readme/collection.png" width="100%" alt="The collection, where you pick one of five backgrounds and the cats that live in the room"></td>
 <td>
 
-Choose from eight backgrounds and props, and pick what goes on your card (token counts, the year of squares).
+Choose from nine backgrounds and props, and pick what goes on your card (token counts, the year of squares).
 - Tap a background in the collection and the room changes right away.
 - Four cats live in the room; the rest wait in the collection.
 

@@ -67,6 +67,7 @@ fails if a picture no longer comes from its source.
 | `snowfall` | 함박눈 | 0.98 | 0 |
 | `christmas-cabin` | 크리스마스 오두막 | 0.86 | 0.22 |
 | `moonlit-town` | 월하수향 | 0.97 | 0 |
+| `moonlit-bamboo` | 월하죽림 | 1 | 0 |
 
 [`docs/design/room-art/rooms-lineup.png`](../docs/design/room-art/rooms-lineup.png) shows every background as the card
 shows it. A new background also goes into `Resources/room-themes.json` (colours) and `store-catalog.json` (price). The

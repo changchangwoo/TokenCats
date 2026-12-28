@@ -18,7 +18,8 @@
     { "id": "halloween", "price": 10000000 },
     { "id": "snowfall", "price": 10000000 },
     { "id": "christmas-cabin", "price": 10000000 },
-    { "id": "moonlit-town", "price": 10000000 }
+    { "id": "moonlit-town", "price": 10000000 },
+    { "id": "moonlit-bamboo", "price": 10000000 }
   ],
   "props": [
     { "id": "yarnBall", "price": 1000000 },
