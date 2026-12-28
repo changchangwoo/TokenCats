@@ -5,7 +5,8 @@ import Foundation
 struct StoreCatalog: Equatable, Sendable {
     struct Tier: Codable, Equatable, Sendable {
         let id: String
-        let name: LocalizedName
+        /// The English name; screens look its translation up in the string catalog.
+        let name: String
         let weight: Int
         let coats: [String]
     }

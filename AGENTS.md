@@ -130,8 +130,8 @@ rule: the shipped rooms do not all follow it.
 
 ### Colours (`room-themes.json`)
 
-One entry per background: `id`, `name.en` and `name.ko`, `art.wall` and `art.floor` (image names), `colors` and
-`levels`. The catalog is all or nothing. If any entry has no 4 levels, an empty image name, or `ink` under 4.5:1 on
+One entry per background: `id`, `name` (English; its translations are keys in `l10n/<language>/store.json`),
+`art.wall` and `art.floor` (image names), `colors` and `levels`. The catalog is all or nothing. If any entry has no 4 levels, an empty image name, or `ink` under 4.5:1 on
 `panel`, `RoomThemeCatalog` rejects the whole file and the app falls back to its built-in theme. `store-catalog.json`
 may price only ids from this file, with exactly one free background, the default (`cozy`), or the store catalog is
 rejected; `StoreCatalogTests` checks that it prices every id.
@@ -168,8 +168,10 @@ each bundled background against these minimums.
    `swift scripts/import-room-art.swift wall art-src/rooms/<id>/wall.png <id> <top>` (and the same for `floor`).
    Look at the `@2x` output and import again with another `top` until the band is right. Add the room and both `top`
    values to the table in `art-src/README.md`.
-3. **Colours and price**: add the entry to `app/TokenCats/Resources/room-themes.json` (`wall` and `floor` from the
-   importer's `average`) and `{ "id": "<id>", "price": 10000000 }` to `backgrounds` in `store-catalog.json`.
+3. **Colours, name and price**: add the entry to `app/TokenCats/Resources/room-themes.json` (`wall` and `floor` from
+   the importer's `average`), its Korean name to `l10n/ko/store.json` (then
+   `python3 scripts/build-string-catalog.py`) and `{ "id": "<id>", "price": 10000000 }` to `backgrounds` in
+   `store-catalog.json`.
 4. **Tests**: add the id to the expected set in `RoomThemeTests.everyBundledBackgroundKeepsItsGraphReadable`.
 5. **Check**: `swift scripts/build-room-art-refs.swift` (exits 0 and adds the room to the lineup), then `swift test`,
    the Debug build, and `scripts/snapshot.sh` + `scripts/compare-snapshots.py`.
@@ -181,8 +183,8 @@ each bundled background against these minimums.
    it with the height it should stand at in points.
 2. **Code**: a `RoomProp` case with its `slot` and `art` (the size the importer printed) in
    `app/TokenCats/Core/Cats/RoomDecor.swift`; the English name in `app/TokenCats/Features/Cats/RoomPropText.swift` and
-   the Korean one in `app/TokenCats/Resources/l10n/cats.json`, then `python3 scripts/build-string-catalog.py` and
-   `python3 scripts/check-strings.py`.
+   the Korean one in `l10n/ko/cats.json` (other languages in `l10n/<language>/cats.json` when known), then
+   `python3 scripts/build-string-catalog.py` and `python3 scripts/check-strings.py`.
 3. **Price**: an entry in `props` in `store-catalog.json` (the store sells props in that order).
 4. **Tests**: `RoomDecorTests` (slot and art) and `StoreCatalogTests` (`propsForSale` and the price).
 5. **Check**: `swift scripts/build-room-art-refs.swift` (adds it to the props sheet), `swift test`, the Debug build

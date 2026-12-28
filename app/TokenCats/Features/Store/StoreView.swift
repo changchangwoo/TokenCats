@@ -9,7 +9,6 @@ struct StoreView: View {
     @ObservedObject private var coordinator = NotchCoordinator.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
     @StateObject private var notice = Notice()
-    @Environment(\.locale) private var locale
     @State private var confirming: PendingPurchase?
     @State private var reveal: PurchaseResult?
     @State private var visibleRoomID: String?
@@ -300,7 +299,7 @@ struct StoreView: View {
                         .frame(width: 168, height: 63)
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     HStack {
-                        Text(verbatim: background.name.resolve(for: locale)).font(.system(size: 11, weight: .bold, design: .rounded))
+                        Text(background.title).font(.system(size: 11, weight: .bold, design: .rounded))
                         Spacer()
                         Text(tileActionLabel(state(of: background.id, price: price)))
                             .font(.system(size: 10, weight: .semibold, design: .rounded))
@@ -310,7 +309,7 @@ struct StoreView: View {
             }
             .buttonStyle(.plain)
             .disabled(store.busy)
-            .accessibilityLabel(Text("\(background.name.resolve(for: locale)) \(tileActionLabel(state(of: background.id, price: price)))" as LocalizedStringResource))
+            .accessibilityLabel(Text("\(background.title) \(tileActionLabel(state(of: background.id, price: price)))" as LocalizedStringResource))
         }
         .padding(6)
         .frame(width: 180, height: 112)
@@ -325,12 +324,12 @@ struct StoreView: View {
             notice.show("This background is in use")
         case .owned:
             withAnimation(.smooth(duration: 0.3)) { backgroundID = background.id }
-            notice.show("Applied the \(background.name.resolve(for: locale)) background")
+            notice.show("Applied the \(background.title) background")
         case .short(_, let by):
             notice.show("\(TokenCount.compact(by)) churu short")
         case .affordable(let price):
             ask(PendingPurchase(product: .background(background.id),
-                                name: "the \(background.name.resolve(for: locale)) background", price: price))
+                                name: "the \(background.title) background", price: price))
         }
     }
 

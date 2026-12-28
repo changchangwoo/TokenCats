@@ -1359,6 +1359,17 @@
         }
       }
     },
+    "Cherry blossom": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "벚꽃"
+          }
+        }
+      }
+    },
     "Choose this backup": {
       "extractionState": "manual",
       "localizations": {
@@ -1366,6 +1377,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 백업 선택"
+          }
+        }
+      }
+    },
+    "Christmas Cabin": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크리스마스 오두막"
           }
         }
       }
@@ -1641,6 +1663,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "다 했으면 이 창으로 돌아오세요. 알아서 다시 확인해요."
+          }
+        }
+      }
+    },
+    "Common": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "흔함"
           }
         }
       }
@@ -2074,6 +2107,17 @@
         }
       }
     },
+    "Cozy room": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포근한 방"
+          }
+        }
+      }
+    },
     "Cream": {
       "extractionState": "manual",
       "localizations": {
@@ -2470,6 +2514,17 @@
         }
       }
     },
+    "Forest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숲"
+          }
+        }
+      }
+    },
     "Foxfire": {
       "extractionState": "manual",
       "localizations": {
@@ -2620,6 +2675,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인"
+          }
+        }
+      }
+    },
+    "Halloween": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할로윈"
           }
         }
       }
@@ -3335,6 +3401,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 방 보기"
+          }
+        }
+      }
+    },
+    "Night": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밤"
           }
         }
       }
@@ -4109,6 +4186,17 @@
         }
       }
     },
+    "Rare": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "희귀"
+          }
+        }
+      }
+    },
     "Reading past records for the first time… (about 30 seconds)": {
       "extractionState": "manual",
       "localizations": {
@@ -4853,6 +4941,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "부드럽게 (12fps)"
+          }
+        }
+      }
+    },
+    "Snowfall": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함박눈"
           }
         }
       }
@@ -5627,6 +5726,17 @@
         }
       }
     },
+    "Uncommon": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드묾"
+          }
+        }
+      }
+    },
     "Unfold missions": {
       "extractionState": "manual",
       "localizations": {
@@ -5634,6 +5744,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "미션 펼치기"
+          }
+        }
+      }
+    },
+    "Unique": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유니크"
           }
         }
       }

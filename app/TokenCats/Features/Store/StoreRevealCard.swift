@@ -7,14 +7,13 @@ struct StoreRevealCard: View {
     let household: CatHousehold
     let onClose: () -> Void
     let onOpenCats: () -> Void
-    @Environment(\.locale) private var locale
 
     var body: some View {
         StoreDialog(theme: theme) {
             switch result {
             case .adopted(let cat, let tier):
                 BoxOpening(icon: CatFace(coat: cat.coat))
-                Text("\(CatNames.display(cat, in: household).text) · \(tier.name.resolve(for: locale))" as LocalizedStringResource)
+                Text("\(CatNames.display(cat, in: household).text) · \(tier.title)" as LocalizedStringResource)
                     .font(.system(size: 14, weight: .bold, design: .rounded))
                 Text(cat.inRoom ? "Moved into the room" : "The room is full, so it waits in the collection")
                     .font(.system(size: 11, design: .rounded))
@@ -25,7 +24,7 @@ struct StoreRevealCard: View {
                         .frame(width: 168, height: 63)
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                 }
-                Text("Bought the \(RoomThemeCatalog.bundled.backgrounds.first { $0.id == id }?.name.resolve(for: locale) ?? id) background" as LocalizedStringResource)
+                Text("Bought the \(RoomThemeCatalog.bundled.backgrounds.first { $0.id == id }?.title ?? "\(id)") background" as LocalizedStringResource)
                     .font(.system(size: 14, weight: .bold, design: .rounded))
                 Text("Apply it from the collection")
                     .font(.system(size: 11, design: .rounded)).opacity(0.75)
