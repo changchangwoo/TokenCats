@@ -43,15 +43,29 @@
 - Hover the notch and the room opens. The cats walk around, groom themselves, and float a heart when you pet them.
 - Pet a cat or give it churu and its bond level climbs toward 99. You can give each cat its own name, too.
 - Below the room you can see your churu, today's tokens, your Claude and Codex usage limits, and whether each service is up.
-- Take one cat to the desktop and it keeps you company while you work. It tells you when a session needs approval, fails or finishes, and speaks up when a usage limit passes 70% and 90%.
+
+### A cat on your desktop
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="The agent sessions panel listing three sessions, and a cream cat with a bubble showing today's tokens"></td>
+<td>
+
+Right-click a cat and choose **Take to desktop**. It sits beside your work and keeps an eye on your agents for you.
+
+- 💬 It tells you when an agent finishes, fails, or is waiting for you.
+- 🚨 It speaks up when a usage limit passes 70% and 90%.
+- 👆 Click the cat for today's sessions, then click a session to jump to its terminal.
+- 🖐️ Drag it anywhere. Right-click to resize it or send it back to the notch.
+
+</td>
+</tr>
+</table>
 
 <details>
-<summary>More about the desktop cat and sessions</summary>
+<summary>Which terminals can it jump to?</summary>
 
-- Right-click a cat in the room or in Collection and choose **Take to desktop**, or pick one in Settings › General. Drag the cat to move it; right-click it to change its size, mute the meow or send it back to the notch.
-- Hover the cat for today's tokens. Click it for today's usage, limits and your Claude Code and Codex sessions: the ones working, waiting on you or failed, and turns that ended in the last 30 minutes.
-- Click a session with an arrow to return to its terminal tab. This works in Orca, Terminal.app, iTerm2, WezTerm and cmux, including tmux panes. Terminal.app and iTerm2 may ask for Automation permission, and cmux needs `CMUX_SOCKET_MODE=allowAll`. Only Orca has been checked end to end so far. Chats in the Codex desktop app are not included.
-- The cat hides while a full-screen app covers its display.
+Orca, Terminal.app, iTerm2, WezTerm and cmux, including tmux panes. Terminal.app and iTerm2 may ask for Automation permission, and cmux needs `CMUX_SOCKET_MODE=allowAll`. Only Orca has been checked end to end so far. Chats in the Codex desktop app are not included.
 </details>
 
 ### How it works
