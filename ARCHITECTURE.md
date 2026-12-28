@@ -11,6 +11,7 @@ app/TokenCats/
   Resources/   JSON catalogs, cat and room art (build output), fonts, hook scripts.
 Tests/TokenCatsCoreTests/   Mirrors the Core folder structure.
 art-src/      Art sources. Cat and room art is edited here only (art-src/README.md).
+l10n/         Translations. One folder per language; the string catalog in Resources is built from them.
 ```
 
 Dependencies point **Features → Core**; **NotchShell** opens the window and hosts the Features screens. Features reads
@@ -96,10 +97,23 @@ the event names differ, update that script's branches together with the state ma
 counting, add the log format to `TokenUsageReader`.
 
 ### Adding a language
-Add that language's column to `Resources/Localizable.xcstrings` and you are done. The language list in Settings is
-built by `AppLanguage` from the languages in the bundle (`Bundle.main.localizations`), with each name shown in its own
-language. No code changes. To manage a language through translation fragments (`Resources/l10n/*.json`) the way Korean
-is, add its code to `TARGETS` in `scripts/build-string-catalog.py`. Language flows through a single
+A language is a folder in `l10n/` named by its code (`ko`, `zh-Hans`); the folders are the list of languages. No code
+changes.
+
+1. Copy `l10n/ko/` to `l10n/<code>/` and translate the values. The keys are the English text and stay as they are; a
+   translation keeps its key's `%@` and `%lld`, and reorders them with `%1$@ … %2$lld` where the sentence needs it.
+   A language with plural forms adds `"<key>|one"` (or `zero`, `two`, `few`, `many`) beside the plain key.
+2. Add `"<code>"` to `knownRegions` in `app/TokenCats.xcodeproj/project.pbxproj`.
+3. `python3 scripts/build-string-catalog.py` writes `Resources/Localizable.xcstrings` (never edited by hand) and
+   prints how many keys each language has. `python3 scripts/check-strings.py` then checks every translation's
+   arguments against its key and lists the keys the language has not translated yet.
+4. Take snapshots with `TOKENCATS_LAUNCH_ARGS="-companionLanguage <code>"` and read the screens for clipped text.
+
+Only English and Korean are complete by rule. Another language may lag behind: a key it has not translated shows in
+English, so new copy needs Korean (`REQUIRED` in `check-strings.py`) and nothing else to pass CI.
+
+The language list in Settings is built by `AppLanguage` from the languages in the bundle
+(`Bundle.main.localizations`), with each name shown in its own language. Language flows through a single
 `environment(\.locale)` that `.localized()` applies at the five root views (notch, menu bar panel, settings, onboarding, menu bar menu), so
 picking it in Settings takes effect without a relaunch. The profile card SVG is seen worldwide and is always English.
 
@@ -109,8 +123,8 @@ picking it in Settings takes effect without a relaunch. The profile card SVG is 
 - UI is a Debug build plus snapshots. `scripts/snapshot.sh <dir>` writes the five card SVGs and the screen PNGs, and
   `scripts/compare-snapshots.py <base> <new>` compares them byte by byte and pixel by pixel. Cards must be
   byte-identical. Add app arguments such as `TOKENCATS_LAUNCH_ARGS="-companionLanguage en"` to capture per language.
-- Copy is checked with `python3 scripts/check-strings.py`, which catches Korean literals in source and missing
-  translations in the catalog.
+- Copy is checked with `python3 scripts/check-strings.py`, which catches Korean literals in source, a key without
+  Korean, and a translation whose arguments differ from its key's. It lists the keys other languages still miss.
 
 ## Names and former names
 

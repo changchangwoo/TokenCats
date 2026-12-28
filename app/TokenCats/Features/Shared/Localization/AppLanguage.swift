@@ -9,7 +9,7 @@ final class AppLanguage: ObservableObject {
 
     struct Language: Identifiable, Equatable {
         let code: String
-        /// The language's own name for itself (한국어, English), independent of the current language.
+        /// The language's own name for itself (한국어, English, 简体中文), independent of the current language.
         let name: String
         var id: String { code }
     }
@@ -26,7 +26,7 @@ final class AppLanguage: ObservableObject {
     /// Languages in the bundle, "Base" left out.
     var available: [Language] {
         Self.codes.map { code in
-            Language(code: code, name: Locale(identifier: code).localizedString(forLanguageCode: code)?.capitalized ?? code)
+            Language(code: code, name: Locale(identifier: code).localizedString(forIdentifier: code)?.capitalized ?? code)
         }
     }
 

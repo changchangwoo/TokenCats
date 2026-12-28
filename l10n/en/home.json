@@ -1,0 +1,7 @@
+{
+  "%lld minutes old|one": "%lld minute old",
+  "%lld hours old|one": "%lld hour old",
+  "%lld days|one": "%lld day",
+  "%lld day streak|one": "%lld day streak",
+  "Active %lld days in a row!|one": "Active %lld day in a row!"
+}
