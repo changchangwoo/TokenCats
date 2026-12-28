@@ -15,6 +15,7 @@ extension CatDisplayName {
         case "cream": return "Cream"
         case "foxfire": return "Foxfire"
         case "norwegian": return "Norwegian"
+        case "panda": return "Panda Cat"
         case "sphynx": return "Sphynx"
         default: return LocalizedStringResource(String.LocalizationValue(coat))
         }

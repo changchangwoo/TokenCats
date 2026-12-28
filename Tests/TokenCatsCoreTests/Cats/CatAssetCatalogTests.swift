@@ -41,8 +41,9 @@ struct CatAssetCatalogTests {
         #expect(cheese.clips["pet"]?.count == 2)
     }
 
-    @Test func cheeseWalkFramesFaceTheirTravelDirection() throws {
-        let atlas = try rgba(resourcesURL.appendingPathComponent("CatArt/cat-cheese.png"))
+    @Test(arguments: ["cheese", "panda"])
+    func walkFramesFaceTheirTravelDirection(coat: String) throws {
+        let atlas = try rgba(resourcesURL.appendingPathComponent("CatArt/cat-\(coat).png"))
         for frame in 0..<12 {
             var noseXs: [Int] = []
             for y in 36..<60 {

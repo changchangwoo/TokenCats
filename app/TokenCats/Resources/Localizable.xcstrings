@@ -3878,6 +3878,17 @@
         }
       }
     },
+    "Panda Cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "판다냥"
+          }
+        }
+      }
+    },
     "Performance": {
       "extractionState": "manual",
       "localizations": {
