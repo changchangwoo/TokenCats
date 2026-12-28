@@ -21,4 +21,4 @@ body:
       options:
         - label: A new cat or prop (artwork follows the rules in AGENTS.md)
         - label: A new agent (reads its usage logs; see ARCHITECTURE.md extension points)
-        - label: A new language (translations live in Resources/l10n)
+        - label: A new language (one folder per language in l10n/; see ARCHITECTURE.md)

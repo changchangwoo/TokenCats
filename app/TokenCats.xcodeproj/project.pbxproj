@@ -155,6 +155,7 @@
 				en,
 				Base,
 				ko,
+				"zh-Hans",
 			);
 			mainGroup = 14CEF4092C5CAED200855D72;
 			packageReferences = (

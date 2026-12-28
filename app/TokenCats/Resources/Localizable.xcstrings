@@ -9,6 +9,12 @@
             "state": "translated",
             "value": "%.1f초"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.1f 秒"
+          }
         }
       }
     },
@@ -16,6 +22,12 @@
       "extractionState": "manual",
       "localizations": {
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%@"
@@ -31,6 +43,12 @@
             "state": "translated",
             "value": "%@ %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
         }
       }
     },
@@ -38,6 +56,12 @@
       "extractionState": "manual",
       "localizations": {
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ %lld"
@@ -53,6 +77,12 @@
             "state": "translated",
             "value": "%@ / %@ 츄르"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ 猫条"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ / %2$@ 츄르 · %3$@ 더 필요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@ 猫条 · 还需 %3$@"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state": "translated",
             "value": "%@ 배경, %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@背景，%@"
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 츄르"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 猫条"
           }
         }
       }
@@ -97,6 +145,12 @@
             "state": "translated",
             "value": "츄르가 %@ 부족해요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还差 %@ 猫条"
+          }
         }
       }
     },
@@ -107,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, 츄르 맛있게 먹었어요 · Lv.%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@吃得很开心 · Lv.%lld"
           }
         }
       }
@@ -119,6 +179,12 @@
             "state": "translated",
             "value": "예상 %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预计 %@"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 오류가 났어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@出错了"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state": "translated",
             "value": "%@ 훅 제거됨"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除 %@ Hook"
+          }
         }
       }
     },
@@ -151,6 +229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 작업 끝!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@完成啦！"
           }
         }
       }
@@ -163,6 +247,12 @@
             "state": "translated",
             "value": "%@ 확인이 필요해요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@需要你确认"
+          }
         }
       }
     },
@@ -173,6 +263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 구매 완료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已购买%@"
           }
         }
       }
@@ -185,6 +281,12 @@
             "state": "translated",
             "value": "%@ 방 미리보기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@房间预览"
+          }
         }
       }
     },
@@ -195,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "첫 입양까지 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离第一次领养还差 %@"
           }
         }
       }
@@ -207,6 +315,12 @@
             "state": "translated",
             "value": "%@ 토큰"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Token"
+          }
         }
       }
     },
@@ -218,6 +332,12 @@
             "state": "translated",
             "value": "%@ 토큰 · 지난 365일"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Token · 过去 365 天"
+          }
         }
       }
     },
@@ -225,6 +345,12 @@
       "extractionState": "manual",
       "localizations": {
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -240,6 +366,12 @@
             "state": "translated",
             "value": "%@ · 작은 애니메이션 멈춤"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 已暂停小动画"
+          }
         }
       }
     },
@@ -251,6 +383,12 @@
             "state": "translated",
             "value": "%@, %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，%@"
+          }
         }
       }
     },
@@ -261,6 +399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@ 토큰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：%@ Token"
           }
         }
       }
@@ -291,6 +435,12 @@
             "state": "translated",
             "value": "%lld마리"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 只"
+          }
         }
       }
     },
@@ -319,6 +469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방 고양이 %lld마리"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间里有 %lld 只猫"
           }
         }
       }
@@ -349,6 +505,12 @@
             "state": "translated",
             "value": "%lld일 연속 사용"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续使用 %lld 天"
+          }
         }
       }
     },
@@ -377,6 +539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天"
           }
         }
       }
@@ -407,6 +575,12 @@
             "state": "translated",
             "value": "%lld시간 전 값"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 小时前的数据"
+          }
         }
       }
     },
@@ -436,6 +610,12 @@
             "state": "translated",
             "value": "%lld분 전 값"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分钟前的数据"
+          }
         }
       }
     },
@@ -446,6 +626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld시간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 小时"
           }
         }
       }
@@ -458,6 +644,12 @@
             "state": "translated",
             "value": "상자 하나에 한 마리"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个盒子一只猫"
+          }
         }
       }
     },
@@ -468,6 +660,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "통계 화면에 365일 잔디"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在统计页显示 365 天活动图"
           }
         }
       }
@@ -480,6 +678,12 @@
             "state": "translated",
             "value": "5시간"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 小时"
+          }
         }
       }
     },
@@ -490,6 +694,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "7일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
           }
         }
       }
@@ -502,6 +712,12 @@
             "state": "translated",
             "value": "통계 화면에 7일 차트"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在统计页显示 7 天图表"
+          }
         }
       }
     },
@@ -512,6 +728,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub에서 할 일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要在 GitHub 上完成的事"
           }
         }
       }
@@ -524,6 +746,12 @@
             "state": "translated",
             "value": "정보"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
         }
       }
     },
@@ -534,6 +762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "강조색"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强调色"
           }
         }
       }
@@ -564,6 +798,12 @@
             "state": "translated",
             "value": "%lld일 연속 활동 중!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连续活跃 %lld 天！"
+          }
         }
       }
     },
@@ -574,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금 적용 중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在生效"
           }
         }
       }
@@ -586,6 +832,12 @@
             "state": "translated",
             "value": "README에 카드 넣기…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把卡片添加到 README…"
+          }
         }
       }
     },
@@ -596,6 +848,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "README 맨 위에 고양이 방 카드를 넣을까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要把猫咪房间卡片添加到 README 最上方吗？"
           }
         }
       }
@@ -608,6 +866,12 @@
             "state": "translated",
             "value": "README에 넣기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到 README"
+          }
         }
       }
     },
@@ -618,6 +882,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "README에 넣기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到 README"
           }
         }
       }
@@ -630,6 +900,12 @@
             "state": "translated",
             "value": "README에 카드를 넣었습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已把卡片添加到 README"
+          }
         }
       }
     },
@@ -640,6 +916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "<!-- tokencats:start --> 와 end 사이에 이미지 한 줄을 넣습니다. 다른 내용은 바꾸지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 <!-- tokencats:start --> 和 end 之间添加一行图片，不会修改其他内容。"
           }
         }
       }
@@ -652,6 +934,12 @@
             "state": "translated",
             "value": "입양하기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领养"
+          }
         }
       }
     },
@@ -662,6 +950,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입양하기: 새 친구를 만나요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领养：认识新朋友"
           }
         }
       }
@@ -674,6 +968,12 @@
             "state": "translated",
             "value": "입양"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领养"
+          }
         }
       }
     },
@@ -684,6 +984,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입양 상자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领养盒"
           }
         }
       }
@@ -696,6 +1002,12 @@
             "state": "translated",
             "value": "고급"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级"
+          }
         }
       }
     },
@@ -706,6 +1018,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결한 뒤 Codex에서 /hooks로 승인해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接后，请在 Codex 中用 /hooks 批准。"
           }
         }
       }
@@ -718,6 +1036,12 @@
             "state": "translated",
             "value": "지난 365일 에이전트 활동 잔디"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 365 天的智能体活动图"
+          }
         }
       }
     },
@@ -728,6 +1052,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "에이전트 훅"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体 Hooks"
           }
         }
       }
@@ -740,6 +1070,12 @@
             "state": "translated",
             "value": "에이전트 한도"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体额度"
+          }
         }
       }
     },
@@ -750,6 +1086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "에이전트 세션"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体会话"
           }
         }
       }
@@ -762,6 +1104,12 @@
             "state": "translated",
             "value": "에이전트 사용 한도"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体用量额度"
+          }
         }
       }
     },
@@ -772,6 +1120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "에이전트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体"
           }
         }
       }
@@ -784,6 +1138,12 @@
             "state": "translated",
             "value": "동의하고 켜기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同意并开启"
+          }
         }
       }
     },
@@ -794,6 +1154,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "준비 끝!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备好了！"
           }
         }
       }
@@ -806,6 +1172,12 @@
             "state": "translated",
             "value": "macOS 설정에서 TokenCats의 터미널 제어를 허용해 주세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 macOS 设置中允许 TokenCats 控制终端"
+          }
         }
       }
     },
@@ -816,6 +1188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이미 Lv.%lld이에요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经是 Lv.%lld 了"
           }
         }
       }
@@ -828,6 +1206,12 @@
             "state": "translated",
             "value": "이미 가지고 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经拥有"
+          }
         }
       }
     },
@@ -838,6 +1222,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이미 배치되어 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经摆放了"
           }
         }
       }
@@ -850,6 +1240,12 @@
             "state": "translated",
             "value": "항상"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终"
+          }
         }
       }
     },
@@ -860,6 +1256,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "공개 API 요금으로 환산한 추정치입니다. 구독 청구액과 다를 수 있으며, 가격을 알 수 없는 모델의 사용량은 금액에서 제외됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按公开 API 价格换算的估算值。可能与订阅的实际扣费不同，价格未知的模型用量不计入金额。"
           }
         }
       }
@@ -872,6 +1274,12 @@
             "state": "translated",
             "value": "애니메이션 품질"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "动画质量"
+          }
         }
       }
     },
@@ -882,6 +1290,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 배경을 적용했어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已应用%@背景"
           }
         }
       }
@@ -894,6 +1308,12 @@
             "state": "translated",
             "value": "새 Claude 세션부터 적용됩니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从新的 Claude 会话开始生效"
+          }
         }
       }
     },
@@ -904,6 +1324,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "적용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用"
           }
         }
       }
@@ -916,6 +1342,12 @@
             "state": "translated",
             "value": "보관함에서 배경을 적용할 수 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以在收藏里应用背景"
+          }
         }
       }
     },
@@ -926,6 +1358,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동 갱신"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动更新"
           }
         }
       }
@@ -938,6 +1376,12 @@
             "state": "translated",
             "value": "자동"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
         }
       }
     },
@@ -948,6 +1392,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동은 카메라 노치가 있는 맥에서는 노치를, 그 밖의 화면에서는 메뉴 막대를 씁니다. 노치가 없는 화면에 노치를 그리면 브라우저 탭을 가릴 수 있기 때문입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“自动”在有摄像头刘海的 Mac 上使用刘海，在其他屏幕上使用菜单栏，因为在没有刘海的屏幕上绘制刘海可能会挡住浏览器标签页。"
           }
         }
       }
@@ -960,6 +1410,12 @@
             "state": "translated",
             "value": "활동일 평균"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活跃日平均"
+          }
         }
       }
     },
@@ -970,6 +1426,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "뒤로"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
           }
         }
       }
@@ -982,6 +1444,12 @@
             "state": "translated",
             "value": "여기에 백업"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份到这里"
+          }
         }
       }
     },
@@ -992,6 +1460,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백업했습니다: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已备份：%@"
           }
         }
       }
@@ -1004,6 +1478,12 @@
             "state": "translated",
             "value": "배경"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景"
+          }
         }
       }
     },
@@ -1014,6 +1494,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백업"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份"
           }
         }
       }
@@ -1026,6 +1512,12 @@
             "state": "translated",
             "value": "보통 (8fps)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "均衡（8 fps）"
+          }
         }
       }
     },
@@ -1036,6 +1528,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "배터리 절전"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电池节能"
           }
         }
       }
@@ -1048,6 +1546,12 @@
             "state": "translated",
             "value": "검정"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黑猫"
+          }
         }
       }
     },
@@ -1058,6 +1562,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "친밀도 %lld레벨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亲密度 %lld 级"
           }
         }
       }
@@ -1070,6 +1580,12 @@
             "state": "translated",
             "value": "친밀도 레벨 %lld, 데스크탑에 있음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亲密度 %lld 级，在桌面上"
+          }
         }
       }
     },
@@ -1080,6 +1596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 배경을 샀어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已购买%@背景"
           }
         }
       }
@@ -1092,6 +1614,12 @@
             "state": "translated",
             "value": "잔디 집계 중…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在生成活动图…"
+          }
         }
       }
     },
@@ -1102,6 +1630,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "boring.notch 위에서 만들었습니다 (GPL-3.0)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基于 boring.notch 构建（GPL-3.0）"
           }
         }
       }
@@ -1114,6 +1648,12 @@
             "state": "translated",
             "value": "구매"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买"
+          }
         }
       }
     },
@@ -1124,6 +1664,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@을 살까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要购买%@吗？"
           }
         }
       }
@@ -1136,6 +1682,12 @@
             "state": "translated",
             "value": "구매 · %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买 · %@"
+          }
         }
       }
     },
@@ -1146,6 +1698,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삼색"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三花猫"
           }
         }
       }
@@ -1158,6 +1716,12 @@
             "state": "translated",
             "value": "GitHub에 연결할 수 없어요. 인터넷 연결을 확인해 주세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接 GitHub，请检查网络连接"
+          }
         }
       }
     },
@@ -1168,6 +1732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -1180,6 +1750,12 @@
             "state": "translated",
             "value": "카드에 넣을 항목"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡片内容"
+          }
         }
       }
     },
@@ -1190,6 +1766,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "카드를 올렸습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡片已上传"
           }
         }
       }
@@ -1202,6 +1784,12 @@
             "state": "translated",
             "value": "고양이"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪"
+          }
         }
       }
     },
@@ -1212,6 +1800,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 친밀도 레벨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪亲密度等级"
           }
         }
       }
@@ -1224,6 +1818,12 @@
             "state": "translated",
             "value": "고양이 방"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪房间"
+          }
         }
       }
     },
@@ -1234,6 +1834,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪设置"
           }
         }
       }
@@ -1246,6 +1852,12 @@
             "state": "translated",
             "value": "캣타워"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫爬架"
+          }
         }
       }
     },
@@ -1256,6 +1868,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪 %lld"
           }
         }
       }
@@ -1268,6 +1886,12 @@
             "state": "translated",
             "value": "고양이, 츄르 장부, 보유한 배경이 처음 상태로 돌아갑니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪、猫条账本和已拥有的背景都会恢复到初始状态。"
+          }
         }
       }
     },
@@ -1278,6 +1902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이, 츄르 장부, 보유 목록, 화면 설정이 이 폴더에 저장됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪、猫条账本、收藏和显示设置都保存在这个文件夹中。"
           }
         }
       }
@@ -1290,6 +1920,12 @@
             "state": "translated",
             "value": "홈을 다시 열면 파일에서 변경한 값도 적용됩니다. 켜진 영역에 맞춰 노치 높이가 바뀝니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新打开主页后，文件中的修改也会生效。刘海高度会随已开启的区域变化。"
+          }
         }
       }
     },
@@ -1300,6 +1936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查"
           }
         }
       }
@@ -1312,6 +1954,12 @@
             "state": "translated",
             "value": "업데이트 확인…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新…"
+          }
         }
       }
     },
@@ -1322,6 +1970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 자동 확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动检查更新"
           }
         }
       }
@@ -1334,6 +1988,12 @@
             "state": "translated",
             "value": "출석하기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签到"
+          }
         }
       }
     },
@@ -1344,6 +2004,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상태 확인 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在查询状态…"
           }
         }
       }
@@ -1356,6 +2022,29 @@
             "state": "translated",
             "value": "치즈"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橘猫"
+          }
+        }
+      }
+    },
+    "Cherry blossom": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "벚꽃"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "樱花"
+          }
         }
       }
     },
@@ -1366,6 +2055,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 백업 선택"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择这个备份"
+          }
+        }
+      }
+    },
+    "Christmas Cabin": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크리스마스 오두막"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圣诞小木屋"
           }
         }
       }
@@ -1378,6 +2090,12 @@
             "state": "translated",
             "value": "보유 츄르"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条余额"
+          }
         }
       }
     },
@@ -1388,6 +2106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "츄르 달력"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条日历"
           }
         }
       }
@@ -1400,6 +2124,12 @@
             "state": "translated",
             "value": "츄르는 지금부터 쓰는 토큰으로 쌓여요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条从现在开始按你花的 Token 累积。"
+          }
         }
       }
     },
@@ -1410,6 +2140,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "앱 설치 후 적립한 츄르"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装应用以来获得的猫条"
           }
         }
       }
@@ -1422,6 +2158,12 @@
             "state": "translated",
             "value": "츄르 장부"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条账本"
+          }
         }
       }
     },
@@ -1432,6 +2174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "받기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领取"
           }
         }
       }
@@ -1444,6 +2192,12 @@
             "state": "translated",
             "value": "받았어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已领取"
+          }
         }
       }
     },
@@ -1454,6 +2208,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude API 장애가 공지됐어요. 이번 오류와 관련이 있을 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude API 官方通报了服务故障，这次的错误可能与此有关。"
           }
         }
       }
@@ -1466,6 +2226,12 @@
             "state": "translated",
             "value": "Claude Code 연결"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code 已连接"
+          }
         }
       }
     },
@@ -1476,6 +2242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code 장애가 공지됐어요. 이번 오류와 관련이 있을 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code 官方通报了服务故障，这次的错误可能与此有关。"
           }
         }
       }
@@ -1488,6 +2260,12 @@
             "state": "translated",
             "value": "Claude Code 상태"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code 状态"
+          }
         }
       }
     },
@@ -1498,6 +2276,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 한도"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 额度"
           }
         }
       }
@@ -1510,6 +2294,12 @@
             "state": "translated",
             "value": "Claude 사용 한도가 켜져 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 用量额度已开启"
+          }
         }
       }
     },
@@ -1520,6 +2310,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 한도 연결됨. 다음 Claude 응답부터 표시됩니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 额度已连接，将从下一次 Claude 响应开始显示"
           }
         }
       }
@@ -1532,6 +2328,12 @@
             "state": "translated",
             "value": "Claude 한도 연결을 해제하고 원래 상태줄로 되돌렸습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开 Claude 额度连接，并恢复了原来的状态栏"
+          }
         }
       }
     },
@@ -1542,6 +2344,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 서비스 장애 공지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 服务故障通报"
           }
         }
       }
@@ -1554,6 +2362,12 @@
             "state": "translated",
             "value": "Claude 상태줄"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 状态栏"
+          }
         }
       }
     },
@@ -1564,6 +2378,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "닫기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
           }
         }
       }
@@ -1576,6 +2396,12 @@
             "state": "translated",
             "value": "닫힌 노치"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起的刘海"
+          }
         }
       }
     },
@@ -1586,6 +2412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "브라우저에 입력할 코드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在浏览器中输入的设备码"
           }
         }
       }
@@ -1598,6 +2430,12 @@
             "state": "translated",
             "value": "Codex Desktop에 장애가 있어요. CLI 영향은 확인되지 않았습니다. OpenAI 상태를 확인해 주세요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex Desktop 出现故障，对 CLI 的影响尚不清楚。请查看 OpenAI 状态页。"
+          }
         }
       }
     },
@@ -1608,6 +2446,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Codex Desktop 상태"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex Desktop 状态"
           }
         }
       }
@@ -1620,6 +2464,12 @@
             "state": "translated",
             "value": "Codex 연결"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex 已连接"
+          }
         }
       }
     },
@@ -1630,6 +2480,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
           }
         }
       }
@@ -1642,6 +2498,29 @@
             "state": "translated",
             "value": "다 했으면 이 창으로 돌아오세요. 알아서 다시 확인해요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成后回到这个窗口，会自动重新检查。"
+          }
+        }
+      }
+    },
+    "Common": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "흔함"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通"
+          }
         }
       }
     },
@@ -1652,6 +2531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接"
           }
         }
       }
@@ -1664,6 +2549,12 @@
             "state": "translated",
             "value": "Claude Code 한도 표시 연결"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 Claude Code 额度显示"
+          }
         }
       }
     },
@@ -1674,6 +2565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "에이전트, Claude 사용 한도, GitHub 카드를 한 단계씩 연결해요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一步步连接智能体、Claude 用量额度和 GitHub 卡片。"
           }
         }
       }
@@ -1686,6 +2583,12 @@
             "state": "translated",
             "value": "연결하고 카드 올리기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接并上传卡片"
+          }
         }
       }
     },
@@ -1696,6 +2599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub로 연결"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 GitHub 连接"
           }
         }
       }
@@ -1708,6 +2617,12 @@
             "state": "translated",
             "value": "GitHub 코드로 연결"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 GitHub 设备码连接"
+          }
         }
       }
     },
@@ -1718,6 +2633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "gh 로그인으로 연결"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 gh 登录连接"
           }
         }
       }
@@ -1730,6 +2651,12 @@
             "state": "translated",
             "value": "에이전트 연결"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接智能体"
+          }
         }
       }
     },
@@ -1740,6 +2667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결됨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接"
           }
         }
       }
@@ -1752,6 +2685,12 @@
             "state": "translated",
             "value": "@%@로 연결됨"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已以 @%@ 连接"
+          }
         }
       }
     },
@@ -1762,6 +2701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결됨. 프로필 레포를 만든 뒤 다시 확인을 눌러 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接。请创建个人主页仓库，然后点击“重新检查”"
           }
         }
       }
@@ -1774,6 +2719,12 @@
             "state": "translated",
             "value": "연결됨. TokenCats App을 프로필 레포에 설치한 뒤 다시 확인을 눌러 주세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接。请在个人主页仓库上安装 TokenCats App，然后点击“重新检查”"
+          }
         }
       }
     },
@@ -1784,6 +2735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결됨. 카드를 올렸습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接，卡片已上传"
           }
         }
       }
@@ -1796,6 +2753,12 @@
             "state": "translated",
             "value": "연결하려면 Xcode 명령줄 도구가 필요해요. 터미널에서 아래 명령을 실행한 뒤 다시 확인해 주세요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接需要 Xcode 命令行工具。请在终端运行下面的命令，然后重新检查。"
+          }
         }
       }
     },
@@ -1806,6 +2769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub에서 연결을 취소했습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在 GitHub 上取消连接"
           }
         }
       }
@@ -1818,6 +2787,12 @@
             "state": "translated",
             "value": "연결 만료 · 다시 연결해 주세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接已过期 · 请重新连接"
+          }
         }
       }
     },
@@ -1828,6 +2803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결이 만료됐어요. 다시 연결해 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接已过期，请重新连接"
           }
         }
       }
@@ -1840,6 +2821,12 @@
             "state": "translated",
             "value": "계속"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
         }
       }
     },
@@ -1850,6 +2837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1년 잔디와 연속 사용일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一年活动图和连续使用天数"
           }
         }
       }
@@ -1862,6 +2855,12 @@
             "state": "translated",
             "value": "복사"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制"
+          }
         }
       }
     },
@@ -1872,6 +2871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비용 산정 범위 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "费用计算范围 %@"
           }
         }
       }
@@ -1884,6 +2889,12 @@
             "state": "translated",
             "value": "백업하지 못했습니다: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份失败：%@"
+          }
         }
       }
     },
@@ -1894,6 +2905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 서비스 상태를 확인하지 못했어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法查询 Claude 服务状态。"
           }
         }
       }
@@ -1906,6 +2923,12 @@
             "state": "translated",
             "value": "Claude 한도 연결 실패"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 额度连接失败"
+          }
         }
       }
     },
@@ -1916,6 +2939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이를 찾지 못했어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到这只猫"
           }
         }
       }
@@ -1928,6 +2957,12 @@
             "state": "translated",
             "value": "Claude Code 설정 폴더를 찾지 못했습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到 Claude Code 设置文件夹。"
+          }
         }
       }
     },
@@ -1938,6 +2973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로필 레포를 찾을 수 없습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到个人主页仓库"
           }
         }
       }
@@ -1950,6 +2991,12 @@
             "state": "translated",
             "value": "터미널 탭을 찾을 수 없음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到终端标签页"
+          }
         }
       }
     },
@@ -1960,6 +3007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "츄르를 주지 못했어요. 다시 시도해 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没能喂猫条，请再试一次"
           }
         }
       }
@@ -1972,6 +3025,12 @@
             "state": "translated",
             "value": "Claude 설정 파일의 JSON을 읽을 수 없습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 Claude 设置文件中的 JSON。"
+          }
         }
       }
     },
@@ -1982,6 +3041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "초기화하지 못했습니다: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置失败：%@"
           }
         }
       }
@@ -1994,6 +3059,12 @@
             "state": "translated",
             "value": "복원하지 못했습니다: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复失败：%@"
+          }
         }
       }
     },
@@ -2004,6 +3075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장하지 못했어요. 다시 해 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存失败，请再试一次"
           }
         }
       }
@@ -2016,6 +3093,12 @@
             "state": "translated",
             "value": "저장 실패: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存失败：%@"
+          }
         }
       }
     },
@@ -2026,6 +3109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 설정 실패: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 设置失败：%@"
           }
         }
       }
@@ -2038,6 +3127,12 @@
             "state": "translated",
             "value": "Claude 한도 설정 실패: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 额度设置失败：%@"
+          }
         }
       }
     },
@@ -2048,6 +3143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘 토큰을 세는 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在统计今日 Token…"
           }
         }
       }
@@ -2060,6 +3161,12 @@
             "state": "translated",
             "value": "오늘 기록을 집계 중입니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在统计今日记录"
+          }
         }
       }
     },
@@ -2070,6 +3177,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "집계 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计中…"
+          }
+        }
+      }
+    },
+    "Cozy room": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포근한 방"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温馨小屋"
           }
         }
       }
@@ -2082,6 +3212,12 @@
             "state": "translated",
             "value": "크림"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奶油猫"
+          }
         }
       }
     },
@@ -2092,6 +3228,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로필 SVG 만들기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建个人主页 SVG"
           }
         }
       }
@@ -2104,6 +3246,12 @@
             "state": "translated",
             "value": "프로필 레포 만들기 (github.com)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建个人主页仓库（github.com）"
+          }
         }
       }
     },
@@ -2114,6 +3262,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로필 레포 %@/%@ 만들기 (없을 때만)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建个人主页仓库 %@/%@（仅在没有时）"
           }
         }
       }
@@ -2126,6 +3280,12 @@
             "state": "translated",
             "value": "위 항목대로 카드를 SVG 파일로 만들어 Finder에서 보여 줍니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按上面的选项把卡片生成为 SVG 文件，并在访达中显示。"
+          }
         }
       }
     },
@@ -2136,6 +3296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "만드는 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建中…"
           }
         }
       }
@@ -2148,6 +3314,12 @@
             "state": "translated",
             "value": "출처"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "致谢"
+          }
         }
       }
     },
@@ -2158,6 +3330,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "현재 연속 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前连续记录"
           }
         }
       }
@@ -2170,6 +3348,12 @@
             "state": "translated",
             "value": "직접 지정"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义"
+          }
         }
       }
     },
@@ -2180,6 +3364,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日"
           }
         }
       }
@@ -2192,6 +3382,12 @@
             "state": "translated",
             "value": "일별 토큰 사용량"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日 Token 用量"
+          }
         }
       }
     },
@@ -2202,6 +3398,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "데이터"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据"
           }
         }
       }
@@ -2214,6 +3416,12 @@
             "state": "translated",
             "value": "방 꾸미기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "装饰房间"
+          }
         }
       }
     },
@@ -2224,6 +3432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "데스크탑 고양이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "桌面猫"
           }
         }
       }
@@ -2236,6 +3450,12 @@
             "state": "translated",
             "value": "자세히 보기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看详情"
+          }
         }
       }
     },
@@ -2246,6 +3466,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "개발자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发者"
           }
         }
       }
@@ -2258,6 +3484,12 @@
             "state": "translated",
             "value": "연결 해제"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "断开连接"
+          }
         }
       }
     },
@@ -2268,6 +3500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 연결을 해제할까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要断开 GitHub 连接吗？"
           }
         }
       }
@@ -2280,6 +3518,12 @@
             "state": "translated",
             "value": "연결을 해제했습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开连接"
+          }
         }
       }
     },
@@ -2290,6 +3534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결을 해제하고 README에서 카드를 지웠습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开连接，并从 README 中移除了卡片"
           }
         }
       }
@@ -2302,6 +3552,12 @@
             "state": "translated",
             "value": "연결 해제…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "断开连接…"
+          }
         }
       }
     },
@@ -2312,6 +3568,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "디스플레이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示器"
           }
         }
       }
@@ -2324,6 +3586,12 @@
             "state": "translated",
             "value": "노치 있는 디스플레이"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有刘海的显示器"
+          }
         }
       }
     },
@@ -2334,6 +3602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "노치 없는 디스플레이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有刘海的显示器"
           }
         }
       }
@@ -2346,6 +3620,12 @@
             "state": "translated",
             "value": "완료"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
         }
       }
     },
@@ -2356,6 +3636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "카드를 그리는 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在绘制卡片…"
           }
         }
       }
@@ -2368,6 +3654,12 @@
             "state": "translated",
             "value": "확률"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出现概率"
+          }
         }
       }
     },
@@ -2378,6 +3670,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 세션으로 이동하려면 cmux 외부 소켓 접근을 허용해야 합니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要跳转到这个会话，请在 cmux 设置中允许外部套接字访问"
           }
         }
       }
@@ -2390,6 +3688,12 @@
             "state": "translated",
             "value": "오류"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
         }
       }
     },
@@ -2400,6 +3704,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "추정 비용 (최근 7일)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估算费用（最近 7 天）"
           }
         }
       }
@@ -2412,6 +3722,12 @@
             "state": "translated",
             "value": "켜면 상점의 모든 가격이 0 츄르가 되고 츄르가 줄지 않습니다. 앱을 다시 시작하면 적용됩니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后，商店所有价格变为 0 猫条，猫条不会减少。重新启动应用后生效。"
+          }
         }
       }
     },
@@ -2422,6 +3738,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백업 내보내기…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出备份…"
           }
         }
       }
@@ -2434,6 +3756,12 @@
             "state": "translated",
             "value": "실패 · 1시간 뒤 재시도 (%@)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败 · 1 小时后重试（%@）"
+          }
         }
       }
     },
@@ -2444,6 +3772,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "실패: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败：%@"
           }
         }
       }
@@ -2456,6 +3790,12 @@
             "state": "translated",
             "value": "미션 접기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起任务"
+          }
         }
       }
     },
@@ -2466,6 +3806,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "시스템 설정 따름"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        }
+      }
+    },
+    "Forest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숲"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "森林"
           }
         }
       }
@@ -2478,6 +3841,12 @@
             "state": "translated",
             "value": "여우불"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狐火"
+          }
         }
       }
     },
@@ -2488,6 +3857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费"
           }
         }
       }
@@ -2500,6 +3875,12 @@
             "state": "translated",
             "value": "금"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五"
+          }
         }
       }
     },
@@ -2510,6 +3891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일반"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
           }
         }
       }
@@ -2522,6 +3909,12 @@
             "state": "translated",
             "value": "제스처"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手势"
+          }
         }
       }
     },
@@ -2532,6 +3925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "시작하기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
           }
         }
       }
@@ -2544,6 +3943,12 @@
             "state": "translated",
             "value": "TokenCats 시작하기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用 TokenCats"
+          }
         }
       }
     },
@@ -2554,6 +3959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 카드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 卡片"
           }
         }
       }
@@ -2566,6 +3977,12 @@
             "state": "translated",
             "value": "GitHub가 잠시 요청을 막고 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 暂时限制了请求"
+          }
         }
       }
     },
@@ -2576,6 +3993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 프로필"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 个人主页"
           }
         }
       }
@@ -2588,6 +4011,12 @@
             "state": "translated",
             "value": "GitHub 프로필 자동 갱신"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 个人主页自动更新"
+          }
         }
       }
     },
@@ -2598,6 +4027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 오류가 났어요 (HTTP %lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 返回了错误（HTTP %lld）"
           }
         }
       }
@@ -2610,6 +4045,12 @@
             "state": "translated",
             "value": "츄르 주기 · %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喂猫条 · %@"
+          }
         }
       }
     },
@@ -2620,6 +4061,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "知道了"
+          }
+        }
+      }
+    },
+    "Halloween": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할로윈"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "万圣节"
           }
         }
       }
@@ -2632,6 +4096,12 @@
             "state": "translated",
             "value": "햅틱 피드백"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触感反馈"
+          }
         }
       }
     },
@@ -2642,6 +4112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "높이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高度"
           }
         }
       }
@@ -2654,6 +4130,12 @@
             "state": "translated",
             "value": "높이 %.0f"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高度 %.0f"
+          }
         }
       }
     },
@@ -2664,6 +4146,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "안녕!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你好！"
           }
         }
       }
@@ -2676,6 +4164,12 @@
             "state": "translated",
             "value": "화면 녹화에서 숨김"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在屏幕录制中隐藏"
+          }
         }
       }
     },
@@ -2686,6 +4180,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "전체 화면 앱 위에서는 숨김"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全屏应用时隐藏"
           }
         }
       }
@@ -2698,6 +4198,12 @@
             "state": "translated",
             "value": "메뉴 막대 아래 여백 숨김"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏菜单栏下方的空隙"
+          }
         }
       }
     },
@@ -2708,6 +4214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "숨는 상자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藏身纸箱"
           }
         }
       }
@@ -2720,6 +4232,12 @@
             "state": "translated",
             "value": "높음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
         }
       }
     },
@@ -2730,6 +4248,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "홈 표시"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主页显示"
           }
         }
       }
@@ -2742,6 +4266,12 @@
             "state": "translated",
             "value": "훅을 연결하면 TokenCats가\n에이전트 세션을 따라가요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 Hooks 后，TokenCats 就能\n跟随你的智能体会话。"
+          }
         }
       }
     },
@@ -2752,6 +4282,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열리기까지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "悬停延迟"
           }
         }
       }
@@ -2764,6 +4300,12 @@
             "state": "translated",
             "value": "노치에 마우스를 올리거나 %@를 누르면 열려요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把鼠标移到刘海上，或按下 %@ 即可打开。"
+          }
         }
       }
     },
@@ -2774,6 +4316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "노치에 마우스를 올리거나 단축키(기본 ⌘⇧I)를 누르면 고양이 방이 열려요. 에이전트 연결과 GitHub 프로필 카드는 설정에서 할 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把鼠标移到刘海上，或按下快捷键（默认 ⌘⇧I），就能打开猫咪房间。智能体连接和 GitHub 个人主页卡片可以在设置中完成。"
           }
         }
       }
@@ -2786,6 +4334,12 @@
             "state": "translated",
             "value": "홈의 고양이 방을 1초에 몇 번 다시 그릴지 정합니다. 낮을수록 전력을 덜 씁니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主页的猫咪房间每秒重绘的次数。越低越省电。"
+          }
         }
       }
     },
@@ -2796,6 +4350,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空闲"
           }
         }
       }
@@ -2808,6 +4368,12 @@
             "state": "translated",
             "value": "Codex에서 /hooks 로 승인 후 새 세션을 시작하세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 Codex 中用 /hooks 批准，然后开始新会话"
+          }
         }
       }
     },
@@ -2818,6 +4384,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间里"
           }
         }
       }
@@ -2830,6 +4402,12 @@
             "state": "translated",
             "value": "사용 중"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中"
+          }
         }
       }
     },
@@ -2840,6 +4418,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats App을 설치하고 그 레포 고르기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装 TokenCats App 并选择该仓库"
           }
         }
       }
@@ -2852,6 +4436,12 @@
             "state": "translated",
             "value": "TokenCats App 설치하고 레포 고르기 (github.com)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装 TokenCats App 并选择仓库（github.com）"
+          }
         }
       }
     },
@@ -2862,6 +4452,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "gh CLI를 설치하고 로그인하면 연결할 수 있습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装 gh CLI 并登录后即可连接"
           }
         }
       }
@@ -2874,6 +4470,12 @@
             "state": "translated",
             "value": "보관함에서 완전히 떠나고 다시 데려올 수 없어요. 쓴 츄르는 돌려받지 않아요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会永远离开收藏，无法再带回来。花在它身上的猫条不会退还。"
+          }
         }
       }
     },
@@ -2884,6 +4486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설치하면 여기에 자동으로 나타나요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装后会自动出现在这里。"
           }
         }
       }
@@ -2896,6 +4504,12 @@
             "state": "translated",
             "value": "카드는 두고 해제"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留卡片并断开"
+          }
         }
       }
     },
@@ -2906,6 +4520,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연속 기록을 이어가요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把连续记录保持下去"
           }
         }
       }
@@ -2918,6 +4538,12 @@
             "state": "translated",
             "value": "언어"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
+          }
         }
       }
     },
@@ -2928,6 +4554,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "크게"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
           }
         }
       }
@@ -2940,6 +4572,12 @@
             "state": "translated",
             "value": "지난 365일"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 365 天"
+          }
         }
       }
     },
@@ -2950,6 +4588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최근 7일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近 7 天"
           }
         }
       }
@@ -2962,6 +4606,12 @@
             "state": "translated",
             "value": "홈에 최근 7일 요약"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在主页显示最近 7 天概览"
+          }
         }
       }
     },
@@ -2972,6 +4622,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최근 7일 · 토큰 비중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近 7 天 · Token 占比"
           }
         }
       }
@@ -2984,6 +4640,12 @@
             "state": "translated",
             "value": "마지막 확인"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查"
+          }
         }
       }
     },
@@ -2994,6 +4656,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "마지막 갱신 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次更新 %@"
           }
         }
       }
@@ -3006,6 +4674,12 @@
             "state": "translated",
             "value": "나중에"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以后再说"
+          }
         }
       }
     },
@@ -3016,6 +4690,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정에서 나중에"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以后在设置中进行"
           }
         }
       }
@@ -3028,6 +4708,12 @@
             "state": "translated",
             "value": "로그인할 때 자동으로 실행"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时自动启动"
+          }
         }
       }
     },
@@ -3038,6 +4724,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비워 두면 다시 코트 이름으로 불러요. 최대 16자."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空则恢复使用毛色名称。最多 16 个字符。"
           }
         }
       }
@@ -3050,6 +4742,12 @@
             "state": "translated",
             "value": "바닥 왼쪽"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地板左侧"
+          }
         }
       }
     },
@@ -3060,6 +4758,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "벽 왼쪽"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "墙面左侧"
           }
         }
       }
@@ -3072,6 +4776,12 @@
             "state": "translated",
             "value": "적음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少"
+          }
         }
       }
     },
@@ -3082,6 +4792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "불러오는 중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载中"
           }
         }
       }
@@ -3094,6 +4810,12 @@
             "state": "translated",
             "value": "하루 한 번 github.com에서 새 버전을 확인하고, 설치 전에 물어봅니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天在 github.com 上检查一次新版本，安装前会先询问。"
+          }
         }
       }
     },
@@ -3105,6 +4827,12 @@
             "state": "translated",
             "value": "낮음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低"
+          }
         }
       }
     },
@@ -3112,6 +4840,12 @@
       "extractionState": "manual",
       "localizations": {
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lv.%lld"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Lv.%lld"
@@ -3127,6 +4861,12 @@
             "state": "translated",
             "value": "보통"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
         }
       }
     },
@@ -3137,6 +4877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "새 친구를 만나요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "认识新朋友"
           }
         }
       }
@@ -3149,6 +4895,12 @@
             "state": "translated",
             "value": "새 친구를 만나 보세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来见见你的新伙伴"
+          }
         }
       }
     },
@@ -3159,6 +4911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "메뉴 막대"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏"
           }
         }
       }
@@ -3171,6 +4929,12 @@
             "state": "translated",
             "value": "메뉴 막대 높이"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏高度"
+          }
         }
       }
     },
@@ -3181,6 +4945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "메뉴 막대 아이콘"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏图标"
           }
         }
       }
@@ -3193,6 +4963,12 @@
             "state": "translated",
             "value": "작업 완료 시 야옹 소리"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务完成时喵一声"
+          }
         }
       }
     },
@@ -3203,6 +4979,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "바닥 가운데"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地板中间"
           }
         }
       }
@@ -3215,6 +4997,12 @@
             "state": "translated",
             "value": "미션"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务"
+          }
         }
       }
     },
@@ -3225,6 +5013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "월"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一"
           }
         }
       }
@@ -3237,6 +5031,12 @@
             "state": "translated",
             "value": "많음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多"
+          }
         }
       }
     },
@@ -3247,6 +5047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방에 들어왔어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已搬进房间"
           }
         }
       }
@@ -3259,6 +5065,12 @@
             "state": "translated",
             "value": "이름"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名字"
+          }
         }
       }
     },
@@ -3269,6 +5081,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 이름 짓기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "给猫咪取名"
           }
         }
       }
@@ -3281,6 +5099,12 @@
             "state": "translated",
             "value": "준비 필요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要准备"
+          }
         }
       }
     },
@@ -3291,6 +5115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인 필요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要确认"
           }
         }
       }
@@ -3303,6 +5133,12 @@
             "state": "translated",
             "value": "연결 필요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要连接"
+          }
         }
       }
     },
@@ -3313,6 +5149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아직 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未检查"
           }
         }
       }
@@ -3325,6 +5167,12 @@
             "state": "translated",
             "value": "다음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
+          }
         }
       }
     },
@@ -3335,6 +5183,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 방 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看下一组房间"
+          }
+        }
+      }
+    },
+    "Night": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밤"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜晚"
           }
         }
       }
@@ -3347,6 +5218,12 @@
             "state": "translated",
             "value": "공식 장애 공지는 없어요. 이번 오류의 원인은 알 수 없어요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "官方没有通报服务故障，这次错误的原因未知。"
+          }
         }
       }
     },
@@ -3357,6 +5234,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 로그인을 찾지 못했습니다. 터미널에서 gh auth login 후 다시 눌러 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到 GitHub 登录信息。请在终端运行 gh auth login 后重试"
           }
         }
       }
@@ -3369,6 +5252,12 @@
             "state": "translated",
             "value": "아직 에이전트 세션이 없습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有智能体会话"
+          }
         }
       }
     },
@@ -3379,6 +5268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "표시할 에이전트 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可显示的智能体"
           }
         }
       }
@@ -3391,6 +5286,12 @@
             "state": "translated",
             "value": "방 밖에 있는 고양이가 없어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间外没有猫咪"
+          }
         }
       }
     },
@@ -3401,6 +5302,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "한도 정보 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有额度信息"
           }
         }
       }
@@ -3413,6 +5320,12 @@
             "state": "translated",
             "value": "없음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
         }
       }
     },
@@ -3423,6 +5336,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "노르웨이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挪威森林猫"
           }
         }
       }
@@ -3435,6 +5354,12 @@
             "state": "translated",
             "value": "Xcode 명령줄 도구가 없어 연결하지 않았습니다. 터미널에서 xcode-select --install 후 다시 연결하세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 Xcode 命令行工具，未连接。请在终端运行 xcode-select --install 后重新连接"
+          }
         }
       }
     },
@@ -3445,6 +5370,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "츄르가 부족해요 · %@ 모자람"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条不够 · 还差 %@"
           }
         }
       }
@@ -3457,6 +5388,12 @@
             "state": "translated",
             "value": "설치 안 됨"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未安装"
+          }
         }
       }
     },
@@ -3467,6 +5404,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일이 %lldKB로 2MB를 넘어 저장하지 않았습니다. 방에 둔 고양이 무늬를 줄여 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件为 %lld KB，超过 2MB，未保存。请减少房间里猫咪的花色种类。"
           }
         }
       }
@@ -3479,6 +5422,12 @@
             "state": "translated",
             "value": "아직 올리지 않음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未上传"
+          }
         }
       }
     },
@@ -3489,6 +5438,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "노치"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刘海"
           }
         }
       }
@@ -3501,6 +5456,12 @@
             "state": "translated",
             "value": "이제 %@ 라고 불러요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在叫它%@啦"
+          }
         }
       }
     },
@@ -3511,6 +5472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
@@ -3523,6 +5490,12 @@
             "state": "translated",
             "value": "배터리로 쓰는 중이거나 저전력 모드이면 '절약'으로 낮추고 작은 애니메이션을 멈춥니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用电池或处于低电量模式时，降为“节能”并暂停小动画。"
+          }
         }
       }
     },
@@ -3533,6 +5506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "데스크탑에 있음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在桌面上"
           }
         }
       }
@@ -3545,6 +5524,12 @@
             "state": "translated",
             "value": "프로필에 올라감"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已放到个人主页"
+          }
         }
       }
     },
@@ -3555,6 +5540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "하루 한 번"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天一次"
           }
         }
       }
@@ -3567,6 +5558,12 @@
             "state": "translated",
             "value": "하루 한 번 + 방이 바뀔 때"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天一次 + 房间变化时"
+          }
         }
       }
     },
@@ -3577,6 +5574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량이, 우클릭하면 크기 같은 메뉴가 나와요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间里的一只猫会坐在你的桌面上，在 Claude Code 或 Codex 完成任务、失败或需要你确认时提醒你。点击它查看会话与用量，右键点击可调整大小等。"
           }
         }
       }
@@ -3589,6 +5592,12 @@
             "state": "translated",
             "value": "방에 한 마리는 있어야 해요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间里至少要留一只猫"
+          }
         }
       }
     },
@@ -3599,6 +5608,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "직접 갱신할 때만"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在手动更新时"
           }
         }
       }
@@ -3611,6 +5626,12 @@
             "state": "translated",
             "value": "투명도"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不透明度"
+          }
         }
       }
     },
@@ -3621,6 +5642,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开"
           }
         }
       }
@@ -3633,6 +5660,12 @@
             "state": "translated",
             "value": "Claude 상태 페이지 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Claude 状态页"
+          }
         }
       }
     },
@@ -3643,6 +5676,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GitHub"
           }
         }
       }
@@ -3655,6 +5694,12 @@
             "state": "translated",
             "value": "GitHub 다시 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新打开 GitHub"
+          }
         }
       }
     },
@@ -3665,6 +5710,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
           }
         }
       }
@@ -3677,6 +5728,12 @@
             "state": "translated",
             "value": "입양 상자 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开领养盒"
+          }
         }
       }
     },
@@ -3687,6 +5744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "보관함 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看收藏"
           }
         }
       }
@@ -3699,6 +5762,12 @@
             "state": "translated",
             "value": "데이터 폴더 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开数据文件夹"
+          }
         }
       }
     },
@@ -3709,6 +5778,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "마우스를 올리면 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标悬停时打开"
           }
         }
       }
@@ -3721,6 +5796,12 @@
             "state": "translated",
             "value": "노치 열기/닫기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开/收起刘海"
+          }
         }
       }
     },
@@ -3731,6 +5812,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "패널 열기/닫기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开/关闭面板"
           }
         }
       }
@@ -3743,6 +5830,12 @@
             "state": "translated",
             "value": "세션과 사용량 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开会话与用量"
+          }
         }
       }
     },
@@ -3753,6 +5846,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입양 상자를 열까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要打开领养盒吗？"
           }
         }
       }
@@ -3765,6 +5864,12 @@
             "state": "translated",
             "value": "고양이 방 열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开猫咪房间"
+          }
         }
       }
     },
@@ -3775,6 +5880,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "열기 · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 · %@"
           }
         }
       }
@@ -3787,6 +5898,12 @@
             "state": "translated",
             "value": "OpenAI Codex 장애 공지"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI Codex 故障通报"
+          }
         }
       }
     },
@@ -3797,6 +5914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenAI는 Codex Desktop 상태를 공개합니다. CLI 상태는 다를 수 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI 公布的是 Codex Desktop 的状态，CLI 的情况可能不同"
           }
         }
       }
@@ -3809,6 +5932,12 @@
             "state": "translated",
             "value": "OpenAI에서 Codex Desktop 장애를 공지했어요. Codex CLI 영향은 확인되지 않았어요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI 通报了 Codex Desktop 服务故障，对 Codex CLI 的影响尚不清楚。"
+          }
         }
       }
     },
@@ -3819,6 +5948,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "github.com/login/device를 열었어요. 승인을 기다리는 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已打开 github.com/login/device，正在等待批准…"
           }
         }
       }
@@ -3831,6 +5966,12 @@
             "state": "translated",
             "value": "열기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开方式"
+          }
         }
       }
     },
@@ -3841,6 +5982,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정상"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
           }
         }
       }
@@ -3853,6 +6000,12 @@
             "state": "translated",
             "value": "다른 에이전트"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他智能体"
+          }
         }
       }
     },
@@ -3863,6 +6016,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방 밖"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间外"
           }
         }
       }
@@ -3875,6 +6034,12 @@
             "state": "translated",
             "value": "보유"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拥有"
+          }
         }
       }
     },
@@ -3885,6 +6050,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최적화"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "性能"
           }
         }
       }
@@ -3897,6 +6068,12 @@
             "state": "translated",
             "value": "고양이 쓰다듬기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摸摸猫咪"
+          }
         }
       }
     },
@@ -3907,6 +6084,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "배치"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摆放"
           }
         }
       }
@@ -3919,6 +6102,12 @@
             "state": "translated",
             "value": "보관함에서 배치할 수 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以在收藏里摆放"
+          }
         }
       }
     },
@@ -3929,6 +6118,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "배치됨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已摆放"
           }
         }
       }
@@ -3941,6 +6136,12 @@
             "state": "translated",
             "value": "%@을(를) 배치했어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已摆放%@"
+          }
         }
       }
     },
@@ -3951,6 +6152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ 대신 %1$@을(를) 배치했어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用%1$@替换%2$@"
           }
         }
       }
@@ -3963,6 +6170,12 @@
             "state": "translated",
             "value": "나올 수 있는 고양이"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能遇到的猫咪"
+          }
         }
       }
     },
@@ -3973,6 +6186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "절전 모드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "省电模式"
           }
         }
       }
@@ -3985,6 +6204,12 @@
             "state": "translated",
             "value": "기본 디스플레이"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首选显示器"
+          }
         }
       }
     },
@@ -3995,6 +6220,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "미리보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览"
           }
         }
       }
@@ -4007,6 +6238,12 @@
             "state": "translated",
             "value": "이전 방 보기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看上一组房间"
+          }
         }
       }
     },
@@ -4017,6 +6254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 입양 진행도"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离下次领养的进度"
           }
         }
       }
@@ -4029,6 +6272,12 @@
             "state": "translated",
             "value": "소품"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "道具"
+          }
         }
       }
     },
@@ -4039,6 +6288,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상점에서 소품을 살 수 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "道具可以在商店购买"
           }
         }
       }
@@ -4051,6 +6306,12 @@
             "state": "translated",
             "value": "제공자"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商"
+          }
         }
       }
     },
@@ -4061,6 +6322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 프로필에 카드를 공개할까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在 GitHub 个人主页上公开卡片吗？"
           }
         }
       }
@@ -4073,6 +6340,12 @@
             "state": "translated",
             "value": "구매하지 못했어요. 츄르는 그대로예요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买失败，猫条没有被扣除"
+          }
         }
       }
     },
@@ -4083,6 +6356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "치워 둠"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收起"
           }
         }
       }
@@ -4095,6 +6374,12 @@
             "state": "translated",
             "value": "GitHub에 고양이 올리기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把猫咪放到 GitHub 上"
+          }
         }
       }
     },
@@ -4105,6 +6390,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "종료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "Rare": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "희귀"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稀有"
           }
         }
       }
@@ -4117,6 +6425,12 @@
             "state": "translated",
             "value": "처음 한 번 과거 기록을 읽는 중… (약 30초)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次读取历史记录中…（约 30 秒）"
+          }
         }
       }
     },
@@ -4127,6 +6441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "과거 기록 읽는 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取历史记录…"
           }
         }
       }
@@ -4139,6 +6459,12 @@
             "state": "translated",
             "value": "이 Mac의 Claude Code·Codex 기록만 읽어요. 밖으로 나가는 것은 GitHub 카드뿐이고, 연결했을 때만이에요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只读取这台 Mac 上的 Claude Code 和 Codex 记录。唯一会传出去的是 GitHub 卡片，而且只在你连接之后。"
+          }
         }
       }
     },
@@ -4149,6 +6475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "실제 노치 높이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实际刘海高度"
           }
         }
       }
@@ -4161,6 +6493,12 @@
             "state": "translated",
             "value": "정말 초기화할까요?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要重置数据吗？"
+          }
         }
       }
     },
@@ -4171,6 +6509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최근 요청 실패"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近的请求失败"
           }
         }
       }
@@ -4183,6 +6527,12 @@
             "state": "translated",
             "value": "놓아주기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放生"
+          }
         }
       }
     },
@@ -4193,6 +6543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, 놓아줄까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要放生%@吗？"
           }
         }
       }
@@ -4205,6 +6561,12 @@
             "state": "translated",
             "value": "%@, 잘 가요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，再见啦"
+          }
         }
       }
     },
@@ -4215,6 +6577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "놓아주기…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放生…"
           }
         }
       }
@@ -4227,6 +6595,12 @@
             "state": "translated",
             "value": "마지막 탭 기억"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记住上次的标签页"
+          }
         }
       }
     },
@@ -4237,6 +6611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "치우기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起"
           }
         }
       }
@@ -4249,6 +6629,12 @@
             "state": "translated",
             "value": "README에서도 지우고 해제"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 README 中移除并断开"
+          }
         }
       }
     },
@@ -4259,6 +6645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이름 바꾸기…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改名…"
           }
         }
       }
@@ -4271,6 +6663,12 @@
             "state": "translated",
             "value": "요청 실패 · 장애 공지 중"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求失败 · 已通报故障"
+          }
         }
       }
     },
@@ -4281,6 +6679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "요청"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求"
           }
         }
       }
@@ -4293,6 +6697,12 @@
             "state": "translated",
             "value": "리셋됨"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已重置"
+          }
         }
       }
     },
@@ -4303,6 +6713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "초기화하고 다시 시작"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置并重新启动"
           }
         }
       }
@@ -4315,6 +6731,12 @@
             "state": "translated",
             "value": "초기화할까요?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要重置数据吗？"
+          }
         }
       }
     },
@@ -4325,6 +6747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld일 뒤 리셋"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天后重置"
           }
         }
       }
@@ -4337,6 +6765,12 @@
             "state": "translated",
             "value": "%1$lld일 %2$lld시간 뒤 리셋"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 天 %2$lld 小时后重置"
+          }
         }
       }
     },
@@ -4347,6 +6781,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld시간 뒤 리셋"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 小时后重置"
           }
         }
       }
@@ -4359,6 +6799,12 @@
             "state": "translated",
             "value": "%1$lld시간 %2$lld분 뒤 리셋"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 小时 %2$lld 分钟后重置"
+          }
         }
       }
     },
@@ -4369,6 +6815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld분 뒤 리셋"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分钟后重置"
           }
         }
       }
@@ -4381,6 +6833,12 @@
             "state": "translated",
             "value": "초기화…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置…"
+          }
         }
       }
     },
@@ -4391,6 +6849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats 다시 시작"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动 TokenCats"
           }
         }
       }
@@ -4403,6 +6867,12 @@
             "state": "translated",
             "value": "앱 다시 시작"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动应用"
+          }
         }
       }
     },
@@ -4413,6 +6883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 시작해서 적용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动以应用"
           }
         }
       }
@@ -4425,6 +6901,12 @@
             "state": "translated",
             "value": "복원하고 다시 시작"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复并重新启动"
+          }
         }
       }
     },
@@ -4435,6 +6917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백업에서 복원…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从备份恢复…"
           }
         }
       }
@@ -4447,6 +6935,12 @@
             "state": "translated",
             "value": "이 백업으로 복원할까요?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要恢复这个备份吗？"
+          }
         }
       }
     },
@@ -4457,6 +6951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복원하면 지금 데이터는 데이터 폴더의 backups 안에 먼저 옮겨 두고, 앱을 다시 시작합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复时会先把当前数据移到数据文件夹的 backups 中，然后重新启动应用。"
           }
         }
       }
@@ -4469,6 +6969,12 @@
             "state": "translated",
             "value": "노치로 돌려보내기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送回刘海"
+          }
         }
       }
     },
@@ -4479,6 +6985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이와 츄르 기록을 처음 상태로 되돌립니다. 지금 데이터는 backups 안에 남습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把猫咪和猫条记录恢复到初始状态。当前数据会保留在 backups 中。"
           }
         }
       }
@@ -4491,6 +7003,12 @@
             "state": "translated",
             "value": "바닥 오른쪽"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地板右侧"
+          }
         }
       }
     },
@@ -4501,6 +7019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방 고양이를 우클릭해 데스크탑으로 데려가세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右键点击房间里的猫咪，把它带到桌面"
           }
         }
       }
@@ -4513,6 +7037,12 @@
             "state": "translated",
             "value": "방 %lld/%lld"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间 %lld/%lld"
+          }
         }
       }
     },
@@ -4523,6 +7053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방이 차 있어요 · 누르면 교체"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间已满 · 点击替换"
           }
         }
       }
@@ -4535,6 +7071,12 @@
             "state": "translated",
             "value": "열릴 때 모서리를 더 둥글게"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开时圆角更大"
+          }
         }
       }
     },
@@ -4545,6 +7087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "SVG 파일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SVG 文件"
           }
         }
       }
@@ -4557,6 +7105,12 @@
             "state": "translated",
             "value": "토"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "六"
+          }
         }
       }
     },
@@ -4567,6 +7121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
           }
         }
       }
@@ -4579,6 +7139,12 @@
             "state": "translated",
             "value": "저장됨: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存：%@"
+          }
         }
       }
     },
@@ -4589,6 +7155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "절약 (4fps)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "节能（4 fps）"
           }
         }
       }
@@ -4601,6 +7173,12 @@
             "state": "translated",
             "value": "아래로 스크롤"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下滚动"
+          }
         }
       }
     },
@@ -4611,6 +7189,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 사용 한도 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看 Claude 用量额度"
           }
         }
       }
@@ -4623,6 +7207,12 @@
             "state": "translated",
             "value": "감도"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "灵敏度"
+          }
         }
       }
     },
@@ -4633,6 +7223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "장애 공지 중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已通报故障"
           }
         }
       }
@@ -4645,6 +7241,12 @@
             "state": "translated",
             "value": "세션과 사용량"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话与用量"
+          }
         }
       }
     },
@@ -4655,6 +7257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
           }
         }
       }
@@ -4667,6 +7275,12 @@
             "state": "translated",
             "value": "설정 파일"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置文件"
+          }
         }
       }
     },
@@ -4677,6 +7291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "노치 안에 설정 아이콘"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在刘海中显示设置图标"
           }
         }
       }
@@ -4689,6 +7309,12 @@
             "state": "translated",
             "value": "단축키"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
         }
       }
     },
@@ -4699,6 +7325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats 표시 위치"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats 显示位置"
           }
         }
       }
@@ -4711,6 +7343,12 @@
             "state": "translated",
             "value": "비용 표시"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示费用"
+          }
         }
       }
     },
@@ -4721,6 +7359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "처음 설정 다시 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新查看初始设置"
           }
         }
       }
@@ -4733,6 +7377,12 @@
             "state": "translated",
             "value": "Finder에서 보기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中显示"
+          }
         }
       }
     },
@@ -4743,6 +7393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "모든 디스플레이에 표시"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在所有显示器上显示"
           }
         }
       }
@@ -4755,6 +7411,12 @@
             "state": "translated",
             "value": "잠금 화면에도 표시"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在锁定屏幕上也显示"
+          }
         }
       }
     },
@@ -4765,6 +7427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방 고양이 표시"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示房间里的猫咪"
           }
         }
       }
@@ -4777,6 +7445,12 @@
             "state": "translated",
             "value": "한도 영역 표시"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示额度区域"
+          }
         }
       }
     },
@@ -4787,6 +7461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "누구나 볼 수 있는 것"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有人可见的内容"
           }
         }
       }
@@ -4799,6 +7479,12 @@
             "state": "translated",
             "value": "노치에서 5시간·주간 한도를 보여 드려요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在刘海中显示 5 小时和每周额度。"
+          }
         }
       }
     },
@@ -4809,6 +7495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "샴"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暹罗猫"
           }
         }
       }
@@ -4821,6 +7513,12 @@
             "state": "translated",
             "value": "크기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
+          }
         }
       }
     },
@@ -4831,6 +7529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "건너뛰기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过"
           }
         }
       }
@@ -4843,6 +7547,12 @@
             "state": "translated",
             "value": "작게"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
         }
       }
     },
@@ -4853,6 +7563,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "부드럽게 (12fps)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "流畅（12 fps）"
+          }
+        }
+      }
+    },
+    "Snowfall": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함박눈"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飘雪"
           }
         }
       }
@@ -4865,6 +7598,12 @@
             "state": "translated",
             "value": "읽을 수 없는 데이터가 있어 새로 시작했어요: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分数据无法读取，已重新开始：%@"
+          }
         }
       }
     },
@@ -4875,6 +7614,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "알 수 없는 문제가 생겼어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出现了未知问题"
           }
         }
       }
@@ -4887,6 +7632,12 @@
             "state": "translated",
             "value": "%@ 츄르를 써요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将花费 %@ 猫条"
+          }
         }
       }
     },
@@ -4897,6 +7648,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "스핑크스"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斯芬克斯猫"
           }
         }
       }
@@ -4909,6 +7666,12 @@
             "state": "translated",
             "value": "오늘부터 연속 기록을 시작해요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从今天开始连续记录吧"
+          }
         }
       }
     },
@@ -4919,6 +7682,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac을 켤 때 같이 켤까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要随 Mac 开机启动吗？"
           }
         }
       }
@@ -4931,6 +7700,12 @@
             "state": "translated",
             "value": "시작"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动"
+          }
         }
       }
     },
@@ -4941,6 +7716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상태 확인 불가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法获取状态"
           }
         }
       }
@@ -4953,6 +7734,12 @@
             "state": "translated",
             "value": "아직 지난 기록을 읽는 중이에요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍在读取历史记录"
+          }
         }
       }
     },
@@ -4963,6 +7750,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상점"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "商店"
           }
         }
       }
@@ -4975,6 +7768,12 @@
             "state": "translated",
             "value": "상점 테스트 모드 (모두 무료)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "商店测试模式（全部免费）"
+          }
         }
       }
     },
@@ -4985,6 +7784,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "연속 작업일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续使用天数"
           }
         }
       }
@@ -4997,6 +7802,12 @@
             "state": "translated",
             "value": "연속 사용일 수만큼 오늘 미션 보상이 커져요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续使用天数越多，今日任务奖励越多"
+          }
         }
       }
     },
@@ -5007,6 +7818,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日"
           }
         }
       }
@@ -5019,6 +7836,12 @@
             "state": "translated",
             "value": "두 손가락으로 노치를 아래로 쓸면 열립니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用两根手指在刘海上向下轻扫即可打开。"
+          }
         }
       }
     },
@@ -5029,6 +7852,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "디스플레이 자동 전환"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动切换显示器"
           }
         }
       }
@@ -5041,6 +7870,12 @@
             "state": "translated",
             "value": "시스템"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统"
+          }
         }
       }
     },
@@ -5051,6 +7886,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고등어"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狸花猫"
           }
         }
       }
@@ -5063,6 +7904,12 @@
             "state": "translated",
             "value": "데스크탑으로 데려가기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带到桌面"
+          }
         }
       }
     },
@@ -5073,6 +7920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@와 바꿀 방 고양이를 누르세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击房间里的猫咪，与%@交换"
           }
         }
       }
@@ -5085,6 +7938,12 @@
             "state": "translated",
             "value": "바꿀 고양이를 누르세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击要换出的猫咪"
+          }
         }
       }
     },
@@ -5095,6 +7954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "누르면 방으로"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击移入房间"
           }
         }
       }
@@ -5107,6 +7972,12 @@
             "state": "translated",
             "value": "테스트 · 무료"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试 · 免费"
+          }
         }
       }
     },
@@ -5117,6 +7988,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 설정 파일이 올바른 JSON이 아니라 건드리지 않았습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 设置文件不是有效的 JSON，因此没有改动"
           }
         }
       }
@@ -5129,6 +8006,12 @@
             "state": "translated",
             "value": "%@ 설정 폴더가 없습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 %@ 设置文件夹"
+          }
         }
       }
     },
@@ -5139,6 +8022,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude 설정 파일이 올바른 JSON이 아니라 건드리지 않았습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 设置文件不是有效的 JSON，因此没有改动"
           }
         }
       }
@@ -5151,6 +8040,12 @@
             "state": "translated",
             "value": "Claude 설정 폴더가 없습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 Claude 设置文件夹"
+          }
         }
       }
     },
@@ -5161,6 +8056,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats App이 프로필 레포(%@)에 접근할 수 있어야 카드를 올릴 수 있습니다. 레포가 없다면 먼저 만들고, 앱을 설치할 때 그 레포를 고르세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats App 需要能访问你的个人主页仓库（%@）才能上传卡片。如果仓库不存在，请先创建，然后在安装 App 时选择它。"
           }
         }
       }
@@ -5173,6 +8074,12 @@
             "state": "translated",
             "value": "앱에 Claude 상태줄 스크립트가 없습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用中没有 Claude 状态栏脚本。"
+          }
         }
       }
     },
@@ -5183,6 +8090,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "카드가 2MB를 넘어 올릴 수 없어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡片超过 2MB，无法上传"
           }
         }
       }
@@ -5195,6 +8108,12 @@
             "state": "translated",
             "value": "고양이 방"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪房间"
+          }
         }
       }
     },
@@ -5205,6 +8124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고양이 방은 늘 들어갑니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪房间始终包含在内。"
           }
         }
       }
@@ -5217,6 +8142,12 @@
             "state": "translated",
             "value": "츄르 집계가 아직 끝나지 않았습니다. 잠시 후 다시 눌러 주세요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条统计尚未完成，请稍后重试。"
+          }
         }
       }
     },
@@ -5227,6 +8158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "코드가 만료됐습니다. 다시 눌러 주세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备码已过期，请重试"
           }
         }
       }
@@ -5239,6 +8176,12 @@
             "state": "translated",
             "value": "지금 데이터는 데이터 폴더의 backups 안에 남습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前数据会保留在数据文件夹的 backups 中。"
+          }
         }
       }
     },
@@ -5249,6 +8192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "훅을 연결하면 TokenCats가 세션 이벤트를 따라갑니다. 토큰과 츄르는 훅 없이도 집계됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 Hooks 后，TokenCats 会跟随每个会话的事件。即使不启用，也会统计 Token 和猫条。"
           }
         }
       }
@@ -5261,6 +8210,12 @@
             "state": "translated",
             "value": "훅 스크립트를 앱에서 찾을 수 없음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用中找不到 Hook 脚本"
+          }
         }
       }
     },
@@ -5271,6 +8226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원래 설정은 settings.json 옆에 백업돼요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原来的设置会备份在 settings.json 旁边。"
           }
         }
       }
@@ -5283,6 +8244,12 @@
             "state": "translated",
             "value": "비공개 레포라 다른 사람에게는 카드가 보이지 않습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库是私有的，其他人看不到卡片"
+          }
         }
       }
     },
@@ -5293,6 +8260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방이 비어 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间是空的"
           }
         }
       }
@@ -5305,6 +8278,12 @@
             "state": "translated",
             "value": "방이 차 있어서 보관함에 있어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间满了，它先待在收藏里"
+          }
         }
       }
     },
@@ -5315,6 +8294,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방이 차 있어요. 아래 고양이를 누르면 교체할 수 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房间满了。点击下方的猫咪即可替换"
           }
         }
       }
@@ -5327,6 +8312,12 @@
             "state": "translated",
             "value": "상태줄 스크립트를 앱에서 찾을 수 없음"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用中找不到状态栏脚本"
+          }
         }
       }
     },
@@ -5337,6 +8328,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상점을 준비 중이에요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "商店正在准备中。"
           }
         }
       }
@@ -5349,6 +8346,12 @@
             "state": "translated",
             "value": "읽지 못한 파일은 데이터 폴더에 남겨 뒀어요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取的文件保留在数据文件夹中。"
+          }
         }
       }
     },
@@ -5359,6 +8362,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금 쓰는 배경이에요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在使用这个背景"
           }
         }
       }
@@ -5371,6 +8380,12 @@
             "state": "translated",
             "value": "이 폴더에는 백업 파일이 없습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个文件夹中没有备份文件。"
+          }
         }
       }
     },
@@ -5381,6 +8396,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 세션은 Orca 탭 정보가 없어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个会话没有 Orca 标签页信息"
           }
         }
       }
@@ -5393,6 +8414,12 @@
             "state": "translated",
             "value": "이 세션의 터미널 위치를 알 수 없습니다"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法得知这个会话的终端位置"
+          }
         }
       }
     },
@@ -5403,6 +8430,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아직 지원하지 않는 터미널입니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不支持这个终端"
           }
         }
       }
@@ -5415,6 +8448,12 @@
             "state": "translated",
             "value": "목"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四"
+          }
         }
       }
     },
@@ -5425,6 +8464,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "리셋까지 남은 시간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离重置的时间"
           }
         }
       }
@@ -5437,6 +8482,12 @@
             "state": "translated",
             "value": "오늘"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
+          }
         }
       }
     },
@@ -5447,6 +8498,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘 %@ 토큰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日 %@ Token"
           }
         }
       }
@@ -5459,6 +8516,12 @@
             "state": "translated",
             "value": "오늘은 집계 중"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日统计中"
+          }
         }
       }
     },
@@ -5469,6 +8532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘의 미션"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日任务"
           }
         }
       }
@@ -5481,6 +8550,12 @@
             "state": "translated",
             "value": "오늘 토큰"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日 Token"
+          }
         }
       }
     },
@@ -5491,6 +8566,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘 사용량"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日用量"
           }
         }
       }
@@ -5503,6 +8584,12 @@
             "state": "translated",
             "value": "토큰 활동"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token 活动"
+          }
         }
       }
     },
@@ -5513,6 +8600,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "토큰 숫자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token 数字"
           }
         }
       }
@@ -5525,6 +8618,12 @@
             "state": "translated",
             "value": "TokenCats %@ 버전이 나왔어요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats %@ 已发布。"
+          }
         }
       }
     },
@@ -5535,6 +8634,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats 设置"
           }
         }
       }
@@ -5547,6 +8652,12 @@
             "state": "translated",
             "value": "README가 1MB를 넘어 TokenCats가 고칠 수 없어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "README 超过 1MB，TokenCats 无法修改"
+          }
         }
       }
     },
@@ -5557,6 +8668,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code 상태줄을 TokenCats가 한 번 감싸요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats 会把 Claude Code 状态栏包装一次。"
           }
         }
       }
@@ -5569,6 +8686,12 @@
             "state": "translated",
             "value": "토큰과 츄르는 연결하지 않아도 기록돼요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使不连接，也会记录 Token 和猫条。"
+          }
         }
       }
     },
@@ -5579,6 +8702,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TokenCats가 꺼져 있는 동안 쓴 토큰은\n츄르로 쌓이지 않아요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenCats 关闭期间花的 Token\n不会变成猫条。"
           }
         }
       }
@@ -5591,6 +8720,12 @@
             "state": "translated",
             "value": "코딩 에이전트에게 쓴 토큰이 츄르가 되고,\n츄르로 고양이를 입양해 노치에서 키워요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在编程智能体上花的 Token 会变成猫条，\n用猫条领养猫咪，养在刘海里。"
+          }
         }
       }
     },
@@ -5601,6 +8736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "화"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二"
           }
         }
       }
@@ -5613,6 +8754,12 @@
             "state": "translated",
             "value": "설정 › 에이전트에서 끄면 원래대로 돌아가요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 设置 › 智能体 中关闭即可恢复原样。"
+          }
         }
       }
     },
@@ -5623,6 +8770,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "턱시도"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "礼服猫"
+          }
+        }
+      }
+    },
+    "Uncommon": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드묾"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少见"
           }
         }
       }
@@ -5635,6 +8805,29 @@
             "state": "translated",
             "value": "미션 펼치기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开任务"
+          }
+        }
+      }
+    },
+    "Unique": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유니크"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特殊"
+          }
         }
       }
     },
@@ -5645,6 +8838,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "갱신"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
@@ -5657,6 +8856,12 @@
             "state": "translated",
             "value": "갱신 실패: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新失败：%@"
+          }
         }
       }
     },
@@ -5667,6 +8872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금 갱신"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即更新"
           }
         }
       }
@@ -5679,6 +8890,12 @@
             "state": "translated",
             "value": "TokenCats %@(으)로 업데이트…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新到 TokenCats %@…"
+          }
         }
       }
     },
@@ -5689,6 +8906,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
@@ -5701,6 +8924,12 @@
             "state": "translated",
             "value": "올리는 중…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传中…"
+          }
         }
       }
     },
@@ -5711,6 +8940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로필 레포의 catroom 브랜치에 카드 한 장만 올립니다. 커밋이 쌓이지 않고, README는 표시된 구간만 고칩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只向个人主页仓库的 catroom 分支上传一张卡片。提交不会堆积，README 也只修改带标记的部分。"
           }
         }
       }
@@ -5723,6 +8958,12 @@
             "state": "translated",
             "value": "공개 프로필 레포(아이디/아이디)의 catroom 브랜치에 카드를 올리고 이후 자동으로 갱신합니다. 누구나 볼 수 있는 내용: %@. 보일 항목은 아래 '카드에 넣을 항목'에서 먼저 바꿀 수 있습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把卡片上传到公开个人主页仓库（用户名/用户名）的 catroom 分支，之后自动更新。所有人可见的内容：%@。可以先在下方的“卡片内容”中修改要显示的项目。"
+          }
         }
       }
     },
@@ -5733,6 +8974,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "사용량 칸 게이지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "额度进度条"
           }
         }
       }
@@ -5745,6 +8992,12 @@
             "state": "translated",
             "value": "사용량 숫자"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用量数字"
+          }
         }
       }
     },
@@ -5755,6 +9008,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "사용 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用记录"
           }
         }
       }
@@ -5767,6 +9026,12 @@
             "state": "translated",
             "value": "토큰 1M 쓰기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 1M Token"
+          }
         }
       }
     },
@@ -5777,6 +9042,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제스처 사용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用手势"
           }
         }
       }
@@ -5789,6 +9060,12 @@
             "state": "translated",
             "value": "버전"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
         }
       }
     },
@@ -5799,6 +9076,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub에서 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上查看"
           }
         }
       }
@@ -5811,6 +9094,12 @@
             "state": "translated",
             "value": "상태 페이지 보기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看状态页"
+          }
         }
       }
     },
@@ -5821,6 +9110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "응답 대기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待响应"
           }
         }
       }
@@ -5833,6 +9128,12 @@
             "state": "translated",
             "value": "수"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三"
+          }
         }
       }
     },
@@ -5843,6 +9144,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "주간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
           }
         }
       }
@@ -5855,6 +9162,12 @@
             "state": "translated",
             "value": "주간 · 페이블"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周 · Fable"
+          }
         }
       }
     },
@@ -5865,6 +9178,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "바뀌는 것"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会有哪些变化"
           }
         }
       }
@@ -5877,6 +9196,12 @@
             "state": "translated",
             "value": "노치를 닫았을 때 방에 있는 고양이가 노치 양옆에 2마리씩 앉습니다. 그만큼 검은 영역이 넓어집니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刘海收起时，房间里的猫咪会坐在刘海两侧，每侧两只。黑色区域会相应变宽。"
+          }
         }
       }
     },
@@ -5887,6 +9212,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "하양"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白猫"
           }
         }
       }
@@ -5899,6 +9230,12 @@
             "state": "translated",
             "value": "창"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口"
+          }
         }
       }
     },
@@ -5909,6 +9246,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "창 그림자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口阴影"
           }
         }
       }
@@ -5921,6 +9264,12 @@
             "state": "translated",
             "value": "작업 중"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作中"
+          }
         }
       }
     },
@@ -5931,6 +9280,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code 상태줄을 감싸 공식 사용량을 읽습니다. 기존 상태줄 표시는 그대로입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Claude Code 状态栏读取官方用量。现有的状态栏显示保持不变。"
           }
         }
       }
@@ -5943,6 +9298,12 @@
             "state": "translated",
             "value": "Xcode 명령줄 도구가 없어 연결하지 않았습니다. 터미널에서 xcode-select --install 후 다시 연결하세요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 Xcode 命令行工具，未连接。请在终端运行 xcode-select --install 后重新连接"
+          }
         }
       }
     },
@@ -5953,6 +9314,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xcode 명령줄 도구가 필요합니다. xcode-select --install 후 다시 시도해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 Xcode 命令行工具。请运行 xcode-select --install 后重试。"
           }
         }
       }
@@ -5965,6 +9332,12 @@
             "state": "translated",
             "value": "털실 공"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毛线球"
+          }
         }
       }
     },
@@ -5975,6 +9348,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code 요청이 실패했어요. 공식 상태 페이지를 확인해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code 请求失败，请查看官方状态页。"
           }
         }
       }
@@ -5987,6 +9366,12 @@
             "state": "translated",
             "value": "카드가 프로필에 올라갔어요"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡片已放到你的个人主页"
+          }
         }
       }
     },
@@ -5997,6 +9382,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로필 README 맨 위에 고양이 방이 붙고\n알아서 최신으로 바뀌어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫咪房间会出现在个人主页 README 的最上方，\n并自动保持最新。"
           }
         }
       }
@@ -6009,6 +9400,12 @@
             "state": "translated",
             "value": "나의 코딩 여정"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的编程旅程"
+          }
         }
       }
     },
@@ -6019,6 +9416,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금 쓰는 상태줄은 그대로 보여요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你现在的状态栏会照常显示。"
           }
         }
       }
@@ -6031,6 +9434,12 @@
             "state": "translated",
             "value": "첫 고양이가 노치에서 기다리고 있어요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一只猫咪正在刘海里等你。"
+          }
         }
       }
     },
@@ -6041,6 +9450,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "츄르"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫条"
           }
         }
       }
@@ -6053,6 +9468,12 @@
             "state": "translated",
             "value": "일"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
+          }
         }
       }
     },
@@ -6063,6 +9484,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
           }
         }
       }
@@ -6075,6 +9502,12 @@
             "state": "translated",
             "value": "%@ 배경"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@背景"
+          }
         }
       }
     },
@@ -6086,6 +9519,12 @@
             "state": "translated",
             "value": "입양 상자"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领养盒"
+          }
         }
       }
     },
@@ -6096,6 +9535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "토큰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token"
           }
         }
       }

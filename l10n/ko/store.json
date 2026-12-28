@@ -4,7 +4,6 @@
   "Meet your next little companion": "새 친구를 만나 보세요",
   "1 cat per box": "상자 하나에 한 마리",
   "%lld cats": "%lld마리",
-  "%lld cats|one": "%lld cat",
   "Store": "상점",
   "Already placed": "이미 배치되어 있어요",
   "Could not save. Please try again": "저장하지 못했어요. 다시 해 주세요",
@@ -56,5 +55,16 @@
   "Could not find the terminal tab": "터미널 탭을 찾을 수 없음",
   "Testing · free": "테스트 · 무료",
   "churu": "츄르",
-  "Settings": "설정"
+  "Settings": "설정",
+  "Cozy room": "포근한 방",
+  "Night": "밤",
+  "Cherry blossom": "벚꽃",
+  "Forest": "숲",
+  "Halloween": "할로윈",
+  "Snowfall": "함박눈",
+  "Christmas Cabin": "크리스마스 오두막",
+  "Common": "흔함",
+  "Uncommon": "드묾",
+  "Rare": "희귀",
+  "Unique": "유니크"
 }

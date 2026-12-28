@@ -56,12 +56,16 @@ struct Room {
 
 func hex(_ s: String) -> UInt32 { UInt32(s.dropFirst(), radix: 16)! }
 
+/// English name → Korean name, from the Korean translations; the sheets are labelled in Korean.
+let koreanNames = try JSONSerialization.jsonObject(
+    with: Data(contentsOf: repo.appendingPathComponent("l10n/ko/store.json"))) as! [String: String]
+
 let manifest = try JSONSerialization.jsonObject(
     with: Data(contentsOf: repo.appendingPathComponent("app/TokenCats/Resources/room-themes.json"))) as! [String: Any]
 let rooms: [Room] = (manifest["backgrounds"] as! [[String: Any]]).compactMap { entry in
     guard let art = entry["art"] as? [String: String] else { return nil }
     let colors = entry["colors"] as! [String: String]
-    let name = (entry["name"] as? [String: String])?["ko"] ?? ""
+    let name = koreanNames[entry["name"] as? String ?? ""] ?? ""
     return Room(id: entry["id"] as! String, name: name, wallArt: art["wall"]!, floorArt: art["floor"]!,
                 floor: hex(colors["floor"]!), floorEdge: hex(colors["floorEdge"] ?? colors["edge"]!))
 }

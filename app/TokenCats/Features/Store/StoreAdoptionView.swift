@@ -76,7 +76,6 @@ struct StoreAdoptionView: View {
 private struct AdoptionTierCard: View {
     let odds: StoreCatalog.BoxOdds
     let theme: RoomTheme
-    @Environment(\.locale) private var locale
     @State private var listing = false
 
     /// Faces that fit beside the count; a longer tier ends with "+N".
@@ -88,7 +87,7 @@ private struct AdoptionTierCard: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
                 Circle().fill(Self.tint(odds.tier.id)).frame(width: 6, height: 6)
-                Text(verbatim: odds.tier.name.resolve(for: locale))
+                Text(odds.tier.title)
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                 Spacer(minLength: 0)
                 Text(verbatim: StoreFormat.percent(odds.percent))

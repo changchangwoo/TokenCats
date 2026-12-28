@@ -6,6 +6,8 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [Unreleased]
 
+- Simplified Chinese (简体中文): pick it in Settings › General › Language, or let TokenCats follow a Mac set to Simplified Chinese
+
 ## [0.2.0] - 2026-11-29
 
 - Desktop cat: take one cat out to sit on your desktop. It tells you when Claude Code or Codex finishes, fails or needs you, and a click shows today's usage and your sessions

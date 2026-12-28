@@ -4,7 +4,8 @@ import Foundation
 struct RoomThemeCatalog: Sendable {
     struct Background: Sendable {
         let id: String
-        let name: LocalizedName
+        /// The English name; screens look its translation up in the string catalog.
+        let name: String
         let theme: RoomTheme
     }
 
@@ -42,7 +43,7 @@ struct RoomThemeCatalog: Sendable {
               let data = try? Data(contentsOf: url),
               let catalog = try? RoomThemeCatalog(data: data) else {
             return RoomThemeCatalog(defaultID: "cozy", backgrounds: [
-                Background(id: "cozy", name: LocalizedName(["en": "Cozy room"]), theme: .cozy),
+                Background(id: "cozy", name: "Cozy room", theme: .cozy),
             ])
         }
         return catalog
@@ -77,7 +78,7 @@ private struct Manifest: Decodable {
 
 private struct BackgroundAsset: Decodable {
     let id: String
-    let name: LocalizedName
+    let name: String
     let art: RoomArt?
     let colors: ColorsAsset
     let levels: [SceneColor]?
