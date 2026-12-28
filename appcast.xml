@@ -3,32 +3,32 @@
     <channel>
         <title>TokenCats</title>
         <item>
-            <title>0.2.0</title>
-            <pubDate>Sun, 29 Nov 2026 18:31:05 +0900</pubDate>
+            <title>0.2.1</title>
+            <pubDate>Tue, 29 Dec 2026 00:08:18 +0900</pubDate>
             <link>https://github.com/changchangwoo/TokenCats</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.0</sparkle:fullReleaseNotesLink>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.1</sparkle:fullReleaseNotesLink>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description xml:lang="en"><![CDATA[<ul>
-<li>Desktop cat: take one cat out to sit on your desktop. It tells you when Claude Code or Codex finishes, fails or needs you, and a click shows today's usage and your sessions</li>
-<li>Pet the desktop cat, give it churu, and set its size and opacity</li>
-<li>Menu bar mode: TokenCats can live in the menu bar instead of the notch (Settings › General)</li>
-<li>Two winter rooms in the store: Snowfall and Christmas Cabin</li>
-<li>Bond from time now goes to the cat on your desktop; petting and churu work as before</li>
+<li>Meet two new cats in the adoption box: Dragon Li (Rare) and Panda Cat (Unique).</li>
+<li>Decorate your room and GitHub profile card with Moonlit Town or Moonlit Bamboo Forest.</li>
+<li>All 11 original cats now walk more naturally in both directions. The black cat also has a new side profile.</li>
+<li>Choose Simplified Chinese in Settings › General › Language, or follow your Mac’s language.</li>
+<li>Click a completed session in the desktop cat’s list to mark it idle until the next turn.</li>
 </ul>
 <p>If you like the cats, please <a href="https://github.com/changchangwoo/TokenCats">⭐ star the repo on GitHub</a>. It really helps! 🐟</p>
 ]]></description>
             <description xml:lang="ko"><![CDATA[<ul>
-<li>데스크탑 고양이: 고양이 한 마리를 데스크탑에 꺼내 둘 수 있어요. Claude Code나 Codex 작업이 끝나거나, 실패하거나, 확인이 필요하면 알려 주고, 클릭하면 오늘 사용량과 세션이 보여요</li>
-<li>데스크탑 고양이를 쓰다듬고 츄르를 줄 수 있고, 크기와 투명도를 바꿀 수 있어요</li>
-<li>메뉴 막대 모드: 노치 대신 메뉴 막대에서 TokenCats를 쓸 수 있어요 (설정 › 일반)</li>
-<li>겨울 방 두 개가 상점에 나왔어요: 함박눈, 크리스마스 오두막</li>
-<li>시간이 지나며 오르는 친밀도는 이제 데스크탑에 나온 고양이가 받아요. 쓰다듬기와 츄르는 그대로예요</li>
+<li>입양 상자에 새 고양이 두 마리가 찾아왔어요. 희귀 등급에서 리화냥을, 유니크 등급에서 판다냥을 만나 보세요.</li>
+<li>월하수향과 월하죽림 배경으로 고양이 방과 GitHub 프로필 카드를 꾸밀 수 있어요.</li>
+<li>기존 고양이 11종이 양쪽으로 더 자연스럽게 걸어요. 검정 고양이의 옆모습도 다듬었어요.</li>
+<li>설정 › 일반 › 언어에서 중국어 간체를 선택하거나 Mac의 언어 설정을 따를 수 있어요.</li>
+<li>데스크탑 고양이의 세션 목록에서 완료된 작업을 클릭하면 다음 작업이 시작될 때까지 대기 상태로 표시돼요.</li>
 </ul>
 <p>고양이가 마음에 들었다면 <a href="https://github.com/changchangwoo/TokenCats">GitHub에서 ⭐ 스타</a>를 눌러 주세요. 큰 도움이 돼요! 🐟</p>
 ]]></description>
-            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.2.0/TokenCats-0.2.0.zip" length="14675640" type="application/octet-stream" sparkle:edSignature="n4F+CR9c7k/fMhRRPGNrNozRHO1jVFWuMjZSUA5qSuSiCMn2PR2I9E7+ZyKee0bljznMSz8OXFhn6zY1LUsDCg=="/>
+            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.2.1/TokenCats-0.2.1.zip" length="17533936" type="application/octet-stream" sparkle:edSignature="Ndch6MIjPedczQSBQympdhg+SwM7lMGIodOtw86M1O+13/ddBwW7hZUy12b3vKs7Klu8r5TCzbmwiCL3C2YGBw=="/>
         </item>
     </channel>
 </rss>

@@ -6,7 +6,13 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [Unreleased]
 
-- Simplified Chinese (简体中文): pick it in Settings › General › Language, or let TokenCats follow a Mac set to Simplified Chinese
+## [0.2.1] - 2026-12-29
+
+- Meet two new cats in the adoption box: Dragon Li (Rare) and Panda Cat (Unique).
+- Decorate your room and GitHub profile card with Moonlit Town or Moonlit Bamboo Forest.
+- All 11 original cats now walk more naturally in both directions. The black cat also has a new side profile.
+- Choose Simplified Chinese in Settings › General › Language, or follow your Mac’s language.
+- Click a completed session in the desktop cat’s list to mark it idle until the next turn.
 
 ## [0.2.0] - 2026-11-29
 
@@ -74,7 +80,8 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 First public release. Cats in your MacBook notch that grow on the tokens you spend in Claude Code and Codex, with a
 GitHub profile card.
 
-[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.1
 [0.2.0]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.0
 [0.1.7]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.1.7
 [0.1.6]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.1.6
