@@ -217,7 +217,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已移除 %@ 钩子"
+            "value": "已移除 %@ Hook"
           }
         }
       }
@@ -1057,7 +1057,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "智能体钩子"
+            "value": "智能体 Hooks"
           }
         }
       }
@@ -1074,7 +1074,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "智能体限额"
+            "value": "智能体额度"
           }
         }
       }
@@ -1108,7 +1108,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "智能体用量限额"
+            "value": "智能体用量额度"
           }
         }
       }
@@ -2230,7 +2230,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code 连接"
+            "value": "Claude Code 已连接"
           }
         }
       }
@@ -2281,7 +2281,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude 限额"
+            "value": "Claude 额度"
           }
         }
       }
@@ -2298,7 +2298,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude 用量限额已开启"
+            "value": "Claude 用量额度已开启"
           }
         }
       }
@@ -2315,7 +2315,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude 限额已连接，将从下一次 Claude 响应开始显示"
+            "value": "Claude 额度已连接，将从下一次 Claude 响应开始显示"
           }
         }
       }
@@ -2332,7 +2332,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已断开 Claude 限额连接，并恢复了原来的状态栏"
+            "value": "已断开 Claude 额度连接，并恢复了原来的状态栏"
           }
         }
       }
@@ -2417,7 +2417,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "要在浏览器中输入的代码"
+            "value": "要在浏览器中输入的设备码"
           }
         }
       }
@@ -2468,7 +2468,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Codex 连接"
+            "value": "Codex 已连接"
           }
         }
       }
@@ -2553,7 +2553,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 Claude Code 限额显示"
+            "value": "连接 Claude Code 额度显示"
           }
         }
       }
@@ -2570,7 +2570,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一步步连接智能体、Claude 用量限额和 GitHub 卡片。"
+            "value": "一步步连接智能体、Claude 用量额度和 GitHub 卡片。"
           }
         }
       }
@@ -2621,7 +2621,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 GitHub 代码连接"
+            "value": "使用 GitHub 设备码连接"
           }
         }
       }
@@ -2927,7 +2927,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude 限额连接失败"
+            "value": "Claude 额度连接失败"
           }
         }
       }
@@ -3131,7 +3131,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude 限额设置失败：%@"
+            "value": "Claude 额度设置失败：%@"
           }
         }
       }
@@ -3658,7 +3658,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "概率"
+            "value": "出现概率"
           }
         }
       }
@@ -4185,7 +4185,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在全屏应用上方隐藏"
+            "value": "全屏应用时隐藏"
           }
         }
       }
@@ -4270,7 +4270,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接钩子后，TokenCats 就能\n跟随你的智能体会话。"
+            "value": "启用 Hooks 后，TokenCats 就能\n跟随你的智能体会话。"
           }
         }
       }
@@ -5307,7 +5307,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有限额信息"
+            "value": "没有额度信息"
           }
         }
       }
@@ -7194,7 +7194,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查看 Claude 用量限额"
+            "value": "查看 Claude 用量额度"
           }
         }
       }
@@ -7449,7 +7449,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "显示限额区域"
+            "value": "显示额度区域"
           }
         }
       }
@@ -7483,7 +7483,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在刘海中显示 5 小时和每周限额。"
+            "value": "在刘海中显示 5 小时和每周额度。"
           }
         }
       }
@@ -8163,7 +8163,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "代码已过期，请重试"
+            "value": "设备码已过期，请重试"
           }
         }
       }
@@ -8197,7 +8197,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接钩子后，TokenCats 会跟随每个会话的事件。即使没有钩子，也会统计 Token 和猫条。"
+            "value": "启用 Hooks 后，TokenCats 会跟随每个会话的事件。即使不启用，也会统计 Token 和猫条。"
           }
         }
       }
@@ -8214,7 +8214,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用中找不到钩子脚本"
+            "value": "应用中找不到 Hook 脚本"
           }
         }
       }
@@ -8826,7 +8826,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "独特"
+            "value": "特殊"
           }
         }
       }
@@ -8979,7 +8979,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用量格子条"
+            "value": "额度进度条"
           }
         }
       }
@@ -9285,7 +9285,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "包装 Claude Code 状态栏以读取官方用量。现有的状态栏显示保持不变。"
+            "value": "通过 Claude Code 状态栏读取官方用量。现有的状态栏显示保持不变。"
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "Possible cats": "可能遇到的猫咪",
-  "Drop rates": "概率",
+  "Drop rates": "出现概率",
   "Meet your next little companion": "来见见你的新伙伴",
   "1 cat per box": "每个盒子一只猫",
   "%lld cats": "%lld 只",
@@ -66,5 +66,5 @@
   "Common": "普通",
   "Uncommon": "少见",
   "Rare": "稀有",
-  "Unique": "独特"
+  "Unique": "特殊"
 }
