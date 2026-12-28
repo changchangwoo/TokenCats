@@ -48,7 +48,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="세션 세 개가 보이는 에이전트 세션 패널과, 오늘 쓴 토큰을 말풍선으로 알려 주는 크림 고양이"></td>
+<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="세션 세 개가 보이는 에이전트 세션 패널과, 오늘 쓴 토큰을 말풍선으로 알려 주는 검정 고양이"></td>
 <td>
 
 고양이를 우클릭해 **데스크탑으로 데려가기**를 누르면, 한 마리가 일하는 내내 곁을 지켜요.

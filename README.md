@@ -48,7 +48,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="The agent sessions panel listing three sessions, and a cream cat with a bubble showing today's tokens"></td>
+<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="The agent sessions panel listing three sessions, and a black cat with a bubble showing today's tokens"></td>
 <td>
 
 Right-click a cat and choose **Take to desktop**. It sits beside your work and keeps an eye on your agents for you.

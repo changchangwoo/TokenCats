@@ -48,7 +48,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="列出三个会话的智能体会话面板，以及用气泡显示今日 Token 的奶油猫"></td>
+<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="列出三个会话的智能体会话面板，以及用气泡显示今日 Token 的黑猫"></td>
 <td>
 
 右键点击猫咪，选择**带到桌面**，它就会在你工作时一直陪着你。
