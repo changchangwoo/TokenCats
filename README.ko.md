@@ -153,7 +153,7 @@ GitHub에서 내 아이디와 같은 이름의 공개 저장소(예: `changchang
 |---|---|---|
 | 흔함 | 50% | <img src="docs/readme/cat-black.png" width="64" alt="검정"> <img src="docs/readme/cat-cheese.png" width="64" alt="치즈"> <img src="docs/readme/cat-split.png" width="64" alt="삼색"> <img src="docs/readme/cat-tabby.png" width="64" alt="고등어"> |
 | 드묾 | 30% | <img src="docs/readme/cat-white.png" width="64" alt="하양"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="턱시도"> <img src="docs/readme/cat-cream.png" width="64" alt="크림"> |
-| 희귀 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="샴"> <img src="docs/readme/cat-sphynx.png" width="64" alt="스핑크스"> |
+| 희귀 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="샴"> <img src="docs/readme/cat-sphynx.png" width="64" alt="스핑크스"> <img src="docs/readme/cat-dragon-li.png" width="64" alt="리화마오"> |
 | 유니크 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="여우불"> <img src="docs/readme/cat-norwegian.png" width="64" alt="노르웨이"> <img src="docs/readme/cat-panda.png" width="64" alt="판다냥"> |
 
 ### 설치

@@ -153,7 +153,7 @@ Who will you meet? Isn't that exciting?
 |---|---|---|
 | Common | 50% | <img src="docs/readme/cat-black.png" width="64" alt="Black"> <img src="docs/readme/cat-cheese.png" width="64" alt="Cheese"> <img src="docs/readme/cat-split.png" width="64" alt="Calico"> <img src="docs/readme/cat-tabby.png" width="64" alt="Tabby"> |
 | Uncommon | 30% | <img src="docs/readme/cat-white.png" width="64" alt="White"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="Tuxedo"> <img src="docs/readme/cat-cream.png" width="64" alt="Cream"> |
-| Rare | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="Siamese"> <img src="docs/readme/cat-sphynx.png" width="64" alt="Sphynx"> |
+| Rare | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="Siamese"> <img src="docs/readme/cat-sphynx.png" width="64" alt="Sphynx"> <img src="docs/readme/cat-dragon-li.png" width="64" alt="Dragon Li"> |
 | Unique | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="Foxfire"> <img src="docs/readme/cat-norwegian.png" width="64" alt="Norwegian"> <img src="docs/readme/cat-panda.png" width="64" alt="Panda Cat"> |
 
 ### Install
