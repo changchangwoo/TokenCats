@@ -71,6 +71,16 @@
         "panel": "#3A271D", "ink": "#FFF0DD", "accent": "#F6B060", "stamp": "#7A3E12"
       },
       "levels": ["#21140D", "#7E4944", "#C2703E", "#F6B060"]
+    },
+    {
+      "id": "moonlit-town",
+      "name": { "en": "Moonlit Town", "ko": "월하수향" },
+      "art": { "wall": "room-moonlit-town-wall", "floor": "room-moonlit-town-floor" },
+      "colors": {
+        "wall": "#4E4F79", "floor": "#776F94", "edge": "#1B1C38", "floorEdge": "#514B69",
+        "panel": "#242542", "ink": "#FFF2E4", "accent": "#FFD39C", "stamp": "#743E32"
+      },
+      "levels": ["#383B60", "#666591", "#AF90AC", "#FFD39C"]
     }
   ]
 }
