@@ -112,10 +112,10 @@ Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tm
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="收藏页面：从五种背景中选一种，并选择住在房间里的猫咪"></td>
+<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="收藏页面：选择背景，并选择住在房间里的猫咪"></td>
 <td>
 
-五种背景和各种道具任你挑选，卡片上显示什么（Token 数、一年活动图）也由你决定。
+九种背景和各种道具任你挑选，卡片上显示什么（Token 数、一年活动图）也由你决定。
 - 在收藏里点一下背景，房间马上就会换。
 - 房间里住四只猫，其余的在收藏里等着。
 
@@ -162,14 +162,14 @@ Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tm
 ### 可爱的猫咪在等你！
 
 打开领养盒，就会按稀有度出现一只猫咪。
-会遇到谁呢？是不是很期待？
+你有机会领养到稀有的 **狸花喵** 和特殊的 **熊猫喵**。
 
 | 稀有度 | 出现概率 | 猫咪 |
 |---|---|---|
 | 普通 | 50% | <img src="docs/readme/cat-black.png" width="64" alt="黑猫"> <img src="docs/readme/cat-cheese.png" width="64" alt="橘猫"> <img src="docs/readme/cat-split.png" width="64" alt="三花猫"> <img src="docs/readme/cat-tabby.png" width="64" alt="狸花猫"> |
 | 少见 | 30% | <img src="docs/readme/cat-white.png" width="64" alt="白猫"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="礼服猫"> <img src="docs/readme/cat-cream.png" width="64" alt="奶油猫"> |
-| 稀有 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="暹罗猫"> <img src="docs/readme/cat-sphynx.png" width="64" alt="斯芬克斯猫"> |
-| 特殊 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="狐火"> <img src="docs/readme/cat-norwegian.png" width="64" alt="挪威森林猫"> |
+| 稀有 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="暹罗猫"> <img src="docs/readme/cat-sphynx.png" width="64" alt="斯芬克斯猫"> <img src="docs/readme/cat-dragon-li.png" width="64" alt="狸花喵"> |
+| 特殊 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="狐火"> <img src="docs/readme/cat-norwegian.png" width="64" alt="挪威森林猫"> <img src="docs/readme/cat-panda.png" width="64" alt="熊猫喵"> |
 
 ### 安装
 

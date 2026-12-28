@@ -112,10 +112,10 @@ Orca, macOS 터미널, iTerm2, WezTerm, cmux와 그 안의 tmux 패널이에요.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="배경 다섯 가지와 방에 사는 고양이를 고르는 보관함"></td>
+<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="배경과 방에 사는 고양이를 고르는 보관함"></td>
 <td>
 
-배경 다섯 가지와 소품, 카드에 넣을 항목(토큰 수, 1년 잔디)을 고를 수 있어요.
+배경 아홉 가지와 소품, 카드에 넣을 항목(토큰 수, 1년 잔디)을 고를 수 있어요.
 - 보관함에서 배경을 누르면 바로 방이 바뀌어요.
 - 방에는 네 마리가 살고, 나머지 고양이는 보관함에서 기다려요.
 
@@ -162,14 +162,14 @@ GitHub에서 내 아이디와 같은 이름의 공개 저장소(예: `changchang
 ### 당신을 기다리는 귀여운 고양이들!
 
 입양 상자를 열면 등급에 따라 고양이가 나와요.
-어떤 고양이를 만나게 될지 정말 두근두근하지 않나요?
+희귀 등급에서는 **리화냥**을, 유니크 등급에서는 **판다냥**을 만날 수 있어요.
 
 | 등급 | 확률 | 고양이 |
 |---|---|---|
 | 흔함 | 50% | <img src="docs/readme/cat-black.png" width="64" alt="검정"> <img src="docs/readme/cat-cheese.png" width="64" alt="치즈"> <img src="docs/readme/cat-split.png" width="64" alt="삼색"> <img src="docs/readme/cat-tabby.png" width="64" alt="고등어"> |
 | 드묾 | 30% | <img src="docs/readme/cat-white.png" width="64" alt="하양"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="턱시도"> <img src="docs/readme/cat-cream.png" width="64" alt="크림"> |
-| 희귀 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="샴"> <img src="docs/readme/cat-sphynx.png" width="64" alt="스핑크스"> |
-| 유니크 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="여우불"> <img src="docs/readme/cat-norwegian.png" width="64" alt="노르웨이"> |
+| 희귀 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="샴"> <img src="docs/readme/cat-sphynx.png" width="64" alt="스핑크스"> <img src="docs/readme/cat-dragon-li.png" width="64" alt="리화냥"> |
+| 유니크 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="여우불"> <img src="docs/readme/cat-norwegian.png" width="64" alt="노르웨이"> <img src="docs/readme/cat-panda.png" width="64" alt="판다냥"> |
 
 ### 설치
 

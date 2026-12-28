@@ -112,10 +112,10 @@ Orca, Terminal.app, iTerm2, WezTerm and cmux, including tmux panes. Terminal.app
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="The collection, where you pick one of five backgrounds and the cats that live in the room"></td>
+<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="The collection, where you pick a background and the cats that live in the room"></td>
 <td>
 
-Choose from five backgrounds and props, and pick what goes on your card (token counts, the year of squares).
+Choose from nine backgrounds and props, and pick what goes on your card (token counts, the year of squares).
 - Tap a background in the collection and the room changes right away.
 - Four cats live in the room; the rest wait in the collection.
 
@@ -162,14 +162,14 @@ The app inserts the block below into your README. You can paste the same thing y
 ### Cute cats waiting for you!
 
 Open an adoption box and a cat comes out, depending on its rarity.
-Who will you meet? Isn't that exciting?
+Look for **Dragon Li** in the Rare tier and **Panda Cat** in the Unique tier.
 
 | Rarity | Odds | Cats |
 |---|---|---|
 | Common | 50% | <img src="docs/readme/cat-black.png" width="64" alt="Black"> <img src="docs/readme/cat-cheese.png" width="64" alt="Cheese"> <img src="docs/readme/cat-split.png" width="64" alt="Calico"> <img src="docs/readme/cat-tabby.png" width="64" alt="Tabby"> |
 | Uncommon | 30% | <img src="docs/readme/cat-white.png" width="64" alt="White"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="Tuxedo"> <img src="docs/readme/cat-cream.png" width="64" alt="Cream"> |
-| Rare | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="Siamese"> <img src="docs/readme/cat-sphynx.png" width="64" alt="Sphynx"> |
-| Unique | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="Foxfire"> <img src="docs/readme/cat-norwegian.png" width="64" alt="Norwegian"> |
+| Rare | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="Siamese"> <img src="docs/readme/cat-sphynx.png" width="64" alt="Sphynx"> <img src="docs/readme/cat-dragon-li.png" width="64" alt="Dragon Li"> |
+| Unique | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="Foxfire"> <img src="docs/readme/cat-norwegian.png" width="64" alt="Norwegian"> <img src="docs/readme/cat-panda.png" width="64" alt="Panda Cat"> |
 
 ### Install
 

@@ -5,8 +5,8 @@
     "tiers": [
       { "id": "common", "name": "Common", "weight": 50, "coats": ["black", "cheese", "split", "tabby"] },
       { "id": "uncommon", "name": "Uncommon", "weight": 30, "coats": ["white", "tuxedo", "cream"] },
-      { "id": "rare", "name": "Rare", "weight": 15, "coats": ["siamese", "sphynx"] },
-      { "id": "unique", "name": "Unique", "weight": 5, "coats": ["foxfire", "norwegian"] }
+      { "id": "rare", "name": "Rare", "weight": 15, "coats": ["siamese", "sphynx", "dragon-li"] },
+      { "id": "unique", "name": "Unique", "weight": 5, "coats": ["foxfire", "norwegian", "panda"] }
     ],
     "showcase": ["black", "siamese", "cream", "tabby", "foxfire", "cheese", "tuxedo", "split"]
   },
@@ -17,7 +17,9 @@
     { "id": "forest", "price": 10000000 },
     { "id": "halloween", "price": 10000000 },
     { "id": "snowfall", "price": 10000000 },
-    { "id": "christmas-cabin", "price": 10000000 }
+    { "id": "christmas-cabin", "price": 10000000 },
+    { "id": "moonlit-town", "price": 10000000 },
+    { "id": "moonlit-bamboo", "price": 10000000 }
   ],
   "props": [
     { "id": "yarnBall", "price": 1000000 },

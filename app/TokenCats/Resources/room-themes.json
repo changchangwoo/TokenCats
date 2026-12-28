@@ -71,6 +71,26 @@
         "panel": "#3A271D", "ink": "#FFF0DD", "accent": "#F6B060", "stamp": "#7A3E12"
       },
       "levels": ["#21140D", "#7E4944", "#C2703E", "#F6B060"]
+    },
+    {
+      "id": "moonlit-town",
+      "name": "Moonlit Town",
+      "art": { "wall": "room-moonlit-town-wall", "floor": "room-moonlit-town-floor" },
+      "colors": {
+        "wall": "#4E4F79", "floor": "#776F94", "edge": "#1B1C38", "floorEdge": "#514B69",
+        "panel": "#242542", "ink": "#FFF2E4", "accent": "#FFD39C", "stamp": "#743E32"
+      },
+      "levels": ["#383B60", "#666591", "#AF90AC", "#FFD39C"]
+    },
+    {
+      "id": "moonlit-bamboo",
+      "name": "Moonlit Bamboo Forest",
+      "art": { "wall": "room-moonlit-bamboo-wall", "floor": "room-moonlit-bamboo-floor" },
+      "colors": {
+        "wall": "#366069", "floor": "#5B767A", "edge": "#102B33", "floorEdge": "#274850",
+        "panel": "#16333B", "ink": "#F4F6E8", "accent": "#FFE2AA", "stamp": "#47522C"
+      },
+      "levels": ["#284B51", "#497B72", "#9CBB7F", "#FFE2AA"]
     }
   ]
 }

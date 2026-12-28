@@ -3629,6 +3629,23 @@
         }
       }
     },
+    "Dragon Li": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리화냥"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狸花喵"
+          }
+        }
+      }
+    },
     "Drawing your card…": {
       "extractionState": "manual",
       "localizations": {
@@ -5023,6 +5040,40 @@
         }
       }
     },
+    "Moonlit Bamboo Forest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월하죽림"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月下竹林"
+          }
+        }
+      }
+    },
+    "Moonlit Town": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월하수향"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月下水乡"
+          }
+        }
+      }
+    },
     "More": {
       "extractionState": "manual",
       "localizations": {
@@ -6039,6 +6090,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已拥有"
+          }
+        }
+      }
+    },
+    "Panda Cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "판다냥"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "熊猫喵"
           }
         }
       }
