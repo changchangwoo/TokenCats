@@ -10,7 +10,6 @@ struct MyCatsView: View {
     @ObservedObject private var desktop = DesktopCatModel.shared
     @AppStorage(AppSettings.Key.roomTheme) private var backgroundID = AppSettings.Default.roomTheme
     @StateObject private var notice = Notice()
-    @Environment(\.locale) private var locale
     @Namespace private var catMovement
     /// A stored cat waiting for a room cat to trade places with.
     @State private var swapping: CatResidentRecord?
@@ -76,14 +75,14 @@ struct MyCatsView: View {
                     let selected = theme.id == background.id
                     Button {
                         withAnimation(.smooth(duration: 0.3)) { backgroundID = background.id }
-                        notice.show("Applied the \(background.name.resolve(for: locale)) background")
+                        notice.show("Applied the \(background.title) background")
                     } label: {
                         VStack(spacing: 3) {
                             RoomPreview(theme: background.theme)
                                 .frame(height: 35)
                                 .clipShape(RoundedRectangle(cornerRadius: 4))
                             HStack(spacing: 3) {
-                                Text(verbatim: background.name.resolve(for: locale))
+                                Text(background.title)
                                     .font(.system(size: 10, weight: .bold, design: .rounded))
                                     .lineLimit(1)
                                 if selected {
@@ -101,7 +100,7 @@ struct MyCatsView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(selected)
-                    .accessibilityLabel(Text("\(background.name.resolve(for: locale)) background, \((selected ? "In use" : "Apply") as LocalizedStringResource)" as LocalizedStringResource))
+                    .accessibilityLabel(Text("\(background.title) background, \((selected ? "In use" : "Apply") as LocalizedStringResource)" as LocalizedStringResource))
                 }
             }
         }

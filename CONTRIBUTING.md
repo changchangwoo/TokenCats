@@ -22,12 +22,16 @@ scripts/build-app.sh && scripts/run-app.sh
   default in a view.
 - **Keep NotchShell edits minimal.** Code that came from boring.notch is changed only as far as behaviour requires.
   TokenCats rules do not go in there.
-- **English keys in code, Korean in the catalog.** Views use English literals such as `Text("Store")`. Korean goes in
-  `Resources/l10n/<area>.json` as `"Store": "상점"`, and `python3 scripts/build-string-catalog.py` generates
-  `Localizable.xcstrings` from it (never edit the catalog by hand). Sentences with variables, and states or return
-  values that are shown to people, are `LocalizedStringResource` rather than `String`, so they follow a language
-  change. Core never builds human-readable sentences; it returns enums and values. `python3 scripts/check-strings.py`
-  catches Korean literals in source and missing translations.
+- **English keys in code, translations in `l10n/`.** Views use English literals such as `Text("Store")`. Each
+  language has a folder: Korean goes in `l10n/ko/<area>.json` as `"Store": "상점"`, Simplified Chinese in
+  `l10n/zh-Hans/<area>.json` as `"Store": "商店"`. New copy needs Korean; add the other languages if you can,
+  and leave them out if you cannot (the app shows English until someone translates them).
+  `python3 scripts/build-string-catalog.py` generates `Localizable.xcstrings` from them (never edit the catalog by
+  hand). An English plural variant goes in `l10n/en/` as `"%lld days|one": "%lld day"`. Sentences with variables,
+  and states or return values that are shown to people, are `LocalizedStringResource` rather than `String`, so they
+  follow a language change. Core never builds human-readable sentences; it returns enums and values.
+  `python3 scripts/check-strings.py` catches Korean literals in source, missing Korean and translations that
+  take other arguments than their key, and lists what the other languages still miss.
 
 ## Commits
 
@@ -40,6 +44,6 @@ verified (test count, snapshot result).
 1. `swift test` passes in full
 2. The Debug build succeeds (`scripts/snapshot.sh /tmp/snap` builds it for you)
 3. `python3 scripts/check-strings.py` prints `strings ok`
-4. If you changed a screen, put the snapshot comparison in the PR. If you changed copy, also check that Korean
-   snapshots taken with `TOKENCATS_LAUNCH_ARGS="-companionLanguage ko"` are unchanged
+4. If you changed a screen, put the snapshot comparison in the PR. If you changed copy, also check the snapshots of
+   the other languages, taken with `TOKENCATS_LAUNCH_ARGS="-companionLanguage ko"` (or `zh-Hans`)
 5. New cats, themes, agents and languages follow the extension points in [ARCHITECTURE.md](ARCHITECTURE.md)
