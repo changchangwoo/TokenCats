@@ -1,0 +1,219 @@
+<p align="center">
+  <img src="app/TokenCats/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="96" alt="TokenCats">
+</p>
+
+<h1 align="center">TokenCats</h1>
+
+<p align="center">
+  <a href="https://github.com/changchangwoo/TokenCats/actions/workflows/ci.yml"><img src="https://github.com/changchangwoo/TokenCats/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/macOS-14+-2F6FDE?logo=apple&logoColor=white" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/Apple%20Silicon%20%C2%B7%20Intel-universal-555555" alt="Apple Silicon · Intel">
+  <img src="https://img.shields.io/badge/Claude%20Code%20%C2%B7%20Codex-supported-D97757" alt="Claude Code · Codex">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-4CAF50" alt="license GPL-3.0">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b>
+</p>
+
+<p align="center">
+  <b>用 AI 智能体的 Token 养猫，再把它们晒到你的 GitHub 个人主页上。</b><br>
+  你在 Claude Code 和 Codex 里用掉的 Token 会变成猫条，用猫条领养的猫咪就住在 MacBook 刘海里的小房间里。
+</p>
+
+<p align="center">
+  <img src="docs/readme/cards.gif" width="840" alt="在五种背景之间切换的 TokenCats 个人主页卡片">
+</p>
+
+<p align="center">
+  应用每天一次，以及每当房间有变化时，都会重新绘制一张记录你 Token 用量的 GitHub 个人主页卡片。
+</p>
+
+<hr>
+
+> TokenCats 目前读取 **Claude Code** 和 **Codex** 的 Token。<br>
+> 之后计划支持 Gemini CLI、Kiro 等更多智能体。随时欢迎一起参与贡献！
+
+<p align="center">
+  <img src="docs/readme/notch.gif" width="636" alt="把鼠标移到刘海上，房间就会打开；摸摸猫咪，它会冒出一颗爱心">
+</p>
+
+- 刘海合上时，猫咪们坐在刘海两侧。
+- 把鼠标移到刘海上，房间就会打开。猫咪会在里面走动、舔毛，摸一摸还会冒出爱心。
+- 摸摸猫咪或喂它猫条，亲密度等级最高能升到 99。还可以给每只猫咪取名。
+- 房间下方可以看到你的猫条、今天用的 Token、Claude 和 Codex 的额度，以及各服务是否正常。
+- 把一只猫带到桌面，它会在你工作时陪着你。会话需要你确认、失败或完成时它会提醒你，额度用量超过 70% 和 90% 时也会用气泡告诉你。
+
+<details>
+<summary>桌面猫与会话的更多说明</summary>
+
+- 在房间或收藏里右键点击猫咪，选择**带到桌面**，也可以在“设置 › 通用”里选择。拖动可以移动它；右键点击可以调整大小、关掉完成时的喵叫，或把它送回刘海。
+- 把鼠标移到猫咪上可以看到今天用的 Token。点击它可以查看今天的用量、额度，以及 Claude Code 和 Codex 的会话：正在工作、等你确认或已失败的会话，以及最近 30 分钟内完成的任务。
+- 点击带箭头的会话，就能跳转到它所在的终端标签页。支持 Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tmux 面板。终端和 iTerm2 可能会请求“自动化”权限，cmux 需要设置 `CMUX_SOCKET_MODE=allowAll`。目前只有 Orca 做过完整验证。Codex 桌面应用里的对话不支持跳转。
+- 使用全屏应用时，猫咪会躲起来。
+</details>
+
+### 怎么玩
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/store.png" width="100%" alt="出售领养盒和房间背景的商店"></td>
+<td>
+
+1. 🪙 **写代码。** TokenCats 统计你在 Claude Code 和 Codex 里用掉的 Token。
+2. 🐟 **攒猫条。** 一个 Token 就是一根猫条，每天完成三个小任务还能拿到额外奖励。
+3. 📦 **领养。** 一个领养盒需要 1000 万根猫条。
+4. 🏠 **布置。** 为房间购买背景和道具。
+5. 🖼️ **晒出来。** 你的房间会变成 GitHub 个人主页卡片。
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary>猫条具体是怎么算的？</summary>
+
+- 三类 Token 计入猫条：未缓存的输入、缓存写入和输出。
+- 从缓存读回的 Token 不计入。同样的内容每读一次都算的话，数字会虚高太多。
+- 每一天结束后，当天的总数就会固定下来，所以即使日志文件被删除，已经赚到的猫条也不会减少。
+</details>
+
+### 用量一目了然
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/stats.png" width="100%" alt="统计页面：一年活动图、最近 7 天每天的 Token，以及 Claude 和 Codex 的占比"></td>
+<td>
+
+- **一年活动图：** 每天的 Token 像 GitHub 贡献图一样上色，用得多的日子会盖上猫爪印。
+- **365 天总量、日均用量和连续使用天数**，一眼就能看到。
+- **最近 7 天：** 每天的 Token、Claude 和 Codex 的占比，以及按 API 价格估算的费用。
+
+</td>
+</tr>
+</table>
+
+### 打造你自己的房间
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/collection.png" width="100%" alt="收藏页面：从五种背景中选一种，并选择住在房间里的猫咪"></td>
+<td>
+
+五种背景和各种道具任你挑选，卡片上显示什么（Token 数、一年活动图）也由你决定。
+- 在收藏里点一下背景，房间马上就会换。
+- 房间里住四只猫，其余的在收藏里等着。
+
+</td>
+</tr>
+</table>
+
+### 把猫咪放到你的 GitHub 个人主页
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/profile-card.png" alt="使用温馨小屋背景的 TokenCats 个人主页卡片"></td>
+<td>
+
+你的猫咪房间会作为一张卡片，出现在 GitHub 个人主页 README 的最上方。
+
+1. 在首次启动的设置流程里，点击**通过 GitHub 连接**。
+2. 点击**添加到 README**。就这么简单。
+
+- 没有服务器。卡片只是你个人主页仓库 `catroom` 分支上的一个 SVG 文件，README 里也只会改动带标记的那一段。
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary>第一次听说个人主页仓库？</summary>
+
+在 GitHub 上创建一个与你的用户名同名的公开仓库（例如 `changchangwoo/changchangwoo`），它的 README 就会显示在你个人主页的顶部。如果你还没有，应用会给你一个创建它的链接。
+</details>
+
+<details>
+<summary>想手动添加？</summary>
+
+应用会在你的 README 里插入下面这段内容。你也可以自己粘贴（把 `username` 换成你的用户名）。
+
+```md
+<!-- tokencats:start -->
+<a href="https://github.com/changchangwoo/TokenCats"><img src="https://raw.githubusercontent.com/username/username/catroom/catroom.svg" width="100%" alt="My cat room and agent activity"></a>
+<!-- tokencats:end -->
+```
+</details>
+
+### 可爱的猫咪在等你！
+
+打开领养盒，就会按稀有度出现一只猫咪。
+会遇到谁呢？是不是很期待？
+
+| 稀有度 | 出现概率 | 猫咪 |
+|---|---|---|
+| 普通 | 50% | <img src="docs/readme/cat-black.png" width="64" alt="黑猫"> <img src="docs/readme/cat-cheese.png" width="64" alt="橘猫"> <img src="docs/readme/cat-split.png" width="64" alt="三花猫"> <img src="docs/readme/cat-tabby.png" width="64" alt="狸花猫"> |
+| 少见 | 30% | <img src="docs/readme/cat-white.png" width="64" alt="白猫"> <img src="docs/readme/cat-tuxedo.png" width="64" alt="礼服猫"> <img src="docs/readme/cat-cream.png" width="64" alt="奶油猫"> |
+| 稀有 | 15% | <img src="docs/readme/cat-siamese.png" width="64" alt="暹罗猫"> <img src="docs/readme/cat-sphynx.png" width="64" alt="斯芬克斯猫"> |
+| 特殊 | 5% | <img src="docs/readme/cat-foxfire.png" width="64" alt="狐火"> <img src="docs/readme/cat-norwegian.png" width="64" alt="挪威森林猫"> |
+
+### 安装
+
+```sh
+brew install --cask changchangwoo/tap/tokencats
+```
+
+- 需要 macOS 14 或更高版本。在没有刘海的 Mac 上，它会以菜单栏的高度显示。
+- 应用会自动更新：每天检查一次新版本，安装前会先询问你。也可以运行 `brew upgrade --cask tokencats`。
+
+<details>
+<summary>无法安装或打不开时</summary>
+
+- 请像上面那样输入完整名称。只写 `tokencats` 的话，Homebrew 会拒绝安装。
+- 应用使用 ad-hoc 签名，没有经过 Apple 公证。Homebrew cask 会移除 `TokenCats.app` 的 macOS 隔离属性，让它可以打开。
+- 如果你是从 [Releases](https://github.com/changchangwoo/TokenCats/releases) 直接下载 zip，第一次打开时 macOS 会提示无法打开。请打开“系统设置 › 隐私与安全性”，滚动到底部点击**仍要打开**，或者在终端里运行 `xattr -dr com.apple.quarantine /Applications/TokenCats.app`。
+</details>
+
+<details>
+<summary><b>隐私</b> — 读取什么、写入什么、发送什么</summary>
+<br>
+
+| | |
+|---|---|
+| **读取** | `~/.claude` 和 `~/.codex` 下的使用日志。只统计 Token 数和模型名称，提示词内容不会被保存或发送 |
+| **写入** | 仅在你开启时：在 Claude Code 和 Codex 的设置文件里各加一行 Hooks 配置，并为 Claude Code 加一条状态栏配置。原有设置会先备份，关闭后恢复原样 |
+| **发送** | 智能体的使用日志和提示词都留在你的 Mac 上。应用只会连接以下地址：<br>• `status.claude.com` 和 `status.openai.com`：公开的服务状态。在应用主页打开期间，以及 Claude Code 请求失败之后<br>• Claude Code 自带的 `/usage` 命令：为了显示 Fable 的每周额度，在应用主页打开期间最多每 15 分钟运行一次。Claude Code 可能会连接 Anthropic，TokenCats 只保留百分比<br>• `github.com` 和 `api.github.com`：仅在你连接 GitHub 时使用，用于登录、上传卡片，以及更新个人主页 README 中带标记的那一段<br>• `raw.githubusercontent.com`：每天一次，检查是否有新版本（可在“设置 › 关于”里关闭） |
+| **数据统计** | 不收集 |
+| **账号** | 连接 GitHub 是可选的。可以使用你的 gh 登录，或者只授权 TokenCats GitHub App 访问你的个人主页仓库 |
+
+- 修改设置文件时，不会动已有的设置和其他工具的 Hooks。
+- Hooks 会在连接之后新打开或重新打开的会话中生效。
+- 对于 Codex，连接后请在 Codex 里用 `/hooks` 批准一次。
+</details>
+
+### 参与贡献
+
+- 项目结构见 [ARCHITECTURE.md](ARCHITECTURE.md)（英文）。
+- 协作规则见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
+- 想添加猫咪或房间素材，请看 [art-src/README.md](art-src/README.md)（英文）。
+
+这个项目是开源的，大门永远敞开。<br>
+新的猫咪、新的房间、新的道具，以及任何新的点子——我们一直期待和贡献者一起把它做出来！
+
+### 致谢
+
+- TokenCats 起步于 [boring.notch](https://github.com/TheBoredTeam/boring.notch)（GPL-3.0）。<br>
+  刘海窗口及其开合动画来自那里，完整清单见 [NOTICE.md](NOTICE.md)。
+- 卡片字体是 [Baloo 2](https://fonts.google.com/specimen/Baloo+2)。
+
+### 许可证
+
+GPL-3.0
+
+<p align="center">
+  <img src="docs/readme/black-groom.gif" width="100%" alt="在温馨小屋中央舔毛的黑猫">
+</p>
+
+<p align="center">
+  如果你喜欢这些猫咪，请给仓库点个 ⭐ Star，这对开发真的很有帮助！🐟
+</p>

@@ -173,7 +173,7 @@ each bundled background against these minimums.
 4. **Tests**: add the id to the expected set in `RoomThemeTests.everyBundledBackgroundKeepsItsGraphReadable`.
 5. **Check**: `swift scripts/build-room-art-refs.swift` (exits 0 and adds the room to the lineup), then `swift test`,
    the Debug build, and `scripts/snapshot.sh` + `scripts/compare-snapshots.py`.
-6. **README**: `README.md` and `README.ko.md` give the number of backgrounds; update it when the background ships.
+6. **README**: `README.md`, `README.ko.md` and `README.zh-CN.md` give the number of backgrounds; update it when the background ships.
 
 ### Adding a prop
 
