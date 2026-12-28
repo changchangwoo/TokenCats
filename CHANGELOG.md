@@ -8,11 +8,13 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [0.2.1] - 2026-12-29
 
-- Meet two new cats in the adoption box: Dragon Li (Rare) and Panda Cat (Unique).
+- Meet Panda Cat and Dragon Li in the adoption box.
 - Decorate your room and GitHub profile card with Moonlit Town or Moonlit Bamboo Forest.
-- All 11 original cats now walk more naturally in both directions. The black cat also has a new side profile.
-- Choose Simplified Chinese in Settings › General › Language, or follow your Mac’s language.
-- Click a completed session in the desktop cat’s list to mark it idle until the next turn.
+- All 11 original cats now walk more naturally in both directions.
+- Choose 简体中文 in Settings › General › Language.
+- When you click a completed session, it now shows as idle until the next turn.
+
+Thanks to [@liyanping36-sketch](https://github.com/liyanping36-sketch) for requesting Simplified Chinese support in [#17](https://github.com/changchangwoo/TokenCats/issues/17) and reviewing the translations.
 
 ## [0.2.0] - 2026-11-29
 
