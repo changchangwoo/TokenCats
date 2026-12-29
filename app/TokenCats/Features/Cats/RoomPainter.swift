@@ -20,13 +20,12 @@ enum RoomPainter {
         in graphics: GraphicsContext, size: CGSize, catX: Double, baseline: Double,
         progress: Double, side: CatHeartSide
     ) {
-        let rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
         let direction = side == .left ? -1.0 : 1.0
         let centerX = min(size.width - 14, max(14, catX + direction * 37))
         let left = (centerX - 7).rounded()
         let top = (baseline - 69 - progress * 16).rounded()
         var pixels = Path()
-        for (row, line) in rows.enumerated() {
+        for (row, line) in CatHeartInteraction.rows.enumerated() {
             for (column, mark) in line.enumerated() where mark == "X" {
                 pixels.addRect(CGRect(x: left + Double(column * 2), y: top + Double(row * 2),
                                       width: 2, height: 2))

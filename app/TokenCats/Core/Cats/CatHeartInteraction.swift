@@ -4,6 +4,7 @@ enum CatHeartSide: Sendable { case left, right }
 
 /// A visual response to clicking the resident cat; it never affects agent sessions or rewards.
 struct CatHeartInteraction: Sendable {
+    static let rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
     static let cooldown = 1.5
     static let duration = 0.9
 
