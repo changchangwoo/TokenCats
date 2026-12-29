@@ -194,7 +194,10 @@ struct CatLifeTests {
         #expect((frames[10].tail > 4) == (level > 50))
         #expect(frames[seconds*25-1].eyes.x == -3)
         #expect(frames[seconds*25+6].eyes.x == 0)
-        #expect(frames.contains { $0.tilt < -8 })
+        #expect((frames.contains { $0.tilt < -8 }) == (level > 50))
+        #expect((frames[25].lean < -3) == (level > 50))
+        #expect((frames[55].tail > 3) == (level > 80))
+        #expect((frames[40].eyes.lid == 6) == (level > 80))
         let closed = frames.filter { $0.eyes.lid == 6 }.count
         #expect((closed >= 8) == (level > 20), "Slow blink at level \(level)")
     }
@@ -208,7 +211,32 @@ struct CatLifeTests {
         let pointer = i < 5 ? RoomPoint(x: 32, y: 0) : nil
         let a = low.step(now: now, pointer: pointer, bond: 1)
         let b = high.step(now: now, pointer: pointer, bond: 99)
-        #expect(a.eyes.lid == b.eyes.lid && a.tilt == b.tilt)
+        #expect(a.eyes.lid == b.eyes.lid)
+        #expect(abs(a.tilt) <= 2 && abs(b.tilt) <= 5.5)
         #expect(a.eyes.x == b.eyes.x && a.eyes.y == b.eyes.y)
+    }
+}
+
+@Test func roomGreetingStopsForWalkingGroomingAndPetting() throws {
+    for (clip, pet) in [(CatClip.walkLeft, nil), (.walkRight, nil), (.groom, nil), (.idle, 0)] {
+        var life = RoomCatLife()
+        func resident(_ action: CatClip = .idle, _ frame: Int? = nil) -> CatSceneCat {
+            CatSceneCat(id: "resident", coat: "black", x: 100, yOffset: 0, clip: action, clipIndex: 0,
+                        petFrame: frame, heartProgress: nil, heartSide: .left)
+        }
+        var cats = [resident()]
+        for frame in 0...20 {
+            life.animate(&cats, now: Double(frame)/12, baseline: 172, pointer: RoomPoint(x: 138, y: 109),
+                         level: { _ in 99 })
+        }
+        let greeting = try #require(cats[0].idlePose)
+        #expect(greeting.eyes.lid == 6 && greeting.tilt > 8)
+        cats = [resident(clip, pet)]
+        life.animate(&cats, now: 1.8, baseline: 172, pointer: nil)
+        #expect(cats[0].idlePose == nil)
+        cats = [resident()]
+        life.animate(&cats, now: 3, baseline: 172, pointer: nil)
+        let rest = try #require(cats[0].idlePose)
+        #expect(rest.eyes == IdlePose.Eyes() && rest.lean == 0 && rest.tilt == 0 && rest.tail == 0)
     }
 }

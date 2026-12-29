@@ -267,6 +267,7 @@ private struct DesktopIdleSprite: View {
         Canvas { graphics, size in
             graphics.withCGContext { art.draw(pose, in: $0, rect: CGRect(origin: .zero, size: size)) }
         }
+        .onDisappear { life?.interrupt() }
         .task(id: power) {
             guard power.smallAnimations, power.quality != .saver else { pose = IdlePose(); life = nil; return }
             if life == nil { life = CatLife(id: id, coat: coat) }

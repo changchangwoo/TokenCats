@@ -6,7 +6,7 @@ struct RoomCatLife {
 
     mutating func animate(_ cats: inout [CatSceneCat], now: Double, baseline: Double, pointer: RoomPoint?,
                           level: (String) -> Int = { _ in 1 }) {
-        states = states.filter { id, _ in cats.contains { $0.id == id } }
+        for id in states.keys where !cats.contains(where: { $0.id == id }) { states[id] = nil }
         let idle = cats.indices.filter { cats[$0].clip == .idle && cats[$0].petFrame == nil }
         let target = pointer.flatMap { p in
             idle.reversed().min { abs(cats[$0].x - p.x) < abs(cats[$1].x - p.x) }
@@ -25,11 +25,13 @@ struct RoomCatLife {
         for i in cats.indices {
             cats[i].idlePose = nil
             let cat = cats[i]
-            guard cat.clip == .idle, cat.petFrame == nil else { continue }
-            let state = states[cat.id, default: CatLife(id: cat.id, coat: cat.coat)]
-            states[cat.id] = state
+            guard cat.clip == .idle, cat.petFrame == nil else {
+                states[cat.id]?.interrupt()
+                continue
+            }
+            if states[cat.id] == nil { states[cat.id] = CatLife(id: cat.id, coat: cat.coat) }
             let local = i == target ? pointer.map { RoomPoint(x: $0.x - cat.x, y: $0.y - baseline + 46) } : nil
-            cats[i].idlePose = state.step(now: now, pointer: local, bond: level(cat.id), neighbor: pair[i])
+            cats[i].idlePose = states[cat.id]?.step(now: now, pointer: local, bond: level(cat.id), neighbor: pair[i])
         }
     }
 }

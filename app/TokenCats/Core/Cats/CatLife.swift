@@ -61,6 +61,26 @@ final class CatLife {
         return range.lowerBound + (range.upperBound - range.lowerBound) * Double(seed >> 32) / Double(UInt32.max)
     }
 
+    /// A full-body clip replaces the pose. Keep idle schedules and cooldowns across the interruption.
+    func interrupt() {
+        guard last != nil else { return }
+        last = nil
+        isBusy = false
+        lastPointer = nil
+        closeSince = nil
+        attentionUntil = elapsed
+        gaze = RoomPoint(x: 0, y: 0)
+        head = gaze
+        cue = nil
+        earAt = min(earAt, elapsed - 0.5)
+        tailAt = min(tailAt, elapsed - 1.6)
+        curiousAt = min(curiousAt, elapsed - 2.8)
+        slowBlinkAt = min(slowBlinkAt, elapsed - 1.3)
+        if nextBlink <= elapsed { nextBlink = elapsed + 3 }
+        if nextTilt <= elapsed { nextTilt = elapsed + 18 }
+        if nextNap <= elapsed { nextNap = elapsed + 35 }
+    }
+
     func react(to event: Cue) {
         cue = event
         cueAt = elapsed
@@ -75,10 +95,10 @@ final class CatLife {
 
         static func forLevel(_ level: Int) -> Self {
             switch level {
-            case ...20: return Self(hold: 3, ear: 0.5, wagInterval: 12, tiltDelay: 1.5, tiltInterval: 36, blinkDelay: .infinity, blinkInterval: .infinity)
-            case ...50: return Self(hold: 4, ear: 0.75, wagInterval: 8, tiltDelay: 0.9, tiltInterval: 22, blinkDelay: 2.4, blinkInterval: 40)
+            case ...20: return Self(hold: 3, ear: 0.5, wagInterval: 12, tiltDelay: .infinity, tiltInterval: .infinity, blinkDelay: .infinity, blinkInterval: .infinity)
+            case ...50: return Self(hold: 4, ear: 0.75, wagInterval: 8, tiltDelay: .infinity, tiltInterval: .infinity, blinkDelay: 2.4, blinkInterval: 40)
             case ...80: return Self(hold: 5, ear: 1, wagInterval: 5, tiltDelay: 0.6, tiltInterval: 14, blinkDelay: 2, blinkInterval: 24)
-            default: return Self(hold: 6, ear: 1, wagInterval: 3, tiltDelay: 0.35, tiltInterval: 9, blinkDelay: 1.7, blinkInterval: 14)
+            default: return Self(hold: 6, ear: 1, wagInterval: 3, tiltDelay: 0.35, tiltInterval: 9, blinkDelay: 1.05, blinkInterval: 14)
             }
         }
     }
@@ -97,7 +117,7 @@ final class CatLife {
         let due = max(start + attention.blinkDelay, slowBlinkAt + attention.blinkInterval)
         // Don't double-blink immediately before a slow blink.
         if nextBlink >= t && nextBlink < due && due - nextBlink < 1 { nextBlink = due + 1.5 }
-        if t >= due && t - curiousAt > 1.2 && nextBlink >= t {
+        if t >= due && t - curiousAt > 0.6 && nextBlink >= t {
             slowBlinkAt = t
             nextBlink = max(nextBlink, t + 3)
         }
@@ -145,7 +165,7 @@ final class CatLife {
         head.y += (y - head.y) * slow
 
         if t > nextTail {
-            if watching == nil && t - tailAt > 2 { tailAt = t }
+            if nearby == nil && t - tailAt > 2 { tailAt = t }
             nextTail = t + delay(5...15)
         }
         if t > nextEar {
@@ -169,11 +189,14 @@ final class CatLife {
         let signal = Self.curve(age, Self.signal)
         let fold = (nap >= 0 ? lid * 2 : 0) + (cue == .error ? 3 * signal : cue == .working ? -signal : 0)
         let turn = cue == .approval && target == nil ? 9 * signal : 0
-        let curiosity = turnSide * Self.curve(t - curiousAt, Self.curiousTilt)
+        let greeting = Self.curve(t - curiousAt, Self.curiousTilt)
+        let secondWag = bond > 80 ? 0.8 * Self.curve(t - curiousAt - 1.15, Self.wag) : 0
+        let curiosity = turnSide * greeting * (bond > 80 ? 6.5 : 4)
         isBusy = curiosity != 0 || cue != nil || target != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
-        return IdlePose(breath: breath, drop: nod + 1.6 * head.y - 1.3 * breath,
-                        tilt: tilt + turn + curiosity + nod * 0.83 + head.x * 5.5, lean: head.x * 2.5,
-                        tail: Self.curve(t - tailAt, Self.wag),
+        return IdlePose(breath: breath, drop: nod + 1.6 * head.y - 1.3 * breath + affection * 3,
+                        tilt: tilt + turn + curiosity + nod * 0.83 + head.x * (bond <= 20 ? 2 : 5.5),
+                        lean: head.x * 2.5 + turnSide * greeting * 2,
+                        tail: Self.curve(t - tailAt, Self.wag) + secondWag,
                         eyes: .init(x: Int((gaze.x * 3).rounded()), y: Int(gaze.y.rounded()),
                                     lid: Int((lid * 6).rounded()),
                                     leftEar: Int((fold + (earSide < 0 ? twitch : 0)).rounded()),
@@ -188,7 +211,7 @@ final class CatLife {
     }
     private static let signal = [(0.0,0.0), (0.28,1), (0.95,1), (1.5,0)]
     private static let slowBlink = [(0.0,0.0), (0.44,1), (0.72,1), (1.26,0)]
-    private static let curiousTilt = [(0.0,0.0), (0.36,4), (0.7,4), (1.2,0)]
+    private static let curiousTilt = [(0.0,0.0), (0.45,1), (1.5,0.85), (2.2,0)]
     private static let blink = [(0.0,0.0), (0.08,1), (0.18,1), (0.29,0)]
     private static let twitch = [(0.0,0.0), (0.12,4), (0.26,-1), (0.45,0)]
     private static let wag = [(0.0,0.0), (0.44,6), (0.6,5.5), (1.13,-1.6), (1.6,0)]
