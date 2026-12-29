@@ -135,7 +135,8 @@ final class CatLife {
     }
 
     /// Pointer relative to the sprite center, in sprite points, positive y down.
-    func step(now: Double, pointer: RoomPoint?, bond: Int = 1, neighbor: Double? = nil) -> IdlePose {
+    func step(now: Double, pointer: RoomPoint?, bond: Int = 1, neighbor: Double? = nil,
+              walkDirection: Double? = nil) -> IdlePose {
         let dt = min(0.25, max(0, now - (last ?? now)))
         last = now
         elapsed += dt
@@ -159,13 +160,18 @@ final class CatLife {
         } else if nearby == nil { lastPointer = nil }
         let age = t - cueAt
         if age > 1.5 { cue = nil }
-        let social = neighbor.flatMap { direction -> RoomPoint? in
+        // Keep the departure glance visible without waking a cat just for a passing neighbor.
+        if walkDirection != nil {
+            if nextNap < t + 0.5 { nextNap = t + 35 }
+            if nextBlink < t + 0.5 { nextBlink = t + 2 }
+        }
+        let social = (walkDirection ?? neighbor).flatMap { direction -> RoomPoint? in
             guard t < nextNap, cue == nil else { return nil }
             return RoomPoint(x: direction * 32, y: 0)
         }
         let watching = t < attentionUntil ? nearby : nil
         respond(to: watching, at: t, attention: attention)
-        let target = t < attentionUntil ? watching : social
+        let target = watching ?? social
         let distance = target.map { hypot($0.x, $0.y) } ?? 0
         let weight = (1 - Self.ease((distance - 65) / 40)) / max(43, distance)
         let x = (target?.x ?? 0) * weight, y = (target?.y ?? 0) * weight

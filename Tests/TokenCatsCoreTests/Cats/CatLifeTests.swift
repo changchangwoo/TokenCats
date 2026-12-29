@@ -33,7 +33,7 @@ struct CatLifeTests {
         CatSceneCat(id: "cat-\(x)", coat: "black", x: x, yOffset: 0, clip: clip, clipIndex: 0,
                     petFrame: pet, heartProgress: nil, heartSide: .left)
     }
-    var cats = [resident(90), resident(202), resident(315, clip: .walkLeft), resident(425, pet: 0)]
+    var cats = [resident(90), resident(202), resident(390, clip: .walkLeft), resident(500, pet: 0)]
     for i in 0...5 {
         life.animate(&cats, now: Double(i)/12, baseline: 172, pointer: RoomPoint(x: 138, y: 126))
     }
@@ -280,4 +280,56 @@ struct CatLifeTests {
     #expect(!life.isBusy && life.desktopFPS(base: 8) == 5)
     life.react(to: .working)
     #expect(life.desktopFPS(base: 8) == 16)
+}
+
+@Test func passingCatDrawsGazeAcrossTheRoomWithoutOverridingPointer() throws {
+    var life = RoomCatLife()
+    func cat(_ id: String, x: Double, clip: CatClip = .idle) -> CatSceneCat {
+        CatSceneCat(id: id, coat: "black", x: x, yOffset: 0, clip: clip, clipIndex: 0,
+                    petFrame: nil, heartProgress: nil, heartSide: .left)
+    }
+    var eyes = [Int]()
+    for frame in 0...80 {
+        var cats = [cat("watcher", x: 280), cat("walker", x: 100 + Double(frame)*5, clip: .walkRight)]
+        let pointer = (54...60).contains(frame) ? RoomPoint(x: 230, y: 126) : nil
+        life.animate(&cats, now: Double(frame)/12, baseline: 172, pointer: pointer)
+        eyes.append(try #require(cats[0].idlePose?.eyes.x))
+        #expect(cats[1].idlePose == nil)
+    }
+    #expect(eyes[0] == 0 && eyes[12] < 0 && eyes[36] == 0 && eyes[52] > 0)
+    #expect(eyes[59] == -3 && eyes[65] > 0 && eyes[80] == 0)
+}
+
+@Test(arguments: [8, 12])
+func catsLookTowardTheirActualDestinationWithoutChangingTheWalk(fps: Int) throws {
+    var home = CatHousehold(residents: [])
+    for coat in ["black", "panda", "cream", "cheese"] { home.adopt(coat: coat) }
+    var room = CatRoom(household: home), reference = room
+    var life = RoomCatLife()
+    var prior = [CatSceneCat]()
+    var directions = Set<Int>()
+    var sawSwap = false
+    let dt = 1 / Double(fps)
+    for frame in 0..<(120 * fps) {
+        let t = Double(frame)*dt
+        var cats = room.step(dt: dt, now: t, width: 616, anticipate: true)
+        let normal = reference.step(dt: dt, now: t, width: 616)
+        for i in cats.indices {
+            var plain = cats[i]
+            plain.lookAhead = nil
+            #expect(plain == normal[i])
+        }
+        life.animate(&cats, now: t, baseline: 172, pointer: nil)
+        if cats.filter({ $0.lookAhead != nil }).count == 2 { sawSwap = true }
+        for i in prior.indices where prior[i].clip == .idle && (cats[i].clip == .walkRight || cats[i].clip == .walkLeft) {
+            let sign = cats[i].clip == .walkRight ? 1 : -1
+            #expect(prior[i].lookAhead == Double(sign))
+            let pose = try #require(prior[i].idlePose)
+            #expect(pose.eyes.x * sign > 0 && pose.eyes.lid == 0)
+            directions.insert(sign)
+        }
+        prior = cats
+    }
+    #expect(directions == [-1, 1])
+    #expect(sawSwap)
 }

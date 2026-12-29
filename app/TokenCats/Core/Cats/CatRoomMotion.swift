@@ -47,6 +47,7 @@ struct CatRoomMotion: Sendable {
     mutating func place(x: Double) { self.x = x }
 
     var isWalking: Bool { phase != .resting }
+    var restRemaining: Double { restDuration - phaseTime }
 
     mutating func planWalk(to target: Double) {
         destination = target
@@ -62,14 +63,14 @@ struct CatRoomMotion: Sendable {
         destination = nil
     }
 
-    func plannedWalkEndpoint(width: Double) -> Double? {
+    func plannedWalkEndpoint(width: Double) -> Double {
         if let destination { return destination }
         let left = 48.0, right = max(left, width - 48)
         let distance = Self.walkSpeed * Self.walkDuration
         switch phase {
         case .walkingRight: return min(right, x + distance)
         case .walkingLeft: return max(left, x - distance)
-        case .resting: return nil
+        case .resting: return nextWalksRight ? min(right, x + distance) : max(left, x - distance)
         }
     }
 

@@ -31,7 +31,7 @@ final class CatRoomStage {
         let delta = min(0.25, lastTick.map { max(0, date.timeIntervalSince($0)) } ?? 0)
         lastTick = date
         let now = date.timeIntervalSinceReferenceDate
-        var cats = room.step(dt: delta, now: now, width: width)
+        var cats = room.step(dt: delta, now: now, width: width, anticipate: animate)
         if animate {
             life.animate(&cats, now: now, baseline: baseline, pointer: hoverPoint, level: CatBondModel.shared.level)
         } else {

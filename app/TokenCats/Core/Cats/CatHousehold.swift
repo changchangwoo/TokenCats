@@ -170,6 +170,7 @@ struct CatSceneCat: Equatable, Sendable {
     let heartProgress: Double?
     let heartSide: CatHeartSide
     var idlePose: IdlePose?
+    var lookAhead: Double?
 }
 
 /// The room holds up to four cats; it draws only the ones that fit with breathing space.
@@ -200,7 +201,7 @@ struct CatRoom: Sendable {
     }
 
     /// Advances every cat. A cat being petted holds still; the others carry on.
-    mutating func step(dt: Double, now: Double, width: Double) -> [CatSceneCat] {
+    mutating func step(dt: Double, now: Double, width: Double, anticipate: Bool = false) -> [CatSceneCat] {
         placeIfNeeded(width: width)
         let visible = 0..<visibleCount
         for index in visible {
@@ -212,16 +213,12 @@ struct CatRoom: Sendable {
                 if !wasWalking && proposed.isWalking {
                     if visible.contains(where: { $0 != index && residents[$0].motion.isWalking }) {
                         proposed.waitForClearLane()
-                    } else if let requested = proposed.plannedWalkEndpoint(width: width),
-                              let destination = freeDestination(from: proposed.x,
-                                                                 toward: requested, except: index) {
-                        proposed.planWalk(to: destination)
-                    } else if let requested = proposed.plannedWalkEndpoint(width: width),
-                              let partner = swapPartner(for: index, toward: requested, now: now) {
-                        let originalX = proposed.x
-                        proposed.planWalk(to: residents[partner].motion.x)
-                        residents[partner].motion.planWalk(to: originalX)
-                        activeSwap = (first: index, second: partner)
+                    } else if let plan = walkPlan(for: index, motion: proposed, width: width, now: now) {
+                        if let partner = plan.partner {
+                            residents[partner].motion.planWalk(to: proposed.x)
+                            activeSwap = (first: index, second: partner)
+                        }
+                        proposed.planWalk(to: plan.x)
                     } else {
                         proposed.yieldToNeighbor()
                     }
@@ -236,12 +233,14 @@ struct CatRoom: Sendable {
         for index in visible {
             residents[index].yOffset = 0
         }
-        return residents.prefix(visibleCount).map { cat in
+        var cats = residents.prefix(visibleCount).map { cat in
             CatSceneCat(id: cat.id, coat: cat.coat, x: cat.motion.x, yOffset: cat.yOffset,
                         clip: cat.motion.clip, clipIndex: cat.motion.clipIndex,
                         petFrame: cat.petting.frame(at: now),
                         heartProgress: cat.hearts.progress(at: now), heartSide: cat.hearts.side)
         }
+        if anticipate { anticipateWalk(in: &cats, width: width, now: now) }
+        return cats
     }
 
     /// The cat under the point. Later residents are drawn on top, so they win when cats overlap.
@@ -362,6 +361,36 @@ struct CatRoom: Sendable {
             }
         }
         return best
+    }
+
+    private func walkPlan(for index: Int, motion: CatRoomMotion, width: Double, now: Double)
+        -> (x: Double, partner: Int?)? {
+        let requested = motion.plannedWalkEndpoint(width: width)
+        if let x = freeDestination(from: motion.x, toward: requested, except: index) {
+            return (x, nil)
+        }
+        guard let partner = swapPartner(for: index, toward: requested, now: now) else { return nil }
+        return (residents[partner].motion.x, partner)
+    }
+
+    /// Preview the same route without reserving a lane or changing the walking clock.
+    private func anticipateWalk(in cats: inout [CatSceneCat], width: Double, now: Double) {
+        let visible = cats.indices
+        if visible.contains(where: { residents[$0].motion.isWalking }) {
+            // The lane is reserved one tick before the first walking frame.
+            for i in visible where cats[i].clip == .idle && residents[i].motion.isWalking {
+                let end = residents[i].motion.plannedWalkEndpoint(width: width)
+                cats[i].lookAhead = end > cats[i].x ? 1 : -1
+            }
+            return
+        }
+        let next = visible.filter { cats[$0].petFrame == nil && residents[$0].motion.restRemaining <= 0.42 }
+            .min { residents[$0].motion.restRemaining < residents[$1].motion.restRemaining }
+        guard let i = next,
+              let plan = walkPlan(for: i, motion: residents[i].motion, width: width, now: now) else { return }
+        let direction = plan.x > cats[i].x ? 1.0 : -1.0
+        cats[i].lookAhead = direction
+        if let partner = plan.partner { cats[partner].lookAhead = -direction }
     }
 
     /// Look beyond occupied positions for a safe landing. Cats may overlap briefly while crossing.

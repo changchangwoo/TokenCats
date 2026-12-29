@@ -22,6 +22,7 @@ struct RoomCatLife {
                 }
             }
         }
+        let walkers = cats.filter { $0.petFrame == nil && ($0.clip == .walkLeft || $0.clip == .walkRight) }
         for i in cats.indices {
             cats[i].idlePose = nil
             let cat = cats[i]
@@ -31,7 +32,13 @@ struct RoomCatLife {
             }
             if states[cat.id] == nil { states[cat.id] = CatLife(id: cat.id, coat: cat.coat) }
             let local = i == target ? pointer.map { RoomPoint(x: $0.x - cat.x, y: $0.y - baseline + 46) } : nil
-            cats[i].idlePose = states[cat.id]?.step(now: now, pointer: local, bond: level(cat.id), neighbor: pair[i])
+            let passing = walkers.min { abs($0.x - cat.x) < abs($1.x - cat.x) }.flatMap { walker -> Double? in
+                let dx = walker.x - cat.x
+                guard abs(dx) <= 160 else { return nil }
+                return max(-1, min(1, dx / 110))
+            }
+            cats[i].idlePose = states[cat.id]?.step(now: now, pointer: local, bond: level(cat.id),
+                                                    neighbor: passing ?? pair[i], walkDirection: cat.lookAhead)
         }
     }
 }
