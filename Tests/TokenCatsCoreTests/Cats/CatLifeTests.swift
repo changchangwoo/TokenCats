@@ -184,3 +184,31 @@ struct CatLifeTests {
     }
     #expect(gaze(1) == 0 && gaze(99) == 3)
 }
+
+@Test func bondTiersChangeAttentionWithoutChangingPupilTracking() {
+    let pointer = RoomPoint(x: -48, y: 0)
+    for (level, seconds, ear) in [(1,3,2), (20,3,2), (21,4,3), (50,4,3), (51,5,4), (80,5,4), (81,6,4), (99,6,4)] {
+        let cat = CatLife(id: "resident")
+        let frames = (0...160).map { cat.step(now: Double($0)/25, pointer: pointer, bond: level) }
+        #expect(frames[3].eyes.leftEar == ear)
+        #expect((frames[10].tail > 4) == (level > 50))
+        #expect(frames[seconds*25-1].eyes.x == -3)
+        #expect(frames[seconds*25+6].eyes.x == 0)
+        #expect(frames.contains { $0.tilt < -8 })
+        let closed = frames.filter { $0.eyes.lid == 6 }.count
+        #expect((closed >= 8) == (level > 20), "Slow blink at level \(level)")
+    }
+}
+
+@Test func passingPointerDoesNotQueueAffectionOrChangeIdleBehavior() {
+    let low = CatLife(id: "same")
+    let high = CatLife(id: "same")
+    for i in 0...120 {
+        let now = Double(i)/24
+        let pointer = i < 5 ? RoomPoint(x: 32, y: 0) : nil
+        let a = low.step(now: now, pointer: pointer, bond: 1)
+        let b = high.step(now: now, pointer: pointer, bond: 99)
+        #expect(a.eyes.lid == b.eyes.lid && a.tilt == b.tilt)
+        #expect(a.eyes.x == b.eyes.x && a.eyes.y == b.eyes.y)
+    }
+}
