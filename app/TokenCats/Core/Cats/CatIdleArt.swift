@@ -114,9 +114,15 @@ final class CatIdleArt {
                 body[i] = 0
             } else { face[i] = 0 }
         }
-        // Extend the neck behind the chin with the coat's own fur.
-        for x in (l.center-9)...(l.center+9) {
-            for y in (l.chin-6)..<l.chin { body[y*96+x] = source[l.chin*96+x] }
+        // Continue the whole neckline under the moving head, stopping before detached art or the tail.
+        let chin = l.chin * 96
+        var left = l.center, right = l.center
+        while left > 0 && body[chin + left - 1] != 0 { left -= 1 }
+        while right < 95 && body[chin + right + 1] != 0 { right += 1 }
+        for y in (l.chin-8)..<l.chin {
+            for x in left...right where face[y*96+x] != 0 {
+                body[y*96+x] = body[chin+x]
+            }
         }
         guard let torso = Self.image(body), let tail = Self.image(curl) else { return nil }
         self.layout = l

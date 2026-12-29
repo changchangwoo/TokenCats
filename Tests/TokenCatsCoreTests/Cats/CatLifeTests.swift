@@ -86,6 +86,21 @@ struct CatLifeTests {
         }
         let neutral = try rendered(IdlePose())
         #expect(neutral.elementsEqual(original), "Neutral pose for \(coat)")
+        let layout = try #require(CatIdleArt.Layout.forCoat(coat))
+        let chin = layout.chin * 96
+        for tilt in [-9.0, 0, 11] {
+            let raised = try rendered(IdlePose(breath: 1, drop: -2.9, tilt: tilt))
+            for direction in [-1, 1] {
+                var x = layout.center
+                while (0..<96).contains(x) && original[chin+x] != 0 {
+                    let seam = chin + x - 96
+                    if original[seam] != 0 {
+                        #expect(raised[seam] != 0, "Neck gap for \(coat) at x=\(x), tilt=\(tilt)")
+                    }
+                    x += direction
+                }
+            }
+        }
         for lid in [0, 3, 6] {
             let pose = IdlePose(breath: 1, drop: -1, tilt: 9, tail: 6, eyes: .init(x: -3, y: 1, lid: lid))
             let pixels = try rendered(pose)
