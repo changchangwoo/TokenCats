@@ -129,6 +129,7 @@ final class CatIdleArt {
     private let pupils: [Pupil]?
     private let pupilSource: [UInt32]
     private let layout: Layout
+    private let wideEars: Bool
     private let original: CGImage
     private let head: [UInt32]
     private let closed: [UInt32]
@@ -203,6 +204,7 @@ final class CatIdleArt {
         }
         pupilSource = moving
         self.layout = l
+        wideEars = ["cream", "foxfire", "sphynx", "white"].contains(coat)
         original = idle
         head = face
         var lids = shut
@@ -456,6 +458,22 @@ final class CatIdleArt {
         let drop = max(pose.drop, abs(pose.tilt)*0.31 - 3.3)
         // Skip the transparent paw rows, allowing headroom for the rotated ears.
         ctx.clip(to: CGRect(x: -8, y: -8, width: 112, height: 88))
+        if let progress = pose.greetingHeart {
+            let rise = 1 - pow(1 - progress, 2)
+            let unit = (wideEars ? 1.25 : 1.5) * min(1, progress / 0.14)
+            let left = (wideEars ? 94 : 92) + rise - 7 * unit
+            let top = (wideEars ? 13 - 8 * rise : 19 - 12 * rise) - 3 * unit
+            ctx.saveGState()
+            ctx.setShouldAntialias(false)
+            ctx.setFillColor(red: 0.98, green: 0.30, blue: 0.43, alpha: min(1, 2 * (1 - progress)))
+            for (row, line) in CatHeartInteraction.rows.enumerated() {
+                for (col, bit) in line.enumerated() where bit == "X" {
+                    ctx.addRect(CGRect(x: left + Double(col)*unit, y: top + Double(row)*unit, width: unit, height: unit))
+                }
+            }
+            ctx.fillPath()
+            ctx.restoreGState()
+        }
         layer(face, x, y-7, pose.tilt, pose.lean, drop)
     }
 }

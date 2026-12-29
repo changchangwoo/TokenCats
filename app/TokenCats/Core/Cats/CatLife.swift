@@ -8,6 +8,7 @@ struct IdlePose: Equatable, Sendable {
     var lean = 0.0
     var tail = 0.0
     var eyes = Eyes()
+    var greetingHeart: Double?
 
     struct Eyes: Hashable, Sendable {
         var x = 0
@@ -44,6 +45,8 @@ final class CatLife {
     private var curiousAt = -100.0
     private var turnSide = 1.0
     private var slowBlinkAt = -100.0
+    private var greetingsUntilHeart = Int.random(in: 1...3)
+    private var greetingHeartAt: Double?
     private var earStrength = 1.0
     private var earSide = 0
     private var earAt = -100.0
@@ -87,12 +90,14 @@ final class CatLife {
         tailAt = min(tailAt, elapsed - 1.6)
         curiousAt = min(curiousAt, elapsed - 2.8)
         slowBlinkAt = min(slowBlinkAt, elapsed - 1.3)
+        greetingHeartAt = nil
         if nextBlink <= elapsed { nextBlink = elapsed + 3 }
         if nextTilt <= elapsed { nextTilt = elapsed + 18 }
         if nextNap <= elapsed { nextNap = elapsed + 35 }
     }
 
     func react(to event: Cue) {
+        greetingHeartAt = nil
         cue = event
         cueAt = elapsed
         nextNap = max(nextNap, elapsed + 25)
@@ -114,7 +119,7 @@ final class CatLife {
         }
     }
 
-    private func respond(to pointer: RoomPoint?, at t: Double, attention: Attention) {
+    private func respond(to pointer: RoomPoint?, at t: Double, attention: Attention, bond: Int) {
         guard let p = pointer, hypot(p.x, p.y) <= 65, cue == nil else {
             closeSince = nil
             return
@@ -130,6 +135,14 @@ final class CatLife {
         if nextBlink >= t && nextBlink < due && due - nextBlink < 1 { nextBlink = due + 1.5 }
         if t >= due && t - curiousAt > 0.6 && nextBlink >= t {
             slowBlinkAt = t
+            // Count slow greetings, never frames. This cosmetic heart grants no pet credit.
+            if bond > 80 {
+                greetingsUntilHeart -= 1
+                if greetingsUntilHeart == 0 {
+                    greetingHeartAt = t + 0.33
+                    greetingsUntilHeart = 3
+                }
+            }
             nextBlink = max(nextBlink, t + 3)
         }
     }
@@ -170,7 +183,16 @@ final class CatLife {
             return RoomPoint(x: direction * 32, y: 0)
         }
         let watching = t < attentionUntil ? nearby : nil
-        respond(to: watching, at: t, attention: attention)
+        respond(to: watching, at: t, attention: attention, bond: bond)
+        var heart: Double?
+        if let start = greetingHeartAt {
+            let progress = (t - start) / 0.94
+            if progress >= 1 || (progress < 0 && closeSince == nil) {
+                greetingHeartAt = nil
+            } else if progress >= 0 {
+                heart = progress
+            }
+        }
         let target = watching ?? social
         let distance = target.map { hypot($0.x, $0.y) } ?? 0
         let weight = (1 - Self.ease((distance - 65) / 40)) / max(43, distance)
@@ -209,7 +231,7 @@ final class CatLife {
         let greeting = Self.curve(t - curiousAt, Self.curiousTilt)
         let secondWag = bond > 80 ? 0.8 * Self.curve(t - curiousAt - 1.15, Self.wag) : 0
         let curiosity = turnSide * greeting * (bond > 80 ? 6.5 : 4)
-        let animating = curiosity != 0 || cue != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
+        let animating = heart != nil || curiosity != 0 || cue != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
         isBusy = animating || target != nil
         needsFastFrames = animating || moved || abs(x - head.x) > 0.01 || abs(y - head.y) > 0.01
         return IdlePose(breath: breath, drop: nod + 1.6 * head.y - 1.3 * breath + affection * 3,
@@ -219,7 +241,8 @@ final class CatLife {
                         eyes: .init(x: Int((gaze.x * 3).rounded()), y: Int(gaze.y.rounded()),
                                     lid: Int((lid * 6).rounded()),
                                     leftEar: Int((fold + (earSide < 0 ? twitch : 0)).rounded()),
-                                    rightEar: Int((fold + (earSide > 0 ? twitch : 0)).rounded())))
+                                    rightEar: Int((fold + (earSide > 0 ? twitch : 0)).rounded())),
+                        greetingHeart: heart)
     }
 
     private static func ease(_ t: Double) -> Double { (1 - cos(.pi * min(1, max(0, t)))) / 2 }

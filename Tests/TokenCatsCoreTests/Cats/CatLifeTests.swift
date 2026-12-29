@@ -333,3 +333,38 @@ func catsLookTowardTheirActualDestinationWithoutChangingTheWalk(fps: Int) throws
     #expect(directions == [-1, 1])
     #expect(sawSwap)
 }
+
+@Test(arguments: [1, 21, 80, 81, 99])
+func onlyCloseBondsGetOneHeartPerThreeSlowGreetings(level: Int) {
+    let life = CatLife(id: "black-1")
+    var starts = 0
+    var previous: Double?
+    for frame in 0..<(6 * 26 * 12) {
+        let pointer = frame % (26 * 12) < 60 ? RoomPoint(x: 38, y: -17) : nil
+        let pose = life.step(now: Double(frame)/12, pointer: pointer, bond: level)
+        if let progress = pose.greetingHeart {
+            #expect((0..<1).contains(progress))
+            if let previous {
+                #expect(progress > previous)
+            } else {
+                starts += 1
+                #expect(pose.eyes.lid >= 5)
+            }
+        }
+        previous = pose.greetingHeart
+    }
+    #expect(starts == (level > 80 ? 2 : 0))
+}
+
+@Test func interruptedGreetingsAndIdleNapsDoNotLeaveHearts() {
+    let life = CatLife(id: "cat")
+    for tick in 0..<1200 {
+        let pointer = tick % 200 < 14 ? RoomPoint(x: 42, y: 1) : nil
+        let pose = life.step(now: Double(tick)/12, pointer: pointer, bond: 99)
+        if tick % 200 == 13 { life.interrupt() }
+        #expect(pose.greetingHeart == nil)
+    }
+    let resting = (1200...2400).map { life.step(now: Double($0)/12, pointer: nil, bond: 99) }
+    #expect(resting.contains { $0.eyes.lid == 6 })
+    #expect(resting.allSatisfy { $0.greetingHeart == nil })
+}

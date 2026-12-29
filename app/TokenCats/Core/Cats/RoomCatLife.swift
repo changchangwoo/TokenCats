@@ -39,6 +39,7 @@ struct RoomCatLife {
             }
             cats[i].idlePose = states[cat.id]?.step(now: now, pointer: local, bond: level(cat.id),
                                                     neighbor: passing ?? pair[i], walkDirection: cat.lookAhead)
+            if cat.heartProgress != nil { cats[i].idlePose?.greetingHeart = nil }
         }
     }
 }

@@ -220,13 +220,12 @@ private struct DesktopCatHeart: View {
     let scale: CGFloat
     let onDone: () -> Void
     @State private var risen = false
-    private static let rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
 
     var body: some View {
         Canvas { graphics, _ in
             let pixel = 2 * scale
             var pixels = Path()
-            for (row, line) in Self.rows.enumerated() {
+            for (row, line) in CatHeartInteraction.rows.enumerated() {
                 for (column, mark) in line.enumerated() where mark == "X" {
                     pixels.addRect(CGRect(x: CGFloat(column) * pixel, y: CGFloat(row) * pixel, width: pixel, height: pixel))
                 }
