@@ -127,8 +127,8 @@ Choose from nine backgrounds and props, and pick what goes on your card (token c
 Put your cat room and a year of token usage on your GitHub profile.
 
 <p align="center">
-  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="Four cats and the same activity graph against five backgrounds, from a cozy room to a moonlit bamboo forest"></a><br>
-  <sub>Five examples are shown here. Your profile uses the background you choose.</sub>
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="Four different cats appear with each of five backgrounds while the activity graph stays the same"></a><br>
+  <sub>These five examples show different cats and backgrounds. Your profile shows the cats and background you choose.</sub>
 </p>
 
 During setup, select **Connect with GitHub** → **Add to README**.

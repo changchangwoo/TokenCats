@@ -127,8 +127,8 @@ Orca, macOS 터미널, iTerm2, WezTerm, cmux와 그 안의 tmux 패널이에요.
 내 고양이 방과 1년간의 토큰 사용 기록을 GitHub 프로필에 함께 올려 보세요.
 
 <p align="center">
-  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="같은 네 마리와 사용 기록을 포근한 방, 함박눈, 벚꽃, 월하수향, 월하죽림에서 차례로 보여주는 카드"></a><br>
-  <sub>다섯 가지 배경 예시입니다. 내 프로필에는 직접 고른 배경이 표시돼요.</sub>
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="포근한 방, 함박눈, 벚꽃, 월하수향, 월하죽림으로 배경이 바뀔 때마다 같은 사용 기록 위에 다른 고양이 네 마리가 나타나요."></a><br>
+  <sub>고양이와 배경을 조합한 다섯 가지 예시예요. 내 프로필에는 직접 고른 고양이와 배경이 표시돼요.</sub>
 </p>
 
 처음 설정에서 **GitHub로 연결** → **README에 넣기**를 누르면 끝이에요.
