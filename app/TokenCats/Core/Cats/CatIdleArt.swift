@@ -164,7 +164,7 @@ final class CatIdleArt {
             for y in 0..<26 {
                 let shift = Double(amount) * (1 + cos(.pi * Double(y) / 26)) / 2
                 let dx = Int(shift.rounded()) * (side == 0 ? 1 : -1)
-                let row = y - max(0, Int((shift * 0.5).rounded()))
+                let row = y - Int((shift * 0.5).rounded())
                 let range = side == 0 ? 0..<(center-3) : (center+4)..<96
                 for x in range {
                     data[y*96+x] = row >= 0 && range.contains(x+dx) ? head[row*96+x+dx] : 0

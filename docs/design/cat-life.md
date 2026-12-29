@@ -8,3 +8,7 @@ The four source PNGs per coat remain authoritative. At rest an idle cat must mat
 4. **Behavior.** One-shot agent cues, bond-dependent attention and occasional looks toward a neighbor share the idle state. Petting, drag and full-body clips take precedence. A gaze or a social cue never earns a reward.
 
 Run unit tests with synthetic time and pointer inputs, then render native previews with isolated data. Compare the original neutral pose, check pupils for trails, and measure rendering cost separately from the full app. Respect Reduce Motion, power saving and hidden panels. No new persisted user data.
+
+The bundled coats use the closed eyes from groom frame 3 (frame 8 for black). Overrides fall back to their existing clips because the landmarks are specific to the bundled sheets. Desktop work start, approval and error cues last 1.5 seconds. Bond extends pointer attention from 3 to 5 seconds. Nearby idle residents can glance at one another when the pointer is away.
+
+For unattended verification use `swift test` and a build only. The snapshot script launches the GUI executable and can interrupt the foreground user even with offscreen window coordinates. Use a bitmap CGContext for motion previews.

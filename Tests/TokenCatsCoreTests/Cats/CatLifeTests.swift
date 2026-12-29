@@ -29,10 +29,12 @@ struct CatLifeTests {
 
 @Test func crossingIsNotStroking() {
     var stroke = CatStroke()
-    let pass = (0...80).map { stroke.moved(to: .init(x: $0, y: 0)) }
+    let pass = (0...80).map { stroke.moved(to: .init(x: $0, y: 0), now: Double($0) / 100) }
     #expect(!pass.contains(true))
-    let returning = stroke.moved(to: .init(x: 60, y: 0))
+    let returning = stroke.moved(to: .init(x: 60, y: 0), now: 0.9)
     #expect(returning)
+    let afterPause = stroke.moved(to: .zero, now: 2)
+    #expect(!afterPause)
 }
 
 @Test func onlyNearestRoomCatFollowsAndFullBodyPosesWin() {
@@ -49,6 +51,11 @@ struct CatLifeTests {
     #expect(cats[1].idlePose?.eyes.x == 0)
     #expect(cats[0].idlePose?.breath != cats[1].idlePose?.breath)
     #expect(cats[2].idlePose == nil && cats[3].idlePose == nil)
+    for i in 6...150 {
+        life.animate(&cats, now: Double(i)/12, baseline: 172, pointer: nil)
+    }
+    #expect(cats[0].idlePose?.eyes.x == 2)
+    #expect(cats[1].idlePose?.eyes.x == -2)
 }
 
 @Test func livingArtPreservesNeutralPoseAndPlantedFeet() throws {
@@ -86,4 +93,24 @@ struct CatLifeTests {
             #expect(!pixels.elementsEqual(original))
         }
     }
+}
+
+@Test func desktopSignalsExpireAndBondExtendsAttention() {
+    let life = CatLife(id: "resident")
+    _ = life.step(now: 0, pointer: nil)
+    life.react(to: .working)
+    #expect(life.step(now: 0.25, pointer: nil).eyes.leftEar < 0)
+    life.react(to: .approval)
+    #expect(life.step(now: 0.5, pointer: nil).tilt > 8)
+    life.react(to: .error)
+    #expect(life.step(now: 0.75, pointer: nil).eyes.rightEar > 1)
+    for i in 4...11 { _ = life.step(now: Double(i)/4, pointer: nil) }
+    #expect(life.step(now: 3, pointer: nil).eyes.rightEar == 0)
+    func gaze(_ bond: Int) -> Int {
+        let cat = CatLife(id: "kitten")
+        let p = RoomPoint(x: 55, y: 0)
+        for i in 0...40 { _ = cat.step(now: Double(i)/10, pointer: p, bond: bond) }
+        return cat.step(now: 4.1, pointer: p, bond: bond).eyes.x
+    }
+    #expect(gaze(1) == 0 && gaze(99) == 3)
 }

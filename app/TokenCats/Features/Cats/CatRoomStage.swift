@@ -33,7 +33,7 @@ final class CatRoomStage {
         let now = date.timeIntervalSinceReferenceDate
         var cats = room.step(dt: delta, now: now, width: width)
         if animate {
-            life.animate(&cats, now: now, baseline: baseline, pointer: hoverPoint)
+            life.animate(&cats, now: now, baseline: baseline, pointer: hoverPoint, level: CatBondModel.shared.level)
         } else {
             life = RoomCatLife()
         }

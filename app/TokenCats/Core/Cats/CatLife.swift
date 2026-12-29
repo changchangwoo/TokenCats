@@ -20,6 +20,9 @@ struct IdlePose: Equatable, Sendable {
 
 /// One per visible cat per surface. Never changes the saved household, rewards or session state.
 final class CatLife {
+    enum Cue { case working, approval, error }
+    private var cue: Cue?
+    private var cueAt = 0.0
     private(set) var isBusy = false
     private var last: Double?
     private var elapsed = 0.0
@@ -38,8 +41,8 @@ final class CatLife {
     private let phase: Double
     private var seed: UInt64
 
-    init(id: String) {
-        seed = id.utf8.reduce(17) { $0 &* 31 &+ UInt64($1) }
+    init(id: String, coat: String = "black") {
+        seed = (coat + id).utf8.reduce(17) { $0 &* 31 &+ UInt64($1) }
         phase = Double(seed % 29) / 10
         nextBlink = 2 + phase
         nextTail = 3 + phase * 2
@@ -53,8 +56,16 @@ final class CatLife {
         return range.lowerBound + (range.upperBound - range.lowerBound) * Double(seed >> 32) / Double(UInt32.max)
     }
 
+    func react(to event: Cue) {
+        cue = event
+        cueAt = elapsed
+        nextNap = max(nextNap, elapsed + 25)
+        nextTilt = max(nextTilt, elapsed + 8)
+        isBusy = true
+    }
+
     /// Pointer relative to the sprite center, in sprite points, positive y down.
-    func step(now: Double, pointer: RoomPoint?) -> IdlePose {
+    func step(now: Double, pointer: RoomPoint?, bond: Int = 1, neighbor: Double? = nil) -> IdlePose {
         let dt = min(0.25, max(0, now - (last ?? now)))
         last = now
         elapsed += dt
@@ -62,7 +73,7 @@ final class CatLife {
         let nearby = pointer.flatMap { hypot($0.x, $0.y) <= 105 ? $0 : nil }
         let moved = nearby.map { p in lastPointer.map { hypot(p.x - $0.x, p.y - $0.y) >= 1 } ?? true } ?? false
         if let p = nearby, moved {
-            attentionUntil = t + 3
+            attentionUntil = t + 3 + min(2, Double(bond - 1) / 40)
             nextNap = max(nextNap, t + 25)
             if lastPointer == nil || (p.x * Double(earSide) < -18 && t - earAt > 0.55) {
                 earAt = t
@@ -71,7 +82,13 @@ final class CatLife {
             if p.x > 16 && p.y > 6 && t - tailAt > 2 { tailAt = t }
             lastPointer = p
         } else if nearby == nil { lastPointer = nil }
-        let target = t < attentionUntil ? nearby : nil
+        let age = t - cueAt
+        if age > 1.5 { cue = nil }
+        let social = neighbor.flatMap { direction -> RoomPoint? in
+            guard t < nextNap, cue == nil else { return nil }
+            return RoomPoint(x: direction * 32, y: 0)
+        }
+        let target = t < attentionUntil ? nearby : social
         let distance = target.map { hypot($0.x, $0.y) } ?? 0
         let weight = (1 - Self.ease((distance - 65) / 40)) / max(43, distance)
         let x = (target?.x ?? 0) * weight, y = (target?.y ?? 0) * weight
@@ -101,10 +118,12 @@ final class CatLife {
         let tilt = nap >= 0 ? 0 : Self.curve(t - nextTilt, Self.tilt)
         let breath = (1 - cos((t + phase) * 2 * .pi / 3.2)) / 2
         let twitch = Self.curve(t - earAt, Self.twitch)
-        let fold = nap >= 0 ? lid * 2 : 0
-        isBusy = target != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
+        let signal = Self.curve(age, Self.signal)
+        let fold = (nap >= 0 ? lid * 2 : 0) + (cue == .error ? 3 * signal : cue == .working ? -signal : 0)
+        let turn = cue == .approval && target == nil ? 9 * signal : 0
+        isBusy = cue != nil || target != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
         return IdlePose(breath: breath, drop: nod + 1.6 * head.y - 1.3 * breath,
-                        tilt: tilt + nod * 0.83 + head.x * 5.5, lean: head.x * 2.5,
+                        tilt: tilt + turn + nod * 0.83 + head.x * 5.5, lean: head.x * 2.5,
                         tail: Self.curve(t - tailAt, Self.wag),
                         eyes: .init(x: Int((gaze.x * 3).rounded()), y: Int(gaze.y.rounded()),
                                     lid: Int((lid * 6).rounded()),
@@ -118,6 +137,7 @@ final class CatLife {
         let (a, x) = keys[i - 1], (b, y) = keys[i]
         return x + (y - x) * ease((time - a) / (b - a))
     }
+    private static let signal = [(0.0,0.0), (0.28,1), (0.95,1), (1.5,0)]
     private static let blink = [(0.0,0.0), (0.08,1), (0.18,1), (0.29,0)]
     private static let twitch = [(0.0,0.0), (0.12,4), (0.26,-1), (0.45,0)]
     private static let wag = [(0.0,0.0), (0.44,6), (0.6,5.5), (1.13,-1.6), (1.6,0)]
@@ -134,7 +154,11 @@ struct CatStroke {
     private var previous: CGPoint?
     private var distance = 0.0
 
-    mutating func moved(to point: CGPoint) -> Bool {
+    private var lastMove = 0.0
+
+    mutating func moved(to point: CGPoint, now: Double) -> Bool {
+        if now - lastMove > 0.5 { self = CatStroke() }
+        lastMove = now
         defer { previous = point }
         guard let start = origin, let last = previous else {
             origin = point

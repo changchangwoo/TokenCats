@@ -27,7 +27,7 @@ struct DesktopCatView: View {
                 Group {
                     if clip == "idle", model.visibleCatID != nil, !dragging, !reduceMotion,
                        let sprite = CatSprites.shared.livingArt(cat.coat) {
-                        DesktopIdleSprite(id: cat.id, art: sprite, life: $life)
+                        DesktopIdleSprite(id: cat.id, coat: cat.coat, art: sprite, life: $life)
                     } else {
                         Image(decorative: art, scale: 1).resizable().interpolation(.none)
                     }
@@ -60,11 +60,20 @@ struct DesktopCatView: View {
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
             say(.done, about: reaction.sessionID)
         }
+        .onChange(of: hub.summary.working > 0) { _, working in
+            if working { react(.working) }
+        }
         .onChange(of: unseenErrors) { old, new in
-            if let id = new.subtracting(old).first { say(.error, about: id) }
+            if let id = new.subtracting(old).first {
+                react(.error)
+                say(.error, about: id)
+            }
         }
         .onChange(of: awaitingApproval) { old, new in
-            if let id = new.subtracting(old).first { say(.needsApproval, about: id) }
+            if let id = new.subtracting(old).first {
+                react(.approval)
+                say(.needsApproval, about: id)
+            }
         }
         .onAppear(perform: startIdleLife)
         .onDisappear {
@@ -74,6 +83,11 @@ struct DesktopCatView: View {
     }
 
     // MARK: Status
+
+    private func react(_ cue: CatLife.Cue) {
+        guard model.visibleCatID != nil, clip == "idle", !dragging, !reduceMotion else { return }
+        life?.react(to: cue)
+    }
 
     private var unseenErrors: Set<String> {
         Set(hub.results.filter { !$0.seen && $0.outcome == .error }.map(\.id))
@@ -240,6 +254,7 @@ private struct DesktopCatHeart: View {
 
 private struct DesktopIdleSprite: View {
     let id: String
+    let coat: String
     let art: CatIdleArt
     @Binding var life: CatLife?
     @State private var pose = IdlePose()
@@ -254,10 +269,11 @@ private struct DesktopIdleSprite: View {
         }
         .task(id: power) {
             guard power.smallAnimations, power.quality != .saver else { pose = IdlePose(); life = nil; return }
-            if life == nil { life = CatLife(id: id) }
+            if life == nil { life = CatLife(id: id, coat: coat) }
             while !Task.isCancelled {
                 let point = DesktopCatPanel.shared.pointer()
-                pose = life?.step(now: ProcessInfo.processInfo.systemUptime, pointer: point) ?? IdlePose()
+                pose = life?.step(now: ProcessInfo.processInfo.systemUptime, pointer: point,
+                                  bond: CatBondModel.shared.level(of: id)) ?? IdlePose()
                 let fps = power.quality.framesPerSecond * (life?.isBusy == true ? 2 : 1)
                 try? await Task.sleep(for: .seconds(1 / fps))
             }

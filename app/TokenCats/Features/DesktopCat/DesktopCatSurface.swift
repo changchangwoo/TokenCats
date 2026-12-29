@@ -60,7 +60,7 @@ final class DesktopCatSurfaceView: NSView {
     }
 
     override func mouseMoved(with event: NSEvent) {
-        if downAt == nil && stroke.moved(to: NSEvent.mouseLocation) { onStroke?() }
+        if downAt == nil && stroke.moved(to: NSEvent.mouseLocation, now: event.timestamp) { onStroke?() }
     }
 
     override func mouseDown(with event: NSEvent) {
