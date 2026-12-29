@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a>
+  <a href="README.md">English</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/cards.gif" width="840" alt="배경 다섯 가지로 바뀌는 TokenCats 프로필 카드">
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="검정냥과 눈을 맞추면 노치 속 방이 열리고, 네 마리의 방이 GitHub 프로필 카드로 이어져요."></a>
 </p>
 
 <p align="center">
-  앱이 하루에 한 번, 그리고 방이 바뀔 때마다 토큰을 추적한 GitHub 프로필 카드를 새로 그려요.
+  <a href="#설치">설치</a> · <a href="#github-프로필-꾸미기">GitHub 프로필 꾸미기</a> · <a href="docs/readme/hero.mp4">영상 보기 · 17초 · MP4</a>
 </p>
 
 <hr>
@@ -36,7 +36,7 @@
 > 앞으로 Gemini CLI, Kiro 등 더 많은 에이전트를 지원할 예정이에요. 함께 만들어 갈 기여자를 언제나 환영해요!
 
 <p align="center">
-  <img src="docs/readme/notch.gif" width="636" alt="노치에 마우스를 올리면 방이 열리고, 쓰다듬으면 하트를 띄우는 고양이들">
+  <a href="docs/readme/notch.mp4"><img src="docs/readme/notch.gif" width="636" alt="월하죽림에서 검정냥은 눈인사를 하고, 샴고양이는 리화냥을 따라보며 노르웨이냥은 꾸벅꾸벅 졸아요."></a>
 </p>
 
 - 노치를 닫아 두면 고양이들이 노치 양옆에 앉아 있어요.
@@ -46,36 +46,30 @@
 
 ### 데스크탑에도 한 마리
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="세션 세 개가 보이는 에이전트 세션 패널과, 오늘 쓴 토큰을 말풍선으로 알려 주는 검정 고양이"></td>
-<td>
-
 고양이를 우클릭해 **데스크탑으로 데려가기**를 누르면, 한 마리가 일하는 내내 곁을 지켜요.
+
+<p align="center">
+  <a href="docs/readme/desktop.mp4"><img src="docs/readme/desktop.gif" width="840" alt="검정냥이 작업 완료를 알리면 세션을 클릭해 터미널로 돌아가요."></a>
+</p>
 
 - 💬 에이전트가 일을 마치거나, 실패하거나, 나를 기다리면 알려 줘요.
 - 🚨 사용 한도가 70%, 90%를 넘으면 말풍선으로 귀띔해 줘요.
 - 👆 고양이를 클릭하면 오늘의 세션이 보여요. 세션을 누르면 해당 터미널로 이동하고, 고양이를 길게 누르면 쓰다듬을 수 있어요.
 - 🖐️ 끌어서 자리를 옮기고, 우클릭으로 크기를 바꾸거나 노치로 돌려보낼 수 있어요.
 
-</td>
-</tr>
-</table>
-
-<p align="center">
-  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="커서를 따라 고개를 기울이고 천천히 눈을 감는 검정 고양이. 길게 누르면 앞발을 들고 하트를 띄워요."></a>
-</p>
-
-<p align="center">
-  고양이 얼굴 옆에 커서를 잠시 멈춰 보세요. 친해지면 고개를 기울이고 천천히 눈인사를 건네요.<br>
-  <a href="docs/readme/black-interactions.mp4">9초 시연 영상 보기 · MP4</a>
-</p>
-
 <details>
 <summary>어떤 터미널로 이동할 수 있나요?</summary>
 
 Orca, macOS 터미널, iTerm2, WezTerm, cmux와 그 안의 tmux 패널이에요. macOS 터미널과 iTerm2는 자동화 권한을 요청할 수 있고, cmux는 `CMUX_SOCKET_MODE=allowAll` 설정이 필요해요. 끝까지 확인한 환경은 아직 Orca뿐이에요. Codex 데스크탑 앱의 채팅은 대상이 아니에요.
 </details>
+
+### 함께할수록 가까워져요
+
+고양이 얼굴 옆에 커서를 잠시 멈춰 보세요. 처음엔 눈으로만 따라오던 고양이가 친해지면 고개를 기울여 천천히 눈인사를 건네요. Lv.81부터는 눈인사할 때 가끔 작은 하트도 띄워요.
+
+<p align="center">
+  <a href="docs/readme/bond.mp4"><img src="docs/readme/bond.gif" width="720" alt="같은 커서에 다르게 반응하는 친밀도 Lv.1과 Lv.99의 검정냥"></a>
+</p>
 
 ### 어떻게 키우나요
 
@@ -132,23 +126,18 @@ Orca, macOS 터미널, iTerm2, WezTerm, cmux와 그 안의 tmux 패널이에요.
 </tr>
 </table>
 
-### GitHub 프로필에 고양이 올리기
+### GitHub 프로필 꾸미기
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/profile-card.png" alt="포근한 방 배경의 TokenCats 프로필 카드"></td>
-<td>
+내 고양이 방과 1년간의 토큰 사용 기록을 GitHub 프로필에 함께 올려 보세요.
 
-내 고양이 방이 GitHub 프로필 README 맨 위에 카드로 붙어요.
+<p align="center">
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="같은 네 마리와 사용 기록을 포근한 방, 함박눈, 벚꽃, 월하수향, 월하죽림에서 차례로 보여주는 카드"></a><br>
+  <sub>다섯 가지 배경 예시입니다. 내 프로필에는 직접 고른 배경이 표시돼요.</sub>
+</p>
 
-1. 처음 설정에서 **GitHub로 연결**을 누르고
-2. **README에 넣기**를 누르면 끝이에요.
+처음 설정에서 **GitHub로 연결** → **README에 넣기**를 누르면 끝이에요.
 
-- 서버가 없어요. 카드는 내 프로필 저장소의 `catroom` 브랜치에 SVG 하나로 올라가고, README는 표시된 구간만 고쳐요.
-
-</td>
-</tr>
-</table>
+별도 서버 없이 프로필 저장소의 `catroom` 브랜치에 SVG 한 장을 올리고, README에서는 카드 영역만 바꿔요.
 
 <details>
 <summary>프로필 저장소가 처음이라면</summary>
@@ -234,9 +223,10 @@ brew install --cask changchangwoo/tap/tokencats
 GPL-3.0
 
 <p align="center">
-  <img src="docs/readme/black-groom.gif" width="100%" alt="포근한 방 가운데에서 그루밍하는 검정 고양이">
+  <a href="docs/readme/goodnight.mp4"><img src="docs/readme/goodnight.gif" width="840" alt="달빛 아래 검정냥이 꾸벅꾸벅 졸다가 잠시 눈을 뜨고 다시 꾸벅여요."></a>
 </p>
 
 <p align="center">
-  고양이가 마음에 들었다면 ⭐ 스타를 눌러 주세요. 개발에 큰 도움이 됩니다! 🐟
+  오늘도 코딩하느라 고생했어요. 🐾<br>
+  고양이들이 마음에 들었다면 ⭐ 스타를 눌러 주세요.
 </p>

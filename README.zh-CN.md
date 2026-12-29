@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b>
+  <a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/cards.gif" width="840" alt="在五种背景之间切换的 TokenCats 个人主页卡片">
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="黑猫向你眨眼，刘海里的房间展开，变成一张 GitHub 个人主页卡片。"></a>
 </p>
 
 <p align="center">
-  应用每天一次，以及每当房间有变化时，都会重新绘制一张记录你 Token 用量的 GitHub 个人主页卡片。
+  <a href="#安装">安装</a> · <a href="#装扮你的-github-个人主页">装扮你的 GitHub 个人主页</a> · <a href="docs/readme/hero.mp4">观看 17 秒演示 · MP4</a>
 </p>
 
 <hr>
@@ -36,7 +36,7 @@
 > 之后计划支持 Gemini CLI、Kiro 等更多智能体。随时欢迎一起参与贡献！
 
 <p align="center">
-  <img src="docs/readme/notch.gif" width="636" alt="把鼠标移到刘海上，房间就会打开；摸摸猫咪，它会冒出一颗爱心">
+  <a href="docs/readme/notch.mp4"><img src="docs/readme/notch.gif" width="636" alt="月下竹林里，黑猫眨眨眼，暹罗猫看着狸花猫走过，挪威森林猫打起了瞌睡。"></a>
 </p>
 
 - 刘海合上时，猫咪们坐在刘海两侧。
@@ -46,36 +46,30 @@
 
 ### 桌面上也来一只
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="列出三个会话的智能体会话面板，以及用气泡显示今日 Token 的黑猫"></td>
-<td>
-
 右键点击猫咪，选择**带到桌面**，它就会在你工作时一直陪着你。
+
+<p align="center">
+  <a href="docs/readme/desktop.mp4"><img src="docs/readme/desktop.gif" width="840" alt="黑猫提醒你任务已完成。点击会话就能回到对应的终端。"></a>
+</p>
 
 - 💬 智能体完成任务、失败或在等你确认时，它会告诉你。
 - 🚨 额度用量超过 70% 和 90% 时，它会用气泡提醒你。
 - 👆 单击猫咪查看今天的会话，点击会话即可跳转到对应的终端。长按猫咪可抚摸它。
 - 🖐️ 拖动可以换位置，右键点击可以调整大小，或把它送回刘海。
 
-</td>
-</tr>
-</table>
-
-<p align="center">
-  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="黑猫跟着光标歪头、缓缓眨眼。长按抚摸时，它会抬起前爪，头顶冒出爱心。"></a>
-</p>
-
-<p align="center">
-  把光标停在猫咪脸旁。亲密度提高后，它会歪着头，慢慢眨眼向你打招呼。<br>
-  <a href="docs/readme/black-interactions.mp4">观看 9 秒演示 · MP4</a>
-</p>
-
 <details>
 <summary>哪些终端支持跳转？</summary>
 
 Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tmux 面板。终端和 iTerm2 可能会请求“自动化”权限，cmux 需要设置 `CMUX_SOCKET_MODE=allowAll`。目前只有 Orca 做过完整验证。Codex 桌面应用里的对话不支持跳转。
 </details>
+
+### 相处越久，越亲近
+
+把光标停在猫咪脸旁。起初它只是用眼睛跟着光标走，熟悉你后，它还会歪歪头，慢慢眨眼向你打招呼。从 Lv.81 开始，猫咪眨眼打招呼时偶尔还会冒出一颗小爱心。
+
+<p align="center">
+  <a href="docs/readme/bond.mp4"><img src="docs/readme/bond.gif" width="720" alt="同一只黑猫在亲密度 Lv.1 和 Lv.99 时对光标的不同反应。"></a>
+</p>
 
 ### 怎么玩
 
@@ -132,23 +126,18 @@ Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tm
 </tr>
 </table>
 
-### 把猫咪放到你的 GitHub 个人主页
+### 装扮你的 GitHub 个人主页
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/profile-card.png" alt="使用温馨小屋背景的 TokenCats 个人主页卡片"></td>
-<td>
+把猫咪的房间和过去一年的 Token 用量一起展示在 GitHub 个人主页上。
 
-你的猫咪房间会作为一张卡片，出现在 GitHub 个人主页 README 的最上方。
+<p align="center">
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="同样的四只猫和活动记录，依次搭配温馨小屋、雪景、樱花、月下水乡和月下竹林五种背景"></a><br>
+  <sub>这里展示了五种背景。你的个人主页会显示你选定的那一种。</sub>
+</p>
 
-1. 在首次启动的设置流程里，点击**通过 GitHub 连接**。
-2. 点击**添加到 README**。就这么简单。
+首次设置时，依次点击**通过 GitHub 连接** → **添加到 README**。
 
-- 没有服务器。卡片只是你个人主页仓库 `catroom` 分支上的一个 SVG 文件，README 里也只会改动带标记的那一段。
-
-</td>
-</tr>
-</table>
+无需额外的服务器。TokenCats 将一张 SVG 卡片保存到个人主页仓库的 `catroom` 分支，只更新 README 中标记的区域。
 
 <details>
 <summary>第一次听说个人主页仓库？</summary>
@@ -234,9 +223,10 @@ brew install --cask changchangwoo/tap/tokencats
 GPL-3.0
 
 <p align="center">
-  <img src="docs/readme/black-groom.gif" width="100%" alt="在温馨小屋中央舔毛的黑猫">
+  <a href="docs/readme/goodnight.mp4"><img src="docs/readme/goodnight.gif" width="840" alt="月光下，黑猫打起了瞌睡，抬头看你一眼，又睡着了。"></a>
 </p>
 
 <p align="center">
-  如果你喜欢这些猫咪，请给仓库点个 ⭐ Star，这对开发真的很有帮助！🐟
+  今天写代码也辛苦啦。🐾<br>
+  如果喜欢这些猫咪，请给 TokenCats 点个 ⭐ Star。
 </p>

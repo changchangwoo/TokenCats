@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a>
+  <b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/cards.gif" width="840" alt="TokenCats profile card cycling through five backgrounds">
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="A black cat greets you, the notch opens, and the room becomes a GitHub profile card."></a>
 </p>
 
 <p align="center">
-  Once a day, and whenever your room changes, the app redraws a GitHub profile card that tracks your tokens.
+  <a href="#install">Install</a> · <a href="#customize-your-github-profile">Customize your GitHub profile</a> · <a href="docs/readme/hero.mp4">Watch the 17-second demo · MP4</a>
 </p>
 
 <hr>
@@ -36,7 +36,7 @@
 > Going forward, we plan to support more agents such as Gemini CLI and Kiro. Contributors are always welcome!
 
 <p align="center">
-  <img src="docs/readme/notch.gif" width="636" alt="Hover the notch and the room opens; pet a cat and it floats a heart">
+  <a href="docs/readme/notch.mp4"><img src="docs/readme/notch.gif" width="636" alt="In a moonlit bamboo forest, a black cat blinks slowly, a Siamese watches a Dragon Li walk by, and a Norwegian cat nods off."></a>
 </p>
 
 - With the notch closed, the cats sit on either side of it.
@@ -46,36 +46,30 @@
 
 ### A cat on your desktop
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/desktop-cat.png" width="100%" alt="The agent sessions panel listing three sessions, and a black cat with a bubble showing today's tokens"></td>
-<td>
-
 Right-click a cat and choose **Take to desktop**. It sits beside your work and keeps an eye on your agents for you.
+
+<p align="center">
+  <a href="docs/readme/desktop.mp4"><img src="docs/readme/desktop.gif" width="840" alt="A black cat announces a finished task. Click the session to return to its terminal."></a>
+</p>
 
 - 💬 It tells you when an agent finishes, fails, or is waiting for you.
 - 🚨 It speaks up when a usage limit passes 70% and 90%.
 - 👆 Click the cat to see today’s sessions, then click a session to jump to its terminal. Press and hold the cat to pet it.
 - 🖐️ Drag it anywhere. Right-click to resize it or send it back to the notch.
 
-</td>
-</tr>
-</table>
-
-<p align="center">
-  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="A black cat follows the pointer, tilts its head, blinks slowly and raises a paw when petted"></a>
-</p>
-
-<p align="center">
-  Move the pointer near your cat and pause. As your bond grows, it may lean closer and give you a slow blink.<br>
-  <a href="docs/readme/black-interactions.mp4">Watch the 9-second demo · MP4</a>
-</p>
-
 <details>
 <summary>Which terminals can it jump to?</summary>
 
 Orca, Terminal.app, iTerm2, WezTerm and cmux, including tmux panes. Terminal.app and iTerm2 may ask for Automation permission, and cmux needs `CMUX_SOCKET_MODE=allowAll`. Only Orca has been checked end to end so far. Chats in the Codex desktop app are not included.
 </details>
+
+### Grow closer over time
+
+Pause the pointer near your cat. At first, it follows with its eyes. As your bond grows, it leans in and gives you a slow blink. From Lv.81, a little heart sometimes floats up as your cat blinks.
+
+<p align="center">
+  <a href="docs/readme/bond.mp4"><img src="docs/readme/bond.gif" width="720" alt="The same black cat reacts to the pointer at bond levels 1 and 99."></a>
+</p>
 
 ### How it works
 
@@ -132,23 +126,18 @@ Choose from nine backgrounds and props, and pick what goes on your card (token c
 </tr>
 </table>
 
-### Put your cats on your GitHub profile
+### Customize your GitHub profile
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/profile-card.png" alt="TokenCats profile card with the cozy room background"></td>
-<td>
+Put your cat room and a year of token usage on your GitHub profile.
 
-Your cat room goes at the very top of your GitHub profile README as a card.
+<p align="center">
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="Four cats and the same activity graph against five backgrounds, from a cozy room to a moonlit bamboo forest"></a><br>
+  <sub>Five examples are shown here. Your profile uses the background you choose.</sub>
+</p>
 
-1. In the first-run setup, click **Connect with GitHub**.
-2. Click **Add to README**. That's it.
+During setup, select **Connect with GitHub** → **Add to README**.
 
-- There's no server. The card is a single SVG on the `catroom` branch of your profile repository, and only the marked section of your README is touched.
-
-</td>
-</tr>
-</table>
+No server is needed. TokenCats saves one SVG on the `catroom` branch of your profile repository and updates only the marked section of your README.
 
 <details>
 <summary>New to profile repositories?</summary>
@@ -234,9 +223,10 @@ New cats, new rooms, new items, and anything else new — we're always looking f
 GPL-3.0
 
 <p align="center">
-  <img src="docs/readme/black-groom.gif" width="100%" alt="A black cat grooming in the middle of the cozy room">
+  <a href="docs/readme/goodnight.mp4"><img src="docs/readme/goodnight.gif" width="840" alt="A black cat nods off in the moonlight, peeks up and dozes off again."></a>
 </p>
 
 <p align="center">
-  If you like the cats, please ⭐ star the repo. It really helps development! 🐟
+  You’ve earned a break, too. 🐾<br>
+  If you like the cats, please give TokenCats a ⭐.
 </p>
