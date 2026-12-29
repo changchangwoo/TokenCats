@@ -92,6 +92,38 @@ struct CatLifeTests {
                 #expect(right[row+edge.right] == original[row+edge.rightIris], "Right gaze for \(coat)")
             }
         }
+        // Sample the dark center of each pupil away from the upper and lower lash lines.
+        let bands: [String: (Int, ClosedRange<Int>, ClosedRange<Int>)] = [
+            "black": (46, 27...38, 50...61), "cheese": (46, 21...33, 46...59),
+            "cream": (45, 22...35, 48...61), "dragon-li": (43, 23...35, 47...59),
+            "foxfire": (44, 29...38, 53...62), "norwegian": (42, 23...31, 45...53),
+            "panda": (44, 26...35, 48...57), "siamese": (46, 24...34, 47...57),
+            "sphynx": (44, 25...36, 50...61), "split": (42, 20...33, 46...60),
+            "tabby": (46, 21...33, 47...60), "tuxedo": (44, 20...33, 47...60),
+            "white": (43, 21...33, 46...58)
+        ]
+        if let (row, left, right) = bands[coat] {
+            func center(_ pixels: [UInt32], _ band: ClosedRange<Int>) -> Double {
+                var sum = 0, count = 0
+                for y in (row-1)...(row+1) {
+                    for x in band where (pixels[y*96+x] >> 8) & 255 < 90 {
+                        sum += x
+                        count += 1
+                    }
+                }
+                return Double(sum) / Double(count)
+            }
+            for y in -1...1 {
+                let front = try rendered(IdlePose(eyes: .init(y: y, focused: true)))
+                for x in [-3, -1, 1, 3] {
+                    let look = try rendered(IdlePose(eyes: .init(x: x, y: y, focused: true)))
+                    let a = center(look, left) - center(front, left)
+                    let b = center(look, right) - center(front, right)
+                    #expect(a * Double(x) > 0 && b * Double(x) > 0 && abs(a-b) < 0.75,
+                            "Both pupils follow together for \(coat) at \(x), \(y)")
+                }
+            }
+        }
         // Ear twitches must not cut through the forehead, even between the two ears.
         for ear in [-1, 2, 4] {
             let ears = try rendered(IdlePose(eyes: .init(leftEar: ear, rightEar: ear)))

@@ -15,6 +15,7 @@ struct IdlePose: Equatable, Sendable {
         var lid = 0
         var leftEar = 0
         var rightEar = 0
+        var focused = false
     }
 }
 
@@ -128,7 +129,8 @@ final class CatLife {
                         eyes: .init(x: Int((gaze.x * 3).rounded()), y: Int(gaze.y.rounded()),
                                     lid: Int((lid * 6).rounded()),
                                     leftEar: Int((fold + (earSide < 0 ? twitch : 0)).rounded()),
-                                    rightEar: Int((fold + (earSide > 0 ? twitch : 0)).rounded())))
+                                    rightEar: Int((fold + (earSide > 0 ? twitch : 0)).rounded()),
+                                    focused: target != nil))
     }
 
     private static func ease(_ t: Double) -> Double { (1 - cos(.pi * min(1, max(0, t)))) / 2 }
