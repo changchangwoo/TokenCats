@@ -92,6 +92,14 @@ struct CatLifeTests {
                 #expect(right[row+edge.right] == original[row+edge.rightIris], "Right gaze for \(coat)")
             }
         }
+        let tip = layout.tailTop * 96
+        let base = layout.tailRoot * 96
+        let wag = try rendered(IdlePose(tail: 6))
+        let initialEdge = try #require((tip..<(tip+96)).last { original[$0] != 0 })
+        let peakEdge = try #require((tip..<(tip+96)).last { wag[$0] != 0 })
+        #expect((5...8).contains(peakEdge - initialEdge), "Tail travel for \(coat)")
+        #expect(wag[base...].elementsEqual(original[base...]), "Anchored tail for \(coat)")
+        #expect(stride(from: tip+95, to: base, by: 96).allSatisfy { wag[$0] == 0 }, "Tail clearance for \(coat)")
         // Ear twitches must not cut through the forehead, even between the two ears.
         for ear in [-1, 2, 4] {
             let ears = try rendered(IdlePose(eyes: .init(leftEar: ear, rightEar: ear)))

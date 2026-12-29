@@ -12,6 +12,9 @@ final class CatIdleArt {
         let eyes: [CGRect]
         let pupils: [CGRect]
 
+        // Aim for 7.5 px at the tip. Short, bushy tails need less shear to keep their shape.
+        var tailSwingScale: Double { min(0.45, 7.5 / Double(tailRoot - tailTop)) / 6 }
+
         static func blinkFrame(_ coat: String) -> Int { coat == "black" ? 8 : 3 }
 
         static func forCoat(_ coat: String) -> Self? {
@@ -423,7 +426,7 @@ final class CatIdleArt {
         let x = Double(layout.center), y = Double(layout.chin)
         // Shear around the tail root so the join stays flush, even on narrow tails.
         ctx.saveGState()
-        let swing = pose.tail * 0.028
+        let swing = min(6, pose.tail) * layout.tailSwingScale
         ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: -swing, d: 1, tx: swing * Double(layout.tailRoot), ty: 0))
         layer(tail, 0, 0, 0, 0, 0)
         ctx.restoreGState()
