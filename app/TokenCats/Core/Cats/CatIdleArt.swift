@@ -403,6 +403,16 @@ final class CatIdleArt {
         return frame
     }
 
+    func cardLayers(encode: (CGImage) -> Data?) -> CatCoatFrames.Sitting? {
+        guard let body = encode(torso), let tailPNG = encode(tail),
+              let open = face(.init()).flatMap(encode),
+              let half = face(.init(lid: 3)).flatMap(encode),
+              let closed = face(.init(lid: 6)).flatMap(encode) else { return nil }
+        return .init(body: body, tail: tailPNG, head: open, halfBlink: half, closed: closed,
+                     center: layout.center, pivot: layout.chin - 7, root: layout.tailRoot,
+                     swing: layout.tailSwingScale)
+    }
+
     /// The context uses a top-left origin, as in SwiftUI Canvas.
     func draw(_ pose: IdlePose, in ctx: CGContext, rect: CGRect) {
         ctx.saveGState()

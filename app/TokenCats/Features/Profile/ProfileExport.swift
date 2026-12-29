@@ -24,7 +24,8 @@ enum ProfileExport {
             guard let idle = pngs(clip: "idle", coat: coat).first else { continue }
             frames[coat] = CatCoatFrames(idle: idle, groom: pngs(clip: "groom", coat: coat),
                                          walkRight: pngs(clip: "walkRight", coat: coat),
-                                         walkLeft: pngs(clip: "walkLeft", coat: coat))
+                                         walkLeft: pngs(clip: "walkLeft", coat: coat),
+                                         sitting: sprites.livingArt(coat)?.cardLayers(encode: png))
         }
         let theme = override ?? RoomThemeSelection.selected(owned: store.inventory.ownedBackgrounds)
         let props = store.inventory.decor.shownProps

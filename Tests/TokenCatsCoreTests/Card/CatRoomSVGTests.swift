@@ -410,3 +410,23 @@ struct CatRoomSVGTests {
         #expect(svg.contains(">@neko · Updated Oct 10</text>"))
     }
 }
+
+@Test func animatedSittingLayersAreSharedAndFallBackWhenOverBudget() throws {
+    var frames = fakeFrames()
+    let png = frames.idle
+    frames.sitting = .init(body: png, tail: png, head: png, halfBlink: png, closed: png,
+                           center: 44, pivot: 53, root: 77, swing: 0.06)
+    let pair = [CatRoomSVGCat(id: "one", coat: "black"), CatRoomSVGCat(id: "two", coat: "black")]
+    let svg = try CatRoomSVG.checkedRender(calendar: nil, cats: pair, frames: ["black": frames])
+    #expect(occurrences(#"id="c-black-face0""#, in: svg) == 1)
+    #expect(occurrences(##"href="#c-black-face0" opacity="1""##, in: svg) == 2)
+    #expect(occurrences(#"type="rotate""#, in: svg) == 2)
+    #expect(occurrences(#"type="skewX""#, in: svg) == 2)
+    #expect(svg.contains(##"href="#c-black-g9""##))
+    #expect(!svg.contains("<script"))
+    frames.sitting = .init(body: Data(count: CatRoomSVG.maxBytes), tail: png, head: png,
+                           halfBlink: png, closed: png, center: 44, pivot: 53, root: 77, swing: 0.06)
+    let compact = try CatRoomSVG.checkedRender(calendar: nil, cats: pair, frames: ["black": frames])
+    #expect(compact.contains(##"href="#c-black-i0""##))
+    #expect(!compact.contains("animateTransform"))
+}

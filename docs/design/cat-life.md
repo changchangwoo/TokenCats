@@ -1,6 +1,6 @@
 # Idle cat interactions
 
-The four source PNGs per coat remain authoritative. At rest an idle cat must match its existing sprite. Full-body walking, petting and grooming poses own the entire frame. The store, closed notch and GitHub card keep their existing art.
+The four source PNGs per coat remain authoritative. At rest an idle cat must match its existing sprite. Full-body walking, petting and grooming poses own the entire frame. The store and closed notch keep their existing art. The profile SVG uses the same separated head, eyelids and tail for automatic motion. If layers are missing or the card exceeds 2 MB, it falls back to the original sitting and grooming frames.
 
 1. **Desktop, black first.** Keep a small, transient motion state for the visible cat. Read the pointer relative to the existing panel, in 96-point sprite coordinates. Let the pupils lead the head and return to center. Mouse movement only steers attention. A single click pets the cat, a double click opens sessions. Keep dragging, menus and the reward path intact.
 2. **Room.** Feed the same motion code from the room clock, once per visible resident. Only the nearest eligible cat looks at the pointer. Drop state when the room closes. Avoid extra timers for the room.
