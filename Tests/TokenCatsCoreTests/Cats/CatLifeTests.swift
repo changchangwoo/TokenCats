@@ -32,3 +32,19 @@ struct CatLifeTests {
     let returning = stroke.moved(to: .init(x: 60, y: 0))
     #expect(returning)
 }
+
+@Test func onlyNearestRoomCatFollowsAndFullBodyPosesWin() {
+    var life = RoomCatLife()
+    func resident(_ x: Double, clip: CatClip = .idle, pet: Int? = nil) -> CatSceneCat {
+        CatSceneCat(id: "cat-\(x)", coat: "black", x: x, yOffset: 0, clip: clip, clipIndex: 0,
+                    petFrame: pet, heartProgress: nil, heartSide: .left)
+    }
+    var cats = [resident(90), resident(202), resident(315, clip: .walkLeft), resident(425, pet: 0)]
+    for i in 0...5 {
+        life.animate(&cats, now: Double(i)/12, baseline: 172, pointer: RoomPoint(x: 138, y: 126))
+    }
+    #expect(cats[0].idlePose?.eyes.x == 3)
+    #expect(cats[1].idlePose?.eyes.x == 0)
+    #expect(cats[0].idlePose?.breath != cats[1].idlePose?.breath)
+    #expect(cats[2].idlePose == nil && cats[3].idlePose == nil)
+}

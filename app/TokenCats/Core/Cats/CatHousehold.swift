@@ -169,6 +169,7 @@ struct CatSceneCat: Equatable, Sendable {
     let petFrame: Int?
     let heartProgress: Double?
     let heartSide: CatHeartSide
+    var idlePose: IdlePose?
 }
 
 /// The room holds up to four cats; it draws only the ones that fit with breathing space.

@@ -6,6 +6,7 @@ import SwiftUI
 final class CatRoomStage {
     static let shared = CatRoomStage()
     private var room: CatRoom
+    private var life = RoomCatLife()
     private var lastTick: Date?
     private var householdChanges: AnyCancellable?
     var hiddenCount: Int { room.hiddenCount }
@@ -26,10 +27,17 @@ final class CatRoomStage {
         CatHousehold(residents: household.residents.filter { CatSprites.shared.hasArt(coat: $0.coat) })
     }
 
-    func tick(at date: Date, width: Double) -> [CatSceneCat] {
+    func tick(at date: Date, width: Double, baseline: Double, animate: Bool) -> [CatSceneCat] {
         let delta = min(0.25, lastTick.map { max(0, date.timeIntervalSince($0)) } ?? 0)
         lastTick = date
-        return room.step(dt: delta, now: date.timeIntervalSinceReferenceDate, width: width)
+        let now = date.timeIntervalSinceReferenceDate
+        var cats = room.step(dt: delta, now: now, width: width)
+        if animate {
+            life.animate(&cats, now: now, baseline: baseline, pointer: hoverPoint)
+        } else {
+            life = RoomCatLife()
+        }
+        return cats
     }
 
     /// Pets the cat under the point; an accepted heart credits its bond.
@@ -63,5 +71,8 @@ final class CatRoomStage {
         return scene
     }
 
-    func pause() { lastTick = nil }
+    func pause() {
+        lastTick = nil
+        life = RoomCatLife()
+    }
 }
