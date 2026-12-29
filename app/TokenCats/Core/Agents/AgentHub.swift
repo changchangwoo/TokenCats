@@ -22,6 +22,7 @@ final class AgentHub: ObservableObject {
     @Published private(set) var openAIIncidentNotice: ServiceStatus?
     @Published private(set) var claudeRequestFailed = false
     @Published private(set) var desktopCompletion: DesktopCatReaction?
+    @Published private(set) var sessionNames: SessionNames
 
     private let storage: DataFiles
     private let now: () -> Date
@@ -65,6 +66,7 @@ final class AgentHub: ObservableObject {
         recent.prune(now: now())
         self.recent = recent
         self.snapshots = storage.sessions.load() ?? []
+        self.sessionNames = storage.sessionNames.load() ?? SessionNames()
         self.results = recent.items
     }
 
@@ -106,6 +108,12 @@ final class AgentHub: ObservableObject {
         guard recent.acknowledgeDesktopCompletion(ids) else { return }
         storage.results.save(recent)
         publish()
+    }
+
+    /// Names a session; a blank name brings its terminal or folder name back.
+    func rename(_ id: String, to name: String) {
+        guard sessionNames.set(name, for: id) else { return }
+        storage.sessionNames.save(sessionNames)
     }
 
     func dismissServiceNotice() { serviceNotice = nil }
@@ -256,6 +264,7 @@ final class AgentHub: ObservableObject {
         if book.summary != summary { summary = book.summary }
         if recent.items != results { results = recent.items }
         saveSnapshots(ordered)
+        forgetNamesOfGoneSessions()
         if sessions.isEmpty {
             staleTimer?.invalidate()
             staleTimer = nil
@@ -270,6 +279,13 @@ final class AgentHub: ObservableObject {
             timer.tolerance = 5
             staleTimer = timer
         }
+    }
+
+    /// Waits for recovery, which is what tells which named sessions still live.
+    private func forgetNamesOfGoneSessions() {
+        guard restoreFinished else { return }
+        let known = Set(book.sessions.keys).union(recent.items.map(\.id))
+        if sessionNames.keep(known) { storage.sessionNames.save(sessionNames) }
     }
 
     private func saveSnapshots(_ sessions: [AgentSession]) {

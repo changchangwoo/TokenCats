@@ -161,9 +161,15 @@ final class DesktopCatPanel {
         bubblePanel.setFrameOrigin(origin)
     }
 
-    private func makePanel(size: NSSize) -> NSPanel {
-        let panel = NSPanel(contentRect: NSRect(origin: .zero, size: size),
-                            styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    /// A borderless panel takes no keyboard input unless it says it can; the session list needs it for renaming.
+    private final class TypingPanel: NSPanel {
+        override var canBecomeKey: Bool { true }
+    }
+
+    private func makePanel(size: NSSize, typing: Bool = false) -> NSPanel {
+        let panel = (typing ? TypingPanel.self : NSPanel.self).init(
+            contentRect: NSRect(origin: .zero, size: size),
+            styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = false
@@ -178,16 +184,18 @@ final class DesktopCatPanel {
         DesktopCatUsageModel.shared.refreshTokens()
         DesktopCatUsageModel.shared.refreshLimits()
         let hub = AgentHub.shared
-        let count = DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, now: Date()).count
+        let count = DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, names: hub.sessionNames,
+                                            now: Date()).count
         let hasStatus = hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0
         let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
-        if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height)) }
+        if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height), typing: true) }
         guard let trayPanel, catPanel != nil else { return }
         trayPanel.setContentSize(NSSize(width: 330, height: height))
         trayPanel.hasShadow = true
         shownSessions = []
         trayPanel.contentView = NSHostingView(rootView: DesktopSessionTray(
             onShown: { [weak self] ids in self?.shownSessions.formUnion(ids) },
+            onTyping: { [weak self] in self?.trayPanel?.makeKey() },
             onDismiss: { [weak self] in self?.closeTray() }).localized())
         placeTray()
         trayPanel.orderFrontRegardless()

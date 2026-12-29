@@ -60,7 +60,8 @@ enum DesktopSessionList {
         return sessions.contains { $0.id != id && $0.provider == finished.provider && $0.jumpTarget == target && $0.state == .working }
     }
 
-    static func rows(sessions: [AgentSession], results: [RecentResult], now: Date) -> [DesktopSessionRow] {
+    static func rows(sessions: [AgentSession], results: [RecentResult], names: SessionNames = SessionNames(),
+                     now: Date) -> [DesktopSessionRow] {
         var rows: [DesktopSessionRow] = []
         var endedAt: [String: Date] = [:]
         for session in sessions {
@@ -76,7 +77,8 @@ enum DesktopSessionList {
                 status = acknowledged ? .idle : .done
             case .idle, .unknown: continue
             }
-            rows.append(DesktopSessionRow(id: session.id, title: session.terminalTitle ?? session.folderName,
+            rows.append(DesktopSessionRow(id: session.id,
+                                          title: names[session.id] ?? session.terminalTitle ?? session.folderName,
                                           provider: session.provider, status: status,
                                           jumpTarget: session.jumpTarget, covers: [session.id]))
             endedAt[session.id] = Date(timeIntervalSince1970: session.stateSince)
@@ -88,7 +90,8 @@ enum DesktopSessionList {
             case .error: status = .error
             case .success: status = result.desktopAcknowledged == true ? .idle : .done
             }
-            rows.append(DesktopSessionRow(id: result.id, title: result.title, provider: result.provider,
+            rows.append(DesktopSessionRow(id: result.id, title: names[result.id] ?? result.title,
+                                          provider: result.provider,
                                           status: status,
                                           jumpTarget: result.jumpTarget, covers: [result.id]))
             endedAt[result.id] = result.endedAt

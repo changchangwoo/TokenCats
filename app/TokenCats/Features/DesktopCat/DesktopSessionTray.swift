@@ -12,20 +12,30 @@ struct DesktopSessionTray: View {
     @State private var notice: LocalizedStringResource?
     /// The cat's own settings, shown in place of the status.
     @State private var showingSettings: Bool
+    /// The line whose name is being typed, and what has been typed so far.
+    @State private var renaming: String?
+    @State private var draft = ""
+    @FocusState private var typingName: Bool
     /// The sessions whose lines are on screen, reported whenever the list is shown or changes.
     let onShown: (Set<String>) -> Void
+    /// Called before a name is typed, so the window can take the keyboard.
+    let onTyping: () -> Void
     let onDismiss: () -> Void
 
     init(startInSettings: Bool = false, onShown: @escaping (Set<String>) -> Void = { _ in },
-         onDismiss: @escaping () -> Void) {
+         onTyping: @escaping () -> Void = {}, onDismiss: @escaping () -> Void) {
         _showingSettings = State(initialValue: startInSettings)
         self.onShown = onShown
+        self.onTyping = onTyping
         self.onDismiss = onDismiss
     }
 
+    /// A finished turn, on the session list and in the cat's bubble.
+    static let doneGreen = Color(red: 0.44, green: 0.83, blue: 0.54)
+
     private var theme: RoomTheme { store.theme(id: backgroundID) }
     private var rows: [DesktopSessionRow] {
-        DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, now: Date())
+        DesktopSessionList.rows(sessions: hub.sessions, results: hub.results, names: hub.sessionNames, now: Date())
     }
 
     var body: some View {
@@ -190,7 +200,7 @@ struct DesktopSessionTray: View {
         HStack(spacing: 5) {
             if hub.summary.needsApproval > 0 { statusPill("Needs approval", count: hub.summary.needsApproval, color: .orange) }
             if hub.summary.working > 0 { statusPill("Working", count: hub.summary.working, color: theme.accent.swiftUI) }
-            if hub.summary.unseenDone > 0 { statusPill("Done", count: hub.summary.unseenDone, color: theme.accent.swiftUI) }
+            if hub.summary.unseenDone > 0 { statusPill("Done", count: hub.summary.unseenDone, color: Self.doneGreen) }
             Spacer(minLength: 0)
         }
     }
@@ -205,37 +215,71 @@ struct DesktopSessionTray: View {
         .background(Capsule().fill(theme.surface.swiftUI))
     }
 
-    private func sessionRow(_ row: DesktopSessionRow) -> some View {
-        let color = color(row.status)
-        return Button {
-            if row.status == .done { hub.acknowledgeDesktopCompletion(row.covers) }
-            if row.canJump { jump(to: row.id, target: row.jumpTarget, notice: $notice) }
-        } label: {
-            HStack(spacing: 8) {
-                RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 3, height: 28)
-                providerIcon(row.provider)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(row.title).font(.system(size: 11, weight: .bold, design: .rounded)).lineLimit(1)
-                    Text(row.provider == .claude ? "Claude Code" : "Codex")
-                        .font(.system(size: 9, weight: .medium, design: .rounded))
-                        .foregroundStyle(theme.ink.swiftUI.opacity(0.7))
-                }
-                Spacer(minLength: 3)
-                Text(label(row.status)).font(.system(size: 9, weight: .bold, design: .rounded))
-                    .foregroundStyle(color)
-                // The arrow promises a jump, so it shows only where one can happen.
-                if row.canJump {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(theme.ink.swiftUI.opacity(0.55))
+    @ViewBuilder private func sessionRow(_ row: DesktopSessionRow) -> some View {
+        if renaming == row.id {
+            // Not inside the button: a click in the field would press it.
+            rowContent(row)
+        } else {
+            Button {
+                if row.status == .done { hub.acknowledgeDesktopCompletion(row.covers) }
+                if row.canJump { jump(to: row.id, target: row.jumpTarget, notice: $notice) }
+            } label: {
+                rowContent(row)
+            }
+            .buttonStyle(.plain)
+            .contextMenu {
+                Button("Rename…") { startRenaming(row) }
+                if hub.sessionNames[row.id] != nil {
+                    Button("Use original name") { hub.rename(row.id, to: "") }
                 }
             }
-            .padding(.horizontal, 9).padding(.vertical, 7)
-            .background(RoundedRectangle(cornerRadius: 8).fill(theme.surface.swiftUI))
         }
-        .buttonStyle(.plain)
-        // Not `.disabled`: that would dim a row that is still worth reading.
-        .allowsHitTesting(row.canJump || row.status == .done)
+    }
+
+    private func rowContent(_ row: DesktopSessionRow) -> some View {
+        let color = color(row.status)
+        return HStack(spacing: 8) {
+            RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 3, height: 28)
+            providerIcon(row.provider)
+            VStack(alignment: .leading, spacing: 3) {
+                if renaming == row.id {
+                    TextField("Name", text: $draft)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .focused($typingName)
+                        .onSubmit { finishRenaming(row.id) }
+                        .onExitCommand { renaming = nil }
+                } else {
+                    Text(row.title).font(.system(size: 11, weight: .bold, design: .rounded)).lineLimit(1)
+                }
+                Text(row.provider == .claude ? "Claude Code" : "Codex")
+                    .font(.system(size: 9, weight: .medium, design: .rounded))
+                    .foregroundStyle(theme.ink.swiftUI.opacity(0.7))
+            }
+            Spacer(minLength: 3)
+            Text(label(row.status)).font(.system(size: 9, weight: .bold, design: .rounded))
+                .foregroundStyle(color)
+            // The arrow promises a jump, so it shows only where one can happen.
+            if row.canJump {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(theme.ink.swiftUI.opacity(0.55))
+            }
+        }
+        .padding(.horizontal, 9).padding(.vertical, 7)
+        .background(RoundedRectangle(cornerRadius: 8).fill(theme.surface.swiftUI))
+    }
+
+    private func startRenaming(_ row: DesktopSessionRow) {
+        draft = row.title
+        renaming = row.id
+        onTyping()
+        typingName = true
+    }
+
+    private func finishRenaming(_ id: String) {
+        hub.rename(id, to: draft)
+        renaming = nil
     }
 
     private func providerIcon(_ provider: AgentProvider) -> some View {
@@ -345,7 +389,8 @@ struct DesktopSessionTray: View {
         switch status {
         case .needsApproval: .orange
         case .error: .red
-        case .done, .working: theme.accent.swiftUI
+        case .done: Self.doneGreen
+        case .working: theme.accent.swiftUI
         case .idle: theme.ink.swiftUI.opacity(0.7)
         }
     }
