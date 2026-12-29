@@ -13,6 +13,7 @@ final class CatSprites {
     private let catalog: CatAssetCatalog?
     private var coats: [String: CoatArt] = [:]
     private var frames: [String: CGImage] = [:]
+    private var idleArt: [String: CatIdleArt] = [:]
     private var portraits: [String: CGImage] = [:]
 
     /// Hand-dropped overrides: `~/Library/Application Support/TokenCats/art/`.
@@ -38,6 +39,16 @@ final class CatSprites {
               let portrait = idle.cropping(to: CGRect(x: 8, y: 0, width: 80, height: 80)) else { return nil }
         portraits[coat] = portrait
         return portrait
+    }
+
+    func livingArt(_ coat: String) -> CatIdleArt? {
+        if let cached = idleArt[coat] { return cached }
+        guard CatIdleArt.Layout.forCoat(coat) != nil,
+              let idle = frame(clip: "idle", index: 0, coat: coat),
+              let groom = frame(clip: "groom", index: 8, coat: coat),
+              let art = CatIdleArt(coat: coat, idle: idle, groom: groom) else { return nil }
+        idleArt[coat] = art
+        return art
     }
 
     func frame(_ index: Int, coat: String) -> CGImage? {

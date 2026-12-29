@@ -1,0 +1,34 @@
+import Testing
+@testable import TokenCatsCore
+
+struct CatLifeTests {
+    @Test func gazeLeadsHeadThenRelaxes() {
+        let life = CatLife(id: "black-1")
+        _ = life.step(now: 0, pointer: nil)
+        let p = RoomPoint(x: -54, y: 0)
+        _ = life.step(now: 0.01, pointer: p)
+        let pose = life.step(now: 0.08, pointer: p)
+        #expect(pose.eyes.x < 0 && pose.eyes.leftEar > 0)
+        #expect(Double(-pose.eyes.x) / 3 > -pose.lean / 2.5)
+        for i in 1...48 { _ = life.step(now: Double(i)/10, pointer: p) }
+        let rest = life.step(now: 5, pointer: p)
+        #expect(rest.eyes.x == 0 && abs(rest.lean) < 0.01)
+    }
+
+    @Test func idleCatBlinksTiltsAndWakes() {
+        let life = CatLife(id: "black-1")
+        let poses = (0...800).map { life.step(now: Double($0)/12, pointer: nil) }
+        #expect(poses.contains { $0.eyes.lid == 6 && $0.drop < 1 })
+        #expect(poses.contains { $0.tilt > 8 })
+        #expect(poses.contains { $0.tail > 4 })
+        #expect(poses.contains { $0.drop > 4 && $0.eyes.lid == 6 })
+    }
+}
+
+@Test func crossingIsNotStroking() {
+    var stroke = CatStroke()
+    let pass = (0...80).map { stroke.moved(to: .init(x: $0, y: 0)) }
+    #expect(!pass.contains(true))
+    let returning = stroke.moved(to: .init(x: 60, y: 0))
+    #expect(returning)
+}

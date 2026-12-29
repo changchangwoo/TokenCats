@@ -9,8 +9,8 @@ struct DesktopCatSurface: NSViewRepresentable {
     let onDragTo: (NSPoint) -> Void
     let onDragEnd: () -> Void
     let onHover: (Bool) -> Void
-    /// Pointer travel over the cat with no button down, in points.
-    let onStroke: (CGFloat) -> Void
+    /// Fires while the pointer is stroking the cat.
+    let onStroke: () -> Void
     let menu: () -> NSMenu
 
     func makeNSView(context: Context) -> DesktopCatSurfaceView { DesktopCatSurfaceView() }
@@ -30,12 +30,12 @@ final class DesktopCatSurfaceView: NSView {
     var onDragTo: ((NSPoint) -> Void)?
     var onDragEnd: (() -> Void)?
     var onHover: ((Bool) -> Void)?
-    var onStroke: ((CGFloat) -> Void)?
+    var onStroke: (() -> Void)?
     var makeMenu: (() -> NSMenu)?
     private var downAt: NSPoint?
     private var originAtDown: NSPoint = .zero
     private var dragging = false
-    private var lastMove: NSPoint?
+    private var stroke = CatStroke()
     private var tracking: NSTrackingArea?
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -50,19 +50,17 @@ final class DesktopCatSurfaceView: NSView {
     }
 
     override func mouseEntered(with event: NSEvent) {
-        lastMove = NSEvent.mouseLocation
+        stroke = CatStroke()
         onHover?(true)
     }
 
     override func mouseExited(with event: NSEvent) {
-        lastMove = nil
+        stroke = CatStroke()
         onHover?(false)
     }
 
     override func mouseMoved(with event: NSEvent) {
-        let now = NSEvent.mouseLocation
-        if let lastMove { onStroke?(hypot(now.x - lastMove.x, now.y - lastMove.y)) }
-        lastMove = now
+        if downAt == nil && stroke.moved(to: NSEvent.mouseLocation) { onStroke?() }
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -83,7 +81,7 @@ final class DesktopCatSurfaceView: NSView {
         if dragging { onDragEnd?() } else if downAt != nil { onClick?() }
         downAt = nil
         dragging = false
-        lastMove = NSEvent.mouseLocation
+        stroke = CatStroke()
     }
 
     override func menu(for event: NSEvent) -> NSMenu? { makeMenu?() }

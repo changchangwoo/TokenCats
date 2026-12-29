@@ -90,6 +90,14 @@ final class DesktopCatPanel {
         model.setHidden(covered, for: .fullscreen)
     }
 
+    /// Read a position only while drawing. The interactive window stays the size of the cat.
+    func pointer() -> RoomPoint? {
+        guard let panel = catPanel, panel.isVisible, NSEvent.pressedMouseButtons == 0 else { return nil }
+        let point = NSEvent.mouseLocation
+        let scale = 96 / model.selection.catSize
+        return RoomPoint(x: (point.x - panel.frame.midX) * scale, y: (panel.frame.midY - point.y) * scale)
+    }
+
     private var panelSize: NSSize {
         let side = model.selection.catSize + DesktopCatView.margin
         return NSSize(width: side, height: side)

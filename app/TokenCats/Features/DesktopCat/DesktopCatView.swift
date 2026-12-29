@@ -11,7 +11,9 @@ struct DesktopCatView: View {
     @State private var animation: Task<Void, Never>?
     @State private var idleLife: Task<Void, Never>?
     @State private var petUntil = Date.distantPast
-    @State private var stroked: CGFloat = 0
+    @State private var life: CatLife?
+    @State private var dragging = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var lastHeartAt = Date.distantPast
     @State private var hearts: [UUID] = []
 
@@ -22,9 +24,14 @@ struct DesktopCatView: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             if let cat = model.cat, let art = CatSprites.shared.frame(clip: clip, index: frame, coat: cat.coat) {
-                Image(decorative: art, scale: 1)
-                    .resizable()
-                    .interpolation(.none)
+                Group {
+                    if clip == "idle", model.visibleCatID != nil, !dragging, !reduceMotion,
+                       let sprite = CatSprites.shared.livingArt(cat.coat) {
+                        DesktopIdleSprite(id: cat.id, art: sprite, life: $life)
+                    } else {
+                        Image(decorative: art, scale: 1).resizable().interpolation(.none)
+                    }
+                }
                     .frame(width: side, height: side)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .opacity(model.selection.catOpacity)
@@ -33,10 +40,11 @@ struct DesktopCatView: View {
                 DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            DesktopCatSurface(onClick: onTap, onDragTo: onDragTo, onDragEnd: onDragEnd,
+            DesktopCatSurface(onClick: onTap, onDragTo: { dragging = true; onDragTo($0) },
+                              onDragEnd: { dragging = false; onDragEnd() },
                               onHover: { hovering in
                                   DesktopCatUsageModel.shared.hovering = hovering
-                                  if hovering { DesktopCatUsageModel.shared.refreshTokens() } else { stroked = 0 }
+                                  if hovering { DesktopCatUsageModel.shared.refreshTokens() }
                               },
                               onStroke: stroke, menu: makeMenu)
         }
@@ -117,7 +125,8 @@ struct DesktopCatView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 if animation != nil { restingSince = Date(); continue }
-                if Date().timeIntervalSince(restingSince) >= Self.groomCooldown, model.visibleCatID != nil {
+                if Date().timeIntervalSince(restingSince) >= Self.groomCooldown, model.visibleCatID != nil,
+                   !dragging, reduceMotion || life?.isBusy != true {
                     groom()
                     restingSince = Date()
                 }
@@ -129,10 +138,8 @@ struct DesktopCatView: View {
 
     /// Stroking is pointer travel over the cat. It takes a little travel to start, so crossing the cat on the
     /// way elsewhere does nothing; a heart floats once per `CatHeartInteraction.cooldown`, as in the room.
-    private func stroke(_ distance: CGFloat) {
+    private func stroke() {
         guard let id = model.cat?.id else { return }
-        stroked += distance
-        guard stroked > 40 else { return }
         let now = Date()
         let wasPetting = now < petUntil
         petUntil = now.addingTimeInterval(0.7)
@@ -156,7 +163,6 @@ struct DesktopCatView: View {
                 try? await Task.sleep(for: .milliseconds(200))
             }
             if !Task.isCancelled {
-                stroked = 0
                 rest()
             }
         }
@@ -227,6 +233,34 @@ private struct DesktopCatHeart: View {
         .onAppear {
             withAnimation(.easeOut(duration: 0.9)) { risen = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: onDone)
+        }
+    }
+}
+
+
+private struct DesktopIdleSprite: View {
+    let id: String
+    let art: CatIdleArt
+    @Binding var life: CatLife?
+    @State private var pose = IdlePose()
+    @ObservedObject private var battery = BatteryStatusViewModel.shared
+    @AppStorage(AppSettings.Key.animationQuality) private var quality = AppSettings.Default.animationQuality
+    @AppStorage(AppSettings.Key.batterySaver) private var batterySaver = AppSettings.Default.batterySaver
+
+    var body: some View {
+        let power = AppSettings.power
+        Canvas { graphics, size in
+            graphics.withCGContext { art.draw(pose, in: $0, rect: CGRect(origin: .zero, size: size)) }
+        }
+        .task(id: power) {
+            guard power.smallAnimations, power.quality != .saver else { pose = IdlePose(); life = nil; return }
+            if life == nil { life = CatLife(id: id) }
+            while !Task.isCancelled {
+                let point = DesktopCatPanel.shared.pointer()
+                pose = life?.step(now: ProcessInfo.processInfo.systemUptime, pointer: point) ?? IdlePose()
+                let fps = power.quality.framesPerSecond * (life?.isBusy == true ? 2 : 1)
+                try? await Task.sleep(for: .seconds(1 / fps))
+            }
         }
     }
 }
