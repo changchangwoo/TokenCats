@@ -109,6 +109,12 @@ struct CatLifeTests {
             #expect(closed[50*96+34] == original[50*96+34], "Preserve pale muzzle")
             #expect((closed[50*96+27] >> 16) & 255 > 100, "Cheek stays lighter than forehead")
         case "dragon-li":
+            for lid in 1...6 {
+                let blink = try rendered(IdlePose(eyes: .init(lid: lid)))
+                for (x, y) in [(31, 36), (34, 37), (36, 40), (37, 43), (45, 43), (46, 40), (47, 38), (50, 36)] {
+                    #expect(blink[y*96+x] == original[y*96+x], "Preserve Li Hua markings at \(x),\(y)")
+                }
+            }
             for y in 36...49 {
                 for x in 21...37 {
                     let color = closed[y*96+x]

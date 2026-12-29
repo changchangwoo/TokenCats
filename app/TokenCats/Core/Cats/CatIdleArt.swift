@@ -188,6 +188,19 @@ final class CatIdleArt {
         }
     }
 
+    private static let liHuaEyes: [(left: ClosedRange<Int>, right: ClosedRange<Int>)] = [
+        (25...30, 51...56), (24...33, 49...58), (23...34, 48...59), (22...35, 47...60),
+        (22...35, 47...60), (21...35, 47...60), (21...36, 46...60), (21...36, 46...60),
+        (21...36, 46...60), (21...36, 46...60), (22...36, 46...60), (23...35, 47...59),
+        (24...34, 47...58), (25...34, 48...57)
+    ]
+
+    private static func insideLiHuaEye(x: Int, y: Int) -> Bool {
+        guard liHuaEyes.indices.contains(y - 36) else { return false }
+        let row = liHuaEyes[y - 36]
+        return (x < 40 ? row.left : row.right).contains(x)
+    }
+
     private static func fur(_ coat: String, x: Int, y: Int, source: [UInt32]) -> UInt32 {
         let pixel = source[y*96+x]
         switch coat {
@@ -206,9 +219,13 @@ final class CatIdleArt {
             default: return source[53*96+31]
             }
         case "dragon-li":
-            if y >= 47 && (pixel >> 16) & 255 > 178 { return pixel }
-            if y <= 36 { return source[35*96+27] }
-            if y < 40 { return source[39*96+37] }
+            // The cream brow and cheek stripes wrap tightly around each asymmetric eye.
+            guard insideLiHuaEye(x: x, y: y) else { return pixel }
+            let distance = abs(x - (x < 40 ? 29 : 53))
+            if y <= 37 { return source[35*96+27] }
+            if y <= 39 { return source[39*96+37] }
+            if y >= 48 { return source[51*96+28] }
+            if distance >= 6 { return source[35*96+35] }
             return source[39*96+40]
         case "tabby": return source[39*96+40]
         default: return source[40*96+41]
@@ -238,7 +255,8 @@ final class CatIdleArt {
                             let top = rect.minY + (arch - rect.minY) * progress + 12*u*u*(1-progress)
                             let bottom = rect.maxY + (arch - rect.maxY) * progress - 10*u*u*(1-progress)
                             // Li Hua's outer stripes belong to the face, not the moving lid.
-                            if let ink = lidInk, abs(u) < 0.415, (0..<2).contains(y - Int(top.rounded())) {
+                            if let ink = lidInk, abs(u) < 0.415, (0..<2).contains(y - Int(top.rounded())),
+                               Self.insideLiHuaEye(x: x, y: y) {
                                 data[k] = ink
                                 continue
                             }
