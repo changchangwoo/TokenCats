@@ -62,6 +62,15 @@ Right-click a cat and choose **Take to desktop**. It sits beside your work and k
 </tr>
 </table>
 
+<p align="center">
+  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="A black cat follows the pointer, tilts its head, blinks slowly and raises a paw when petted"></a>
+</p>
+
+<p align="center">
+  Move the pointer near your cat and pause. As your bond grows, it may lean closer and give you a slow blink.<br>
+  <a href="docs/readme/black-interactions.mp4">Watch the 9-second demo · MP4</a>
+</p>
+
 <details>
 <summary>Which terminals can it jump to?</summary>
 

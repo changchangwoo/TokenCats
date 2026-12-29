@@ -62,6 +62,15 @@
 </tr>
 </table>
 
+<p align="center">
+  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="黑猫跟着光标歪头、缓缓眨眼。长按抚摸时，它会抬起前爪，头顶冒出爱心。"></a>
+</p>
+
+<p align="center">
+  把光标停在猫咪脸旁。亲密度提高后，它会歪着头，慢慢眨眼向你打招呼。<br>
+  <a href="docs/readme/black-interactions.mp4">观看 9 秒演示 · MP4</a>
+</p>
+
 <details>
 <summary>哪些终端支持跳转？</summary>
 
