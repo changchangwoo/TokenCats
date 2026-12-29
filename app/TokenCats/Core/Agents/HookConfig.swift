@@ -83,10 +83,14 @@ struct HookIntegration {
     let file: JSONSettingsFile
     let scriptURL: URL
     var pythonIsUsable: () -> Bool = StatusLineIntegration.commandLineToolsInstalled
+    /// The installed Claude Code release. Read from the user's home for the real settings file; an integration
+    /// pointed at another file knows none until it is told.
+    var claudeVersion: () -> AgentVersion?
 
     init(_ agent: AgentIntegration, hooksFile: URL? = nil, scriptURL: URL = AppPaths.hookScriptURL) {
         self.agent = agent
         self.file = JSONSettingsFile(url: hooksFile ?? agent.hooksFile)
+        self.claudeVersion = hooksFile == nil ? { ClaudeCodeVersion.live.current() } : { nil }
         self.scriptURL = scriptURL
     }
 
@@ -102,6 +106,10 @@ struct HookIntegration {
             + "else cat >/dev/null 2>&1; fi; exit 0"
     }
 
+    var registrations: [HookConfigMerger.Registration] {
+        agent.hookEvents(claudeVersion: agent == .claudeCode ? claudeVersion() : nil)
+    }
+
     func isInstalled() -> Bool {
         guard let data = file.read() else { return false }
         let text = String(decoding: data, as: UTF8.self)
@@ -115,7 +123,7 @@ struct HookIntegration {
         guard pythonIsUsable() else { throw Failure.pythonUnavailable }
         let merged: Data
         do {
-            merged = try HookConfigMerger.install(into: file.read(), command: command, registrations: agent.hookEvents)
+            merged = try HookConfigMerger.install(into: file.read(), command: command, registrations: registrations)
         } catch {
             throw Failure.invalidConfig
         }
@@ -135,19 +143,22 @@ struct HookIntegration {
     }
 
     /// Refreshes our existing registrations as well as older commands, so new events reach connected agents.
-    /// Leaves agents the user never connected untouched.
+    /// A rewrite starts from a file without our entries, so none is left running an older command. Leaves agents
+    /// the user never connected untouched.
     @discardableResult
     func upgradeCommandIfNeeded() -> Bool {
+        let registrations = registrations
         guard let data = file.read(), isInstalled(),
               let root = try? JSONSettingsFile.object(from: data),
               (HookConfigMerger.commands(in: root).contains(where: { $0 != command })
-               || agent.hookEvents.contains { registration in
+               || registrations.contains { registration in
                    let groups = (root["hooks"] as? [String: Any])?[registration.event] as? [[String: Any]] ?? []
                    return !groups.contains { group in
                        (group["hooks"] as? [[String: Any]] ?? []).contains { ($0["command"] as? String) == command }
                    }
                }),
-              let merged = try? HookConfigMerger.install(into: data, command: command, registrations: agent.hookEvents)
+              let cleared = try? HookConfigMerger.uninstall(from: data),
+              let merged = try? HookConfigMerger.install(into: cleared, command: command, registrations: registrations)
         else { return false }
         return (try? file.write(merged)) != nil
     }

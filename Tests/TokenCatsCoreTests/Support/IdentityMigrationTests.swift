@@ -55,7 +55,7 @@ struct IdentityMigrationTests {
         let config = home.appendingPathComponent("settings.json")
         let old = "/usr/bin/python3 -I '/Users/me/Library/Application Support/NotchCompanion/notch-companion-hook.py' claude"
         try HookConfigMerger.install(into: Data(#"{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"warp.sh"}]}]}}"#.utf8),
-                                     command: old, registrations: AgentIntegration.claudeCode.hookEvents).write(to: config)
+                                     command: old, registrations: AgentIntegration.claudeCode.hookEvents(claudeVersion: nil)).write(to: config)
         let sut = HookIntegration(.claudeCode, hooksFile: config, scriptURL: destination.appendingPathComponent("tokencats-hook.py"))
         #expect(sut.isInstalled())
         #expect(sut.upgradeCommandIfNeeded())

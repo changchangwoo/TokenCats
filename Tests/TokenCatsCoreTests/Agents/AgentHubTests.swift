@@ -45,6 +45,19 @@ struct AgentHubTests {
         _ = source.send(envelope("PostToolUse", tool: "Bash", ts: 2))
         try await waitUntil { hub.sessions.first?.state == .working }
     }
+
+    @Test func anInterruptLeavesNoResultAndNoCompletion() async throws {
+        let source = FakeEventSource()
+        let hub = AgentHub(source: source, locator: AgentLocator(inspector: FakeInspector([:])), titles: FakeTitles([:]), storage: .inDirectory(try makeTempDirectory()))
+        hub.start()
+        _ = source.send(envelope("UserPromptSubmit", ts: 1))
+        try await waitUntil { hub.sessions.first?.state == .working }
+        _ = source.send(envelope("Interrupt", ts: 2))
+        try await waitUntil { hub.sessions.first?.state == .idle }
+        #expect(hub.results.isEmpty)
+        #expect(hub.desktopCompletion == nil)
+        #expect(hub.summary == SessionSummary())
+    }
 }
 
 struct SocketIntegrationTests {
