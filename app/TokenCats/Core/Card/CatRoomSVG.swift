@@ -14,13 +14,17 @@ struct CatRoomSVGCat: Equatable, Sendable {
     }
 }
 
-/// PNG bytes for one coat: the sitting pose and the grooming and walking clips in playback order.
-/// Without walk frames the cat sits where it starts.
+/// The card keeps cats seated during walks, so only sitting and grooming need PNGs.
 struct CatCoatFrames: Equatable, Sendable {
     let idle: Data
     let groom: [Data]
-    let walkRight: [Data]
-    let walkLeft: [Data]
+    var sitting: Sitting? = nil
+
+    struct Sitting: Equatable, Sendable {
+        let body, tail, head, halfBlink, closed: Data
+        let center, pivot, root: Int
+        let swing: Double
+    }
 }
 
 /// One moment of one cat in the replayed notch room.
@@ -82,9 +86,18 @@ enum CatRoomSVG {
                               art: RoomArtPNGs? = nil, showsCalendar: Bool = true,
                               props: [RoomProp] = [], propArt: [String: Data] = [:],
                               showsLevels: Bool = false) throws -> String {
-        let svg = render(calendar: calendar, cats: cats, frames: frames, year: year, showsNumbers: showsNumbers,
-                         owner: owner, updated: updated, theme: theme, art: art, showsCalendar: showsCalendar,
-                         props: props, propArt: propArt, showsLevels: showsLevels)
+        func card(_ artFrames: [String: CatCoatFrames]) -> String {
+            render(calendar: calendar, cats: cats, frames: artFrames, year: year, showsNumbers: showsNumbers,
+                   owner: owner, updated: updated, theme: theme, art: art, showsCalendar: showsCalendar,
+                   props: props, propArt: propArt, showsLevels: showsLevels)
+        }
+        var svg = card(frames)
+        if svg.utf8.count > maxBytes && frames.values.contains(where: { $0.sitting != nil }) {
+            // Prefer the original grooming-only card to failing a previously valid upload.
+            var compact = frames
+            for coat in frames.keys { compact[coat]?.sitting = nil }
+            svg = card(compact)
+        }
         let bytes = svg.utf8.count
         if bytes > maxBytes { throw TooLarge(bytes: bytes) }
         return svg
@@ -118,7 +131,15 @@ enum CatRoomSVG {
         if year != nil { out += pawSymbol + tilePawSymbol(theme: theme) }
         for coat in coats {
             guard let coatFrames = frames[coat] else { continue }
-            for (kind, list) in [("i", [coatFrames.idle]), ("g", coatFrames.groom)] {
+            var clips = [("g", coatFrames.groom)]
+            if let pose = coatFrames.sitting {
+                clips.append(("body", [pose.body]))
+                clips.append(("tail", [pose.tail]))
+                clips.append(("face", [pose.head, pose.halfBlink, pose.closed]))
+            } else {
+                clips.append(("i", [coatFrames.idle]))
+            }
+            for (kind, list) in clips {
                 for (index, png) in list.enumerated() {
                     out += #"<image id="\#(safeId(coat))-\#(kind)\#(index)" width="\#(catSize)" height="\#(catSize)" "#
                         + #"href="data:image/png;base64,\#(png.base64EncodedString())"/>"#
@@ -149,9 +170,9 @@ enum CatRoomSVG {
             out += #"<image class="prop" x="\#(number(rect.x))" y="\#(number(rect.y))" width="\#(number(rect.width))" "#
                 + #"height="\#(number(rect.height))" href="data:image/png;base64,\#(png.base64EncodedString())"/>"#
         }
-        for track in simulate(drawn) {
+        for (index, track) in simulate(drawn).enumerated() {
             if let coatFrames = frames[track.coat] {
-                out += catElement(track, frames: coatFrames, theme: theme, showsLevel: showsLevels)
+                out += catElement(track, index: index, frames: coatFrames, theme: theme, showsLevel: showsLevels)
             }
         }
         if let year {
@@ -310,7 +331,7 @@ enum CatRoomSVG {
 
     /// One cat sitting at its starting place, with a `<use>` per frame it shows: sitting, and grooming
     /// whenever the notch room grooms. Walking moments show sitting.
-    private static func catElement(_ track: CatTrack, frames: CatCoatFrames, theme: RoomTheme,
+    private static func catElement(_ track: CatTrack, index: Int, frames: CatCoatFrames, theme: RoomTheme,
                                    showsLevel: Bool) -> String {
         let id = safeId(track.coat)
         let timing = #"dur="\#(Int(simulationSeconds))s" repeatCount="indefinite""#
@@ -324,11 +345,42 @@ enum CatRoomSVG {
         for key in Set(shown).sorted(by: { ($0 == "i0" ? "" : $0) < ($1 == "i0" ? "" : $1) }) {
             let during = runs(shown) { $0 == key }
             let always = during.count == 1 && during[0] == (0, simulationSeconds)
-            out += ##"<use href="#\##(id)-\##(key)" opacity="\##(shown[0] == key ? 1 : 0)">"##
-                + (always ? "" : opacity(during: during, timing: timing)) + "</use>"
+            let visibility = #" opacity="\#(shown[0] == key ? 1 : 0)">"#
+                + (always ? "" : opacity(during: during, timing: timing))
+            if key == "i0", let pose = frames.sitting {
+                out += "<g" + visibility + sittingCat(id: id, pose: pose, index: index) + "</g>"
+            } else {
+                out += ##"<use href="#\##(id)-\##(key)""## + visibility + "</use>"
+            }
         }
         if showsLevel { out += levelTag(track.level, theme: theme) }
         return out + "</g></svg>"
+    }
+
+    /// Self-contained image animation. Only the head rotates and the tail swings around its root.
+    private static func sittingCat(id: String, pose: CatCoatFrames.Sitting, index: Int) -> String {
+        let swing = atan(6 * pose.swing) * 180 / Double.pi
+        let angles = [0, -swing, -0.92 * swing, swing * 0.27, 0, 0].map { number($0) }.joined(separator: ";")
+        var out = #"<g transform="translate(0 \#(pose.root))"><g>"#
+        out += #"<animateTransform attributeName="transform" type="skewX" values="\#(angles)" "#
+            + #"keyTimes="0;0.044;0.06;0.113;0.16;1" begin="\#(index * 2)s" dur="10s" repeatCount="indefinite"/>"#
+        out += ##"<use href="#\##(id)-tail0" y="-\##(pose.root)"/></g></g><use href="#\##(id)-body0"/>"##
+
+        let direction = index.isMultiple(of: 2) ? 1 : -1
+        let turns = [0, 8, 7, 0, -6, -6, 0, 0].map {
+            "\($0 * direction) \(pose.center) \(pose.pivot)"
+        }.joined(separator: ";")
+        out += #"<g><animateTransform attributeName="transform" type="rotate" values="\#(turns)" "#
+            + #"keyTimes="0;0.02;0.065;0.08;0.1;0.135;0.16;1" begin="\#(index * 5)s" dur="23s" repeatCount="indefinite"/>"#
+
+        // With animation disabled only the open face is visible.
+        let blink = ["1;0;0;0;1", "0;1;0;1;0", "0;0;1;0;0"]
+        for (frame, values) in blink.enumerated() {
+            out += ##"<use href="#\##(id)-face\##(frame)" opacity="\##(frame == 0 ? 1 : 0)">"##
+                + #"<animate attributeName="opacity" values="\#(values)" keyTimes="0;0.16;0.175;0.205;0.22" "#
+                + #"calcMode="discrete" begin="\#(index)s" dur="\#(5 + index)s" repeatCount="indefinite"/></use>"#
+        }
+        return out + "</g>"
     }
 
     /// Art pixels of plaque around the letters, sideways and up/down.

@@ -9,6 +9,8 @@ enum RoomPainter {
         let rect = CGRect(x: cat.x - 48, y: baseline - 94, width: 96, height: 96)
         if let petFrame = cat.petFrame, let image = sprites.frame(clip: "pet", index: petFrame, coat: cat.coat) {
             graphics.draw(Image(decorative: image, scale: 1).interpolation(.none), in: rect)
+        } else if let pose = cat.idlePose, let art = sprites.livingArt(cat.coat) {
+            graphics.withCGContext { art.draw(pose, in: $0, rect: rect) }
         } else if let image = sprites.frame(clip: cat.clip.rawValue, index: cat.clipIndex, coat: cat.coat) {
             graphics.draw(Image(decorative: image, scale: 1).interpolation(.none), in: rect)
         }

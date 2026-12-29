@@ -169,45 +169,60 @@ final class TokenUsageReader {
     }
 
     private func read(_ url: URL, size: UInt64, provider: TokenProvider) {
-        var state = files[url.path] ?? FileState()
-        if size < state.offset { state = FileState() }  // truncated or replaced
-        guard size > state.offset, let handle = try? FileHandle(forReadingFrom: url) else {
-            files[url.path] = state
-            return
+        let path = url.path
+        if let offset = files[path]?.offset {
+            if size == offset { return }
+            if size < offset { files[path] = nil }
         }
-        defer { try? handle.close() }
-        try? handle.seek(toOffset: state.offset)
-        guard let data = try? handle.readToEnd(),
-              let lastNewline = data.lastIndex(of: UInt8(ascii: "\n"))
-        else {
-            files[url.path] = state
-            return
-        }
-        // Only complete lines; a line still being written is read on the next refresh.
-        let complete = data[data.startIndex...lastNewline]
-        let marker = provider == .claude ? Data("\"usage\"".utf8) : Data("\"token_count\"".utf8)
-        var lineStart = complete.startIndex
-        while lineStart < complete.endIndex {
-            let lineEnd = complete[lineStart...].firstIndex(of: UInt8(ascii: "\n")) ?? complete.endIndex
-            let line = complete[lineStart..<lineEnd]
-            if provider == .codex, line.range(of: Data("\"turn_context\"".utf8)) != nil,
-               let object = try? JSONSerialization.jsonObject(with: Data(line)) as? [String: Any],
+        // Take ownership so appending to a long session doesn't copy all its previous entries.
+        var state = files.removeValue(forKey: path) ?? FileState()
+        let marker = Data((provider == .claude ? #""usage""# : #""token_count""#).utf8)
+        let context = Data(#""turn_context""#.utf8)
+        Self.forEachLine(in: url, offset: state.offset) { line in
+            defer { state.offset += UInt64(line.count + 1) }
+            if provider == .codex, line.range(of: context) != nil,
+               let object = try? JSONSerialization.jsonObject(with: line) as? [String: Any],
                object["type"] as? String == "turn_context",
                let payload = object["payload"] as? [String: Any], let model = payload["model"] as? String {
                 state.model = model
             }
-            if line.range(of: marker) != nil {
-                let lineOffset = state.offset + UInt64(lineStart - complete.startIndex)
-                let entry = provider == .claude
-                    ? TokenLogParser.claudeEntry(line: Data(line), fallbackKey: url.path)
-                    : TokenLogParser.codexEntry(line: Data(line), key: "\(url.path)#\(lineOffset)",
-                                                model: state.model)
-                if let entry { state.entries.append(entry) }
-            }
-            lineStart = lineEnd + 1
+            guard line.range(of: marker) != nil else { return }
+            let entry = provider == .claude
+                ? TokenLogParser.claudeEntry(line: line, fallbackKey: path)
+                : TokenLogParser.codexEntry(line: line, key: "\(path)#\(state.offset)", model: state.model)
+            if let entry { state.entries.append(entry) }
         }
-        state.offset += UInt64(complete.count)
-        files[url.path] = state
+        files[path] = state
+    }
+
+    /// Only complete lines advance the caller's offset. Keep at most a chunk and one unfinished line.
+    static func forEachLine(in url: URL, offset: UInt64 = 0, chunkSize: Int = 4 << 20, _ body: (Data) -> Void) {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return }
+        defer { try? handle.close() }
+        do { try handle.seek(toOffset: offset) } catch { return }
+        var carry = Data()
+        var reading = true
+        while reading {
+            // The read itself creates autoreleased data. Drain it together with the parsed objects.
+            autoreleasepool {
+                guard let chunk = try? handle.read(upToCount: max(1, chunkSize)), !chunk.isEmpty else {
+                    reading = false
+                    return
+                }
+                var start = chunk.startIndex
+                while let end = chunk[start...].firstIndex(of: 0x0A) {
+                    if carry.isEmpty {
+                        body(chunk[start..<end])
+                    } else {
+                        carry.append(chunk[start..<end])
+                        body(carry)
+                        carry = Data()
+                    }
+                    start = end + 1
+                }
+                carry.append(chunk[start...])
+            }
+        }
     }
 
     /// Recursive: Claude subagent logs live at `<session>/subagents/agent-*.jsonl`.

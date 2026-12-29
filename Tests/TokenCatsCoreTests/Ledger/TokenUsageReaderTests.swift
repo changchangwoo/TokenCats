@@ -171,3 +171,21 @@ struct TokenUsageReaderTests {
         }
     }
 }
+
+@Test func streamingKeepsByteOffsetsAndModelAcrossLargeAndPartialLines() throws {
+    let f = try Fixture()
+    let path = "codex/rollout.jsonl"
+    let prefix = String(repeating: " ", count: (4 << 20) - 4)
+    let context = prefix + #"{"type":"turn_context","payload":{"model":"테스트"}}"#
+    let line = codexLine(input: 90, cached: 30, output: 5)
+    try f.write(path, [context, line, String(line.prefix(10))], newline: false)
+    let first = try #require(f.read().first)
+    #expect(first.key.hasSuffix("#\(context.utf8.count + 1)"))
+    #expect(first.billing.first?.model == "테스트")
+    try f.append(path, String(line.dropFirst(10)) + "\n")
+    let entries = f.read()
+    #expect(entries.count == 2)
+    #expect(entries.contains { $0.key.hasSuffix("#\(context.utf8.count + line.utf8.count + 2)") })
+    #expect(entries.allSatisfy { $0.processed == 65 && $0.billing.first?.model == "테스트" })
+    #expect(f.read() == entries)
+}

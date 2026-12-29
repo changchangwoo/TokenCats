@@ -18,9 +18,11 @@ struct CatRoomView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            TimelineView(.animation(minimumInterval: 1.0 / AppSettings.power.quality.framesPerSecond)) { context in
+            let power = AppSettings.power
+            TimelineView(.animation(minimumInterval: 1.0 / power.quality.framesPerSecond)) { context in
                 let baseline = geometry.size.height - 18
-                let cats = stage.tick(at: context.date, width: geometry.size.width)
+                let cats = stage.tick(at: context.date, width: geometry.size.width, baseline: baseline,
+                                      animate: !reduceMotion && power.smallAnimations && power.quality != .saver)
                 let hovered = stage.hoverPoint.flatMap { stage.catID(at: $0, baseline: baseline) }
                 ZStack {
                     Canvas { graphics, size in

@@ -17,20 +17,27 @@ struct CatRoomMotionTests {
         var starts: [Double] = []
         var directions: [CatClip] = []
         var wasWalking = false
-        for tick in 1...1_200 {
+        var grooms = 0
+        for tick in 1...2_400 {
+            let previous = cat.clip
             cat.step(dt: 0.1, width: 600)
+            if cat.clip == .groom && previous != .groom { grooms += 1 }
             let walking = cat.clip == .walkRight || cat.clip == .walkLeft
             if walking && !wasWalking {
+                #expect(grooms == 1)
+                grooms = 0
                 starts.append(Double(tick) * 0.1)
                 directions.append(cat.clip)
             }
             wasWalking = walking
         }
-        #expect(starts.count >= 6)
+        #expect((7...9).contains(starts.count))
+        #expect(starts.first.map { (30...30.3).contains($0) } == true)
         let intervals = zip(starts, starts.dropFirst()).map { pair in
             Int(((pair.1 - pair.0) * 10).rounded())
         }
         #expect(Set(intervals).count >= 3)
+        #expect(intervals.allSatisfy { (220...346).contains($0) })
         #expect(zip(directions, directions.dropFirst()).contains { pair in pair.0 == pair.1 })
         #expect(directions.contains(.walkRight) && directions.contains(.walkLeft))
     }

@@ -9,8 +9,7 @@ struct DesktopCatSurface: NSViewRepresentable {
     let onDragTo: (NSPoint) -> Void
     let onDragEnd: () -> Void
     let onHover: (Bool) -> Void
-    /// Pointer travel over the cat with no button down, in points.
-    let onStroke: (CGFloat) -> Void
+    let onLongPress: () -> Void
     let menu: () -> NSMenu
 
     func makeNSView(context: Context) -> DesktopCatSurfaceView { DesktopCatSurfaceView() }
@@ -20,7 +19,7 @@ struct DesktopCatSurface: NSViewRepresentable {
         view.onDragTo = onDragTo
         view.onDragEnd = onDragEnd
         view.onHover = onHover
-        view.onStroke = onStroke
+        view.onLongPress = onLongPress
         view.makeMenu = menu
     }
 }
@@ -30,12 +29,12 @@ final class DesktopCatSurfaceView: NSView {
     var onDragTo: ((NSPoint) -> Void)?
     var onDragEnd: (() -> Void)?
     var onHover: ((Bool) -> Void)?
-    var onStroke: ((CGFloat) -> Void)?
+    var onLongPress: (() -> Void)?
     var makeMenu: (() -> NSMenu)?
-    private var downAt: NSPoint?
+    private var downAt: NSPoint = .zero
     private var originAtDown: NSPoint = .zero
-    private var dragging = false
-    private var lastMove: NSPoint?
+    private var press = DesktopCatPress()
+    private var pendingHold: Task<Void, Never>?
     private var tracking: NSTrackingArea?
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -43,47 +42,58 @@ final class DesktopCatSurfaceView: NSView {
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         if let tracking { removeTrackingArea(tracking) }
-        let area = NSTrackingArea(rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .mouseMoved, .inVisibleRect],
+        let area = NSTrackingArea(rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .inVisibleRect],
                                   owner: self)
         addTrackingArea(area)
         tracking = area
     }
 
     override func mouseEntered(with event: NSEvent) {
-        lastMove = NSEvent.mouseLocation
         onHover?(true)
     }
 
     override func mouseExited(with event: NSEvent) {
-        lastMove = nil
         onHover?(false)
     }
 
-    override func mouseMoved(with event: NSEvent) {
-        let now = NSEvent.mouseLocation
-        if let lastMove { onStroke?(hypot(now.x - lastMove.x, now.y - lastMove.y)) }
-        lastMove = now
-    }
-
     override func mouseDown(with event: NSEvent) {
+        pendingHold?.cancel()
+        if event.modifierFlags.contains(.control), let menu = makeMenu?() {
+            NSMenu.popUpContextMenu(menu, with: event, for: self)
+            return
+        }
         downAt = NSEvent.mouseLocation
         originAtDown = window?.frame.origin ?? .zero
-        dragging = false
+        press.begin(at: event.timestamp)
+        pendingHold = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(DesktopCatPress.holdTime))
+            guard !Task.isCancelled, let self, window?.isVisible == true,
+                  NSEvent.pressedMouseButtons & 1 != 0, press.hold() else { return }
+            onLongPress?()
+        }
     }
 
     override func mouseDragged(with event: NSEvent) {
-        guard let downAt else { return }
         let now = NSEvent.mouseLocation
-        if !dragging, hypot(now.x - downAt.x, now.y - downAt.y) < 4 { return }
-        dragging = true
+        guard press.drag(distance: hypot(now.x - downAt.x, now.y - downAt.y)) else { return }
+        pendingHold?.cancel()
         onDragTo?(NSPoint(x: originAtDown.x + now.x - downAt.x, y: originAtDown.y + now.y - downAt.y))
     }
 
     override func mouseUp(with event: NSEvent) {
-        if dragging { onDragEnd?() } else if downAt != nil { onClick?() }
-        downAt = nil
-        dragging = false
-        lastMove = NSEvent.mouseLocation
+        pendingHold?.cancel()
+        switch press.release(at: event.timestamp, clickCount: event.clickCount) {
+        case .openTray: onClick?()
+        case .pet: onLongPress?()
+        case .endDrag: onDragEnd?()
+        case .none: break
+        }
+    }
+
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        pendingHold?.cancel()
+        press = DesktopCatPress()
+        super.viewWillMove(toWindow: newWindow)
     }
 
     override func menu(for event: NSEvent) -> NSMenu? { makeMenu?() }

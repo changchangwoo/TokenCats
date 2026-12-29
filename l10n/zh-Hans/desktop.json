@@ -24,7 +24,7 @@
   "%@ hit an error": "%@出错了",
   "%@ is done": "%@完成啦！",
   "Desktop cat": "桌面猫",
-  "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click it for sessions and usage; right-click it for size and more.": "房间里的一只猫会坐在你的桌面上，在 Claude Code 或 Codex 完成任务、失败或需要你确认时提醒你。点击它查看会话与用量，右键点击可调整大小等。",
+  "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click for sessions and usage, press and hold to pet, or right-click for size and more.": "房间里的一只猫会坐在你的桌面上，在 Claude Code 或 Codex 完成任务、失败或需要你确认时提醒你。单击查看会话与用量，长按抚摸，右键点击可调整大小等。",
   "None": "无",
   "Cat settings": "猫咪设置",
   "Cat": "猫咪",

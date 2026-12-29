@@ -55,12 +55,21 @@
 
 - 💬 智能体完成任务、失败或在等你确认时，它会告诉你。
 - 🚨 额度用量超过 70% 和 90% 时，它会用气泡提醒你。
-- 👆 点一下猫咪，查看今天的会话；再点一下会话，就能跳转到对应的终端。
+- 👆 单击猫咪查看今天的会话，点击会话即可跳转到对应的终端。长按猫咪可抚摸它。
 - 🖐️ 拖动可以换位置，右键点击可以调整大小，或把它送回刘海。
 
 </td>
 </tr>
 </table>
+
+<p align="center">
+  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="黑猫跟着光标歪头、缓缓眨眼。长按抚摸时，它会抬起前爪，头顶冒出爱心。"></a>
+</p>
+
+<p align="center">
+  把光标停在猫咪脸旁。亲密度提高后，它会歪着头，慢慢眨眼向你打招呼。<br>
+  <a href="docs/readme/black-interactions.mp4">观看 9 秒演示 · MP4</a>
+</p>
 
 <details>
 <summary>哪些终端支持跳转？</summary>

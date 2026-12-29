@@ -55,12 +55,21 @@
 
 - 💬 에이전트가 일을 마치거나, 실패하거나, 나를 기다리면 알려 줘요.
 - 🚨 사용 한도가 70%, 90%를 넘으면 말풍선으로 귀띔해 줘요.
-- 👆 고양이를 누르면 오늘의 세션이 보이고, 세션을 누르면 그 터미널로 데려다줘요.
+- 👆 고양이를 클릭하면 오늘의 세션이 보여요. 세션을 누르면 해당 터미널로 이동하고, 고양이를 길게 누르면 쓰다듬을 수 있어요.
 - 🖐️ 끌어서 자리를 옮기고, 우클릭으로 크기를 바꾸거나 노치로 돌려보낼 수 있어요.
 
 </td>
 </tr>
 </table>
+
+<p align="center">
+  <a href="docs/readme/black-interactions.mp4"><img src="docs/readme/black-interactions.gif" width="600" alt="커서를 따라 고개를 기울이고 천천히 눈을 감는 검정 고양이. 길게 누르면 앞발을 들고 하트를 띄워요."></a>
+</p>
+
+<p align="center">
+  고양이 얼굴 옆에 커서를 잠시 멈춰 보세요. 친해지면 고개를 기울이고 천천히 눈인사를 건네요.<br>
+  <a href="docs/readme/black-interactions.mp4">9초 시연 영상 보기 · MP4</a>
+</p>
 
 <details>
 <summary>어떤 터미널로 이동할 수 있나요?</summary>

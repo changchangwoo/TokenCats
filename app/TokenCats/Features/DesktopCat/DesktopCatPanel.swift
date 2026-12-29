@@ -7,6 +7,8 @@ final class DesktopCatPanel {
     static let shared = DesktopCatPanel()
     private let model = DesktopCatModel.shared
     private var catPanel: NSPanel?
+
+    func ownsCatWindow(_ window: NSWindow) -> Bool { window === catPanel }
     private var trayPanel: NSPanel?
     private var bubblePanel: NSPanel?
     private var outsideClickMonitors: [Any] = []
@@ -15,13 +17,14 @@ final class DesktopCatPanel {
     private var subscriptions: Set<AnyCancellable> = []
 
     private init() {
-        model.$selection.map(\.catID).removeDuplicates().sink { [weak self] _ in
+        // start() installs the initial view. Only rebuild it for subsequent changes.
+        model.$selection.map(\.catID).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
         }.store(in: &subscriptions)
         model.$selection.map(\.catSize).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.resize() }
         }.store(in: &subscriptions)
-        model.$temporarilyHidden.sink { [weak self] _ in
+        model.$temporarilyHidden.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
         }.store(in: &subscriptions)
         FullscreenDetector.shared.$fullscreenStatus.sink { [weak self] status in
@@ -59,6 +62,7 @@ final class DesktopCatPanel {
     private func sync() {
         guard model.visibleCatID != nil else {
             fade(catPanel, to: 0)
+            catPanel?.contentView = nil
             closeTray()
             fade(bubblePanel, to: 0)
             DesktopCatUsageModel.shared.setActive(false)
@@ -88,6 +92,14 @@ final class DesktopCatPanel {
         let screen = spot.flatMap { point in NSScreen.screens.first { $0.frame.contains(point) } } ?? NSScreen.main
         let covered = screen?.displayUUID.flatMap { status[$0] } ?? false
         model.setHidden(covered, for: .fullscreen)
+    }
+
+    /// Read a position only while drawing. The interactive window stays the size of the cat.
+    func pointer() -> RoomPoint? {
+        guard let panel = catPanel, panel.isVisible, NSEvent.pressedMouseButtons == 0 else { return nil }
+        let point = NSEvent.mouseLocation
+        let scale = 96 / model.selection.catSize
+        return RoomPoint(x: (point.x - panel.frame.midX) * scale, y: (panel.frame.midY - point.y) * scale)
     }
 
     private var panelSize: NSSize {
@@ -170,7 +182,7 @@ final class DesktopCatPanel {
         let hasStatus = hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0
         let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
         if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height)) }
-        guard let trayPanel, let catPanel else { return }
+        guard let trayPanel, catPanel != nil else { return }
         trayPanel.setContentSize(NSSize(width: 330, height: height))
         trayPanel.hasShadow = true
         shownSessions = []
