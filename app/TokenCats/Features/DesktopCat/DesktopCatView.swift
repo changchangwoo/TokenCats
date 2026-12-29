@@ -115,7 +115,8 @@ struct DesktopCatView: View {
 
     /// States are said in the text bubble above the cat, with the session's name; nothing is drawn on the cat.
     private func say(_ news: DesktopCatNews, about id: String) {
-        let title = hub.sessions.first { $0.id == id }.map { $0.terminalTitle ?? $0.folderName }
+        let title = hub.sessionNames[id]
+            ?? hub.sessions.first { $0.id == id }.map { $0.terminalTitle ?? $0.folderName }
             ?? hub.results.first { $0.id == id }?.title
         if let title { DesktopCatUsageModel.shared.announce(news, title: title) }
     }

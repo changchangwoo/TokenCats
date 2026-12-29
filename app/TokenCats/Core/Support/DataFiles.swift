@@ -38,6 +38,8 @@ struct DataFiles {
     var results: JSONFile<RecentResults> { file("results.json") }
     /// Sessions from the previous run, for launch-time recovery.
     var sessions: JSONFile<[SessionSnapshot]> { file("sessions.json") }
+    /// Names the user gave agent sessions.
+    var sessionNames: JSONFile<SessionNames> { file("session-names.json") }
 
     static func inDirectory(_ url: URL) -> DataFiles { DataFiles(directory: url) }
 

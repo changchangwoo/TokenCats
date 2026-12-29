@@ -209,7 +209,7 @@ struct HookCommandSafetyTests {
         let script = dir.appendingPathComponent("support/tokencats-hook.py")
         let old = "/usr/bin/python3 -I '\(script.path)' claude"
         try HookConfigMerger.install(into: Data(#"{"model":"opus"}"#.utf8), command: old,
-                                     registrations: AgentIntegration.claudeCode.hookEvents).write(to: config)
+                                     registrations: AgentIntegration.claudeCode.hookEvents(claudeVersion: nil)).write(to: config)
         let sut = HookIntegration(.claudeCode, hooksFile: config, scriptURL: script)
         #expect(sut.upgradeCommandIfNeeded())
         let root = try json(Data(contentsOf: config))
@@ -231,7 +231,7 @@ struct HookCommandSafetyTests {
         let config = dir.appendingPathComponent("settings.json")
         let sut = HookIntegration(.claudeCode, hooksFile: config,
                                   scriptURL: dir.appendingPathComponent("support/tokencats-hook.py"))
-        let previous = AgentIntegration.claudeCode.hookEvents.filter { $0.event != "StopFailure" }
+        let previous = AgentIntegration.claudeCode.hookEvents(claudeVersion: nil).filter { $0.event != "StopFailure" }
         let old = try HookConfigMerger.install(into: Data(#"{"model":"opus"}"#.utf8),
                                                command: sut.command, registrations: previous)
         try old.write(to: config)
@@ -240,6 +240,64 @@ struct HookCommandSafetyTests {
         let root = try json(Data(contentsOf: config))
         #expect(commands(root, "StopFailure") == [sut.command])
         #expect(root["model"] as? String == "opus")
+        #expect(!sut.upgradeCommandIfNeeded())
+    }
+
+    @Test func upgradeAddsTheInterruptHookOnceClaudeCodeHasIt() throws {
+        let config = dir.appendingPathComponent("settings.json")
+        var sut = HookIntegration(.claudeCode, hooksFile: config,
+                                  scriptURL: dir.appendingPathComponent("support/tokencats-hook.py"))
+        try HookConfigMerger.install(into: Data(#"{"model":"opus"}"#.utf8), command: sut.command,
+                                     registrations: sut.registrations).write(to: config)
+
+        sut.claudeVersion = { AgentVersion(2, 1, 334) }
+        #expect(!sut.upgradeCommandIfNeeded())
+        #expect(commands(try json(Data(contentsOf: config)), "Interrupt").isEmpty)
+
+        sut.claudeVersion = { AgentVersion(2, 1, 335) }
+        #expect(sut.upgradeCommandIfNeeded())
+        #expect(commands(try json(Data(contentsOf: config)), "Interrupt") == [sut.command])
+        #expect(!sut.upgradeCommandIfNeeded())
+    }
+
+    @Test func anInterruptHookStaysWhenTheReleaseCanNoLongerBeTold() throws {
+        let config = dir.appendingPathComponent("settings.json")
+        var sut = HookIntegration(.claudeCode, hooksFile: config,
+                                  scriptURL: dir.appendingPathComponent("support/tokencats-hook.py"))
+        sut.claudeVersion = { AgentVersion(2, 1, 358) }
+        try HookConfigMerger.install(into: nil, command: sut.command, registrations: sut.registrations).write(to: config)
+
+        sut.claudeVersion = { nil }
+        #expect(!sut.upgradeCommandIfNeeded())
+        #expect(commands(try json(Data(contentsOf: config)), "Interrupt") == [sut.command])
+    }
+
+    @Test func aRewriteLeavesNoEntryOnAnOlderCommand() throws {
+        let config = dir.appendingPathComponent("settings.json")
+        let script = dir.appendingPathComponent("support/tokencats-hook.py")
+        let old = "/usr/bin/python3 -I '\(script.path)' claude"
+        try HookConfigMerger.install(
+            into: Data(#"{"hooks":{"Interrupt":[{"hooks":[{"type":"command","command":"other.sh"}]}]}}"#.utf8),
+            command: old, registrations: AgentIntegration.claudeCode.hookEvents(claudeVersion: AgentVersion(2, 1, 358))
+        ).write(to: config)
+        let sut = HookIntegration(.claudeCode, hooksFile: config, scriptURL: script)
+
+        #expect(sut.upgradeCommandIfNeeded())
+        let root = try json(Data(contentsOf: config))
+        #expect(commands(root, "Interrupt") == ["other.sh"])
+        #expect(commands(root, "Stop") == [sut.command])
+        #expect(!sut.upgradeCommandIfNeeded())
+    }
+
+    @Test func codexGainsTheInterruptHookOnUpgrade() throws {
+        let config = dir.appendingPathComponent("hooks.json")
+        let sut = HookIntegration(.codex, hooksFile: config,
+                                  scriptURL: dir.appendingPathComponent("support/tokencats-hook.py"))
+        let previous = sut.registrations.filter { $0.event != "Interrupt" }
+        try HookConfigMerger.install(into: nil, command: sut.command, registrations: previous).write(to: config)
+
+        #expect(sut.upgradeCommandIfNeeded())
+        #expect(commands(try json(Data(contentsOf: config)), "Interrupt") == [sut.command])
         #expect(!sut.upgradeCommandIfNeeded())
     }
 }

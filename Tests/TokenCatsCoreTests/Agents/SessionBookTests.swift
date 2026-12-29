@@ -20,6 +20,46 @@ struct SessionBookTests {
         #expect(decoded.ts == 12.5)
     }
 
+    @Test func anInterruptedTurnGoesQuietWithoutCountingAsDone() {
+        var book = SessionBook()
+        book.apply(envelope("UserPromptSubmit", ts: 1))
+        book.apply(envelope("PreToolUse", tool: "Bash", ts: 2))
+        book.apply(envelope("Interrupt", ts: 3))
+        let session = book.orderedSessions[0]
+        #expect(session.state == .idle)
+        #expect(!session.unseenDone)
+        #expect(session.currentTool == nil && session.currentSummary == nil)
+        #expect(session.stateSince == 3)
+        #expect(book.summary == SessionSummary())
+        #expect(book.mood == .idle)
+    }
+
+    @Test func anInterruptAfterTheTurnEndedKeepsItsOutcome() {
+        var book = SessionBook()
+        book.apply(envelope("UserPromptSubmit", ts: 1))
+        book.apply(envelope("Stop", ts: 2))
+        book.apply(envelope("Interrupt", ts: 3))
+        #expect(book.orderedSessions[0].state == .turnDone)
+        #expect(book.orderedSessions[0].unseenDone)
+    }
+
+    @Test func aQuestionWaitsOnTheUserUntilItIsAnsweredOrTurnedDown() {
+        var book = SessionBook()
+        book.apply(envelope("UserPromptSubmit", ts: 1))
+        book.apply(envelope("PreToolUse", tool: "AskUserQuestion", ts: 2))
+        book.apply(envelope("PermissionRequest", tool: "AskUserQuestion", ts: 2.1))
+        #expect(book.orderedSessions[0].state == .needsApproval)
+        book.apply(envelope("PostToolUse", tool: "AskUserQuestion", ts: 3))
+        #expect(book.orderedSessions[0].state == .working)
+
+        book.apply(envelope("PreToolUse", tool: "ExitPlanMode", ts: 4))
+        book.apply(envelope("PermissionRequest", tool: "ExitPlanMode", ts: 4.1))
+        #expect(book.orderedSessions[0].state == .needsApproval)
+        book.apply(envelope("Interrupt", ts: 5))
+        #expect(book.orderedSessions[0].state == .idle)
+        #expect(book.summary.needsApproval == 0)
+    }
+
     @Test func fullTurnLifecycle() {
         var book = SessionBook()
         book.apply(envelope("SessionStart", ts: 1, terminal: "term_1"))

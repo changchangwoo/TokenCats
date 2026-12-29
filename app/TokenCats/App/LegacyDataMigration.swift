@@ -51,4 +51,11 @@ enum LegacyDataMigration {
         }
         StatusLineIntegration.claude.upgradeCommandIfNeeded()
     }
+
+    /// Registers the hook events the installed Claude Code has and its settings lack. Its release is sure only
+    /// while a session runs, which at launch is often not yet the case.
+    static func upgradeClaudeHooks() {
+        if isIsolatedDebugRun { return }
+        HookIntegration.claude.upgradeCommandIfNeeded()
+    }
 }

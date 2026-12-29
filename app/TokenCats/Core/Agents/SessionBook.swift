@@ -55,6 +55,14 @@ struct SessionBook {
         case "Stop":
             session.state = .turnDone
             session.unseenDone = true
+        case "Interrupt":
+            // The user stopped the turn, or turned down what the agent asked for. Nothing finished, and a turn
+            // that already ended keeps its outcome.
+            if session.state == .working || session.state == .needsApproval {
+                session.state = .idle
+                session.currentTool = nil
+                session.currentSummary = nil
+            }
         case "StopFailure", "PostToolUseFailure":
             session.state = .error
         default:

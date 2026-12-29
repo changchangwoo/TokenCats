@@ -54,6 +54,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var onboardingModel: OnboardingModel?
     private var serviceNoticeSubscription: AnyCancellable?
     private var openAIIncidentSubscription: AnyCancellable?
+    private var firstClaudeSessionSubscription: AnyCancellable?
     private var lastNotifiedService: String?
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -116,6 +117,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         LegacyDataMigration.upgradeAgentCommands(
             hookScript: Bundle.main.url(forResource: "tokencats-hook", withExtension: "py"),
             statusLineScript: Bundle.main.url(forResource: "tokencats-statusline", withExtension: "py"))
+        firstClaudeSessionSubscription = AgentHub.shared.$sessions
+            .first { $0.contains { $0.provider == .claude } }
+            .sink { _ in LegacyDataMigration.upgradeClaudeHooks() }
         ProfileSync.shared.start()
         CatBondModel.shared.start()
         AppUpdater.shared.start()

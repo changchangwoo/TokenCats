@@ -20,7 +20,7 @@ struct DesktopCatBubble: View {
                 case .error:
                     line(icon: "exclamationmark.circle.fill", color: .red, text: Text("\(event.title) hit an error"))
                 case .done:
-                    line(icon: "checkmark.circle.fill", color: Color(red: 0.30, green: 0.69, blue: 0.42),
+                    line(icon: "checkmark.circle.fill", color: DesktopSessionTray.doneGreen,
                          text: Text("\(event.title) is done"))
                 }
             }
