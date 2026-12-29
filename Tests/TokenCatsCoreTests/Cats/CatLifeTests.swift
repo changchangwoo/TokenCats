@@ -97,8 +97,25 @@ struct CatLifeTests {
                 }
             }
         }
-        if coat == "split" {
+        switch coat {
+        case "split":
             #expect((closed[34*96+52] & 255) > 120, "No stray lid across the orange fur")
+            #expect((closed[38*96+25] & 255) < 60, "Black patch stays above the left eye")
+        case "white":
+            #expect((closed[43*96+60] & 255) > 240, "No gray rim outside the right lid")
+        case "tabby":
+            #expect((closed[44*96+61] & 255) > 100, "No vertical line at the outer corner")
+        case "cheese":
+            #expect(closed[50*96+34] == original[50*96+34], "Preserve pale muzzle")
+            #expect((closed[50*96+27] >> 16) & 255 > 100, "Cheek stays lighter than forehead")
+        case "dragon-li":
+            for y in 36...49 {
+                for x in 21...37 {
+                    let color = closed[y*96+x]
+                    #expect((color >> 8) & 255 <= (color & 255) + 8, "No green iris under the lid")
+                }
+            }
+        default: break
         }
         let chin = layout.chin * 96
         for tilt in [-9.0, 0, 11] {

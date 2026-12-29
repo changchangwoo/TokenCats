@@ -68,6 +68,9 @@ final class CatIdleArt {
     private let original: CGImage
     private let head: [UInt32]
     private let closed: [UInt32]
+    private let blinkBase: [UInt32]?
+    private let blinkEyes: [CGRect]
+    private let lidInk: UInt32?
     private let torso: CGImage
     private let tail: CGImage
     private var faces: [IdlePose.Eyes: CGImage] = [:]
@@ -141,16 +144,82 @@ final class CatIdleArt {
                 }
             }
         }
+        let sockets = Self.blinkRegions(coat, layout: l)
+        blinkEyes = sockets ?? l.eyes
+        lidInk = coat == "dragon-li" ? shut[42*96+27] : nil
+        if let sockets {
+            // The grooming pose has different cheek markings. Keep idle fur under the lashes.
+            var base = face
+            lids = face
+            for rect in sockets {
+                for y in Int(rect.minY)..<Int(rect.maxY) {
+                    for x in Int(rect.minX)..<Int(rect.maxX) {
+                        let u = (Double(x)+0.5-rect.midX)/rect.width
+                        let v = (Double(y)+0.5-rect.midY)/rect.height
+                        guard u*u + v*v <= 0.32 else { continue }
+                        let k = y*96+x
+                        base[k] = Self.fur(coat, x: x, y: y, source: source)
+                        let lash = (shut[k] >> 8) & 255 < 60 && abs(v) < 0.32
+                        lids[k] = lash ? shut[k] : base[k]
+                    }
+                }
+            }
+            blinkBase = base
+        } else {
+            blinkBase = nil
+        }
         closed = lids
         self.torso = torso
         self.tail = tail
+    }
+
+    private static func blinkRegions(_ coat: String, layout: Layout) -> [CGRect]? {
+        switch coat {
+        case "white":
+            return [CGRect(x: 19, y: 35, width: 15, height: 16), CGRect(x: 45, y: 35, width: 16, height: 16)]
+        case "tabby":
+            return [CGRect(x: 20, y: 38, width: 15, height: 16), CGRect(x: 46, y: 38, width: 17, height: 16)]
+        case "dragon-li":
+            return [CGRect(x: 21, y: 35, width: 17, height: 16), CGRect(x: 45, y: 35, width: 17, height: 16)]
+        case "split":
+            return [layout.eyes[0], CGRect(x: 44, y: 34, width: 18, height: 16)]
+        case "cheese": return layout.eyes
+        default: return nil
+        }
+    }
+
+    private static func fur(_ coat: String, x: Int, y: Int, source: [UInt32]) -> UInt32 {
+        let pixel = source[y*96+x]
+        switch coat {
+        case "split":
+            // Continue the two diagonal patches down to the white muzzle.
+            if x < 40 { return x + 2*y < 105 ? source[33*96+24] : source[50*96+27] }
+            return x - 2*y > -29 ? source[33*96+55] : source[50*96+54]
+        case "cheese":
+            if y >= 47 && (pixel >> 16) & 255 > 175 { return pixel }
+            let cheek = y + (x < 40 ? x-27 : 53-x)/4
+            switch cheek {
+            case ...44: return source[35*96+27]
+            case 45...46: return source[42*96+20]
+            case 47...48: return source[48*96+34]
+            case 49...51: return source[53*96+24]
+            default: return source[53*96+31]
+            }
+        case "dragon-li":
+            if y >= 47 && (pixel >> 16) & 255 > 178 { return pixel }
+            if y <= 36 { return source[35*96+27] }
+            if y < 40 { return source[39*96+37] }
+            return source[39*96+40]
+        case "tabby": return source[39*96+40]
+        default: return source[40*96+41]
+        }
     }
 
     private func face(_ key: IdlePose.Eyes) -> CGImage? {
         if let cached = faces[key] { return cached }
         var data = head
         let center = layout.center
-        for (i, rect) in layout.eyes.enumerated() {
+        for (i, rect) in (key.lid > 0 ? blinkEyes : layout.eyes).enumerated() {
             let pupil = layout.pupils[i]
             let towardsNose = i == 0 ? key.x > 0 : key.x < 0
             let dx = towardsNose ? key.x / 2 : key.x
@@ -163,19 +232,34 @@ final class CatIdleArt {
                     let u = (Double(x) + 0.5 - rect.midX) / rect.width
                     let v = (Double(y) + 0.5 - rect.midY) / rect.height
                     if key.lid > 0 {
-                        // The lids meet along a shallow arch. Avoid painting the corners of the fur patch.
-                        if u*u + v*v > 0.30 { continue }
-                        if key.lid >= 5 {
-                            data[k] = closed[k]
-                            continue
-                        }
-                        let progress = Double(key.lid) / 5
-                        let arch = rect.midY + (u*u * 9 - 0.5) * progress
-                        let opening = rect.height * (1-progress) * (0.54 - u*u)
-                        if abs(Double(y) + 0.5 - arch) > opening {
-                            let row = Double(y) < arch ? min(y, Int(rect.minY)+2) : max(y, Int(rect.maxY)-2)
-                            data[k] = closed[row*96+x]
-                            continue
+                        if let base = blinkBase {
+                            let progress = min(1, Double(key.lid) / 5)
+                            let arch = rect.midY - 1.0 + 16*u*u
+                            let top = rect.minY + (arch - rect.minY) * progress + 12*u*u*(1-progress)
+                            let bottom = rect.maxY + (arch - rect.maxY) * progress - 10*u*u*(1-progress)
+                            // Li Hua's outer stripes belong to the face, not the moving lid.
+                            if let ink = lidInk, abs(u) < 0.415, (0..<2).contains(y - Int(top.rounded())) {
+                                data[k] = ink
+                                continue
+                            }
+                            if key.lid >= 5 || Double(y) < top || Double(y) >= bottom {
+                                data[k] = key.lid >= 5 && lidInk == nil ? closed[k] : base[k]
+                                continue
+                            }
+                        } else {
+                            if u*u + v*v > 0.30 { continue }
+                            if key.lid >= 5 {
+                                data[k] = closed[k]
+                                continue
+                            }
+                            let progress = Double(key.lid) / 5
+                            let arch = rect.midY + (u*u * 9 - 0.5) * progress
+                            let opening = rect.height * (1-progress) * (0.54 - u*u)
+                            if abs(Double(y) + 0.5 - arch) > opening {
+                                let row = Double(y) < arch ? min(y, Int(rect.minY)+2) : max(y, Int(rect.maxY)-2)
+                                data[k] = closed[row*96+x]
+                                continue
+                            }
                         }
                     }
                     if dx != 0 || dy != 0 {
