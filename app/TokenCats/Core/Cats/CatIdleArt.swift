@@ -124,6 +124,7 @@ final class CatIdleArt {
     }
 
     private let pupils: [Pupil]?
+    private let pupilSource: [UInt32]
     private let layout: Layout
     private let original: CGImage
     private let head: [UInt32]
@@ -189,6 +190,15 @@ final class CatIdleArt {
         }
         guard let torso = Self.image(body), let tail = Self.image(curl) else { return nil }
         pupils = Pupil.pair(for: coat)
+        var moving = face
+        if coat == "norwegian" {
+            // Keep the lid and cheek shading out of the moving pupil, leaving idle art intact.
+            moving[40*96+30] = face[40*96+29]
+            for y in 40...44 { moving[y*96+26] = face[y*96+25] }
+            for y in 41...42 { moving[y*96+31] = face[y*96+25] }
+            moving[44*96+51] = face[44*96+52]
+        }
+        pupilSource = moving
         self.layout = l
         original = idle
         head = face
@@ -347,7 +357,7 @@ final class CatIdleArt {
                                 data[k] = head[y*96+mask.irisX]
                             }
                             if mask.contains(x-dx, y-dy), y >= mask.top {
-                                let sample = head[(y-dy)*96+x-dx]
+                                let sample = pupilSource[(y-dy)*96+x-dx]
                                 // Leave iris gradients in place as the highlight travels with the pupil.
                                 let dark = (sample >> 8) & 255 < 145 && (sample >> 16) & 255 < 160
                                 let glint = sample & 255 > 170 && (sample >> 16) & 255 > 180

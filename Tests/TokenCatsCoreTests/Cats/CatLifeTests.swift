@@ -113,6 +113,10 @@ struct CatLifeTests {
             }
         }
         switch coat {
+        case "norwegian":
+            let look = try rendered(IdlePose(eyes: .init(x: -3)))
+            #expect(look[40*96+27] == original[40*96+29], "No light notch inside the moving pupil")
+            #expect(look[42*96+28] == original[42*96+25], "The eye rim must stay behind")
         case "split":
             #expect((closed[34*96+52] & 255) > 120, "No stray lid across the orange fur")
             #expect((closed[38*96+25] & 255) < 60, "Black patch stays above the left eye")
