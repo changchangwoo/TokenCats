@@ -127,8 +127,8 @@ Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tm
 把猫咪的房间和过去一年的 Token 用量一起展示在 GitHub 个人主页上。
 
 <p align="center">
-  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="同样的四只猫和活动记录，依次搭配温馨小屋、雪景、樱花、月下水乡和月下竹林五种背景"></a><br>
-  <sub>这里展示了五种背景。你的个人主页会显示你选定的那一种。</sub>
+  <a href="docs/readme/profile.mp4"><img src="docs/readme/profile.gif" width="840" alt="从温馨小屋到雪景、樱花、月下水乡和月下竹林，每次切换背景都会出现四只不同的猫，活动记录保持不变"></a><br>
+  <sub>这里展示了五种猫咪和背景的搭配。你的个人主页会显示你选定的猫咪和背景。</sub>
 </p>
 
 首次设置时，依次点击**通过 GitHub 连接** → **添加到 README**。
