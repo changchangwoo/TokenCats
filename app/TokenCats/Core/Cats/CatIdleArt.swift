@@ -90,6 +90,13 @@ final class CatIdleArt {
                     Self(top: 40, irisX: 60, rows: [55...57, 55...58, 54...58, 54...58, 54...58,
                                                    54...58, 54...58, 54...58, 55...58, 55...57])
                 ]
+            case "norwegian":
+                return [
+                    Self(top: 38, irisX: 25, rows: [28...29, 26...30, 26...30, 26...31, 26...31, 26...30,
+                                                   26...30, 27...30, 27...30]),
+                    Self(top: 38, irisX: 52, rows: [48...50, 47...51, 47...51, 47...51, 47...51, 47...51,
+                                                   47...51, 47...50, 48...49])
+                ]
             case "siamese":
                 return [
                     Self(top: 41, irisX: 27, rows: [30...32, 29...34, 29...34, 29...34, 29...34,
@@ -117,8 +124,6 @@ final class CatIdleArt {
     }
 
     private let pupils: [Pupil]?
-    private let gazeOrigin: (left: Int, right: Int)
-    private let norwegian: Bool
     private let layout: Layout
     private let original: CGImage
     private let head: [UInt32]
@@ -184,17 +189,6 @@ final class CatIdleArt {
         }
         guard let torso = Self.image(body), let tail = Self.image(curl) else { return nil }
         pupils = Pupil.pair(for: coat)
-        norwegian = coat == "norwegian"
-        // Offset from each original pupil to its own iris center, in source pixels.
-        switch coat {
-        case "white": gazeOrigin = (-3, 3)
-        case "tabby": gazeOrigin = (-3, 2)
-        case "cheese", "sphynx": gazeOrigin = (-2, 3)
-        case "tuxedo", "siamese": gazeOrigin = (-2, 2)
-        case "black", "cream", "split", "foxfire": gazeOrigin = (-2, 1)
-        case "dragon-li": gazeOrigin = (-1, 2)
-        default: gazeOrigin = (-1, 1)
-        }
         self.layout = l
         original = idle
         head = face
@@ -303,11 +297,10 @@ final class CatIdleArt {
         if let cached = faces[key] { return cached }
         var data = head
         let center = layout.center
-        let tracking = key.focused || key.x != 0 || key.y != 0
-        let travel = min(2, max(-2, key.x))
         for (i, rect) in (key.lid > 0 ? blinkEyes : layout.eyes).enumerated() {
             let pupil = layout.pupils[i]
-            let dx = tracking ? travel + (i == 0 ? gazeOrigin.left : gazeOrigin.right) : 0
+            let towardsNose = i == 0 ? key.x > 0 : key.x < 0
+            let dx = towardsNose ? key.x / 2 : key.x
             let dy = key.y
             let iris = head[Int(pupil.midY)*96 + (i == 0 ? Int(pupil.minX)-2 : Int(pupil.maxX)+1)]
 
@@ -347,24 +340,6 @@ final class CatIdleArt {
                                 continue
                             }
                         }
-                    }
-                    if tracking && norwegian {
-                        // Both pupils share the same contour inside the narrow, asymmetric eyes.
-                        let cx = i == 0 ? 27 : 49
-                        let row = y-38
-                        guard (0...8).contains(row) else { continue }
-                        let edge = [2, 3, 4, 4, 4, 4, 4, 4, 3][row]
-                        guard abs(x-cx) <= edge else { continue }
-                        let px = x - cx - travel, py = y - 42 - dy
-                        let radius = abs(py) == 3 ? 1 : 2
-                        if abs(py) > 3 || abs(px) > radius {
-                            data[k] = head[y*96 + (i == 0 ? 25 : 52)]
-                        } else if px == -1 && py == -2 {
-                            data[k] = head[39*96+47]
-                        } else {
-                            data[k] = abs(px) == radius ? head[42*96+51] : head[42*96+29]
-                        }
-                        continue
                     }
                     if dx != 0 || dy != 0 {
                         if let mask = pupils?[i] {
