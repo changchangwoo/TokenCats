@@ -12,6 +12,7 @@ struct DesktopCatView: View {
     @State private var petUntil = Date.distantPast
     @State private var life: CatLife?
     @State private var dragging = false
+    @State private var occluded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var lastHeartAt = Date.distantPast
     @State private var hearts: [UUID] = []
@@ -19,12 +20,13 @@ struct DesktopCatView: View {
     /// Room around the art for the hearts; the panel is the art plus this.
     static let margin: CGFloat = 16
     private var side: CGFloat { model.selection.catSize }
+    private var visible: Bool { !occluded && model.visibleCatID != nil }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
             if let cat = model.cat, let art = CatSprites.shared.frame(clip: clip, index: frame, coat: cat.coat) {
                 Group {
-                    if clip == "idle", model.visibleCatID != nil, !dragging, !reduceMotion,
+                    if clip == "idle", visible, !dragging, !reduceMotion,
                        let sprite = CatSprites.shared.livingArt(cat.coat) {
                         DesktopIdleSprite(id: cat.id, coat: cat.coat, art: sprite, life: $life)
                     } else {
@@ -53,11 +55,15 @@ struct DesktopCatView: View {
         .accessibilityAction { pet() }
         .accessibilityAction(named: Text("Open sessions and usage")) { onTap() }
         .accessibilityAddTraits(.isButton)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { note in
+            guard let window = note.object as? NSWindow, DesktopCatPanel.shared.ownsCatWindow(window) else { return }
+            occluded = !window.occlusionState.contains(.visible)
+        }
         .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { reaction in
             // A sub-agent finishing while its terminal's main session still works is not the news.
             guard model.visibleCatID != nil,
                   !DesktopSessionList.terminalStillBusy(after: reaction.sessionID, sessions: hub.sessions) else { return }
-            groom()
+            if visible { groom() }
             DesktopCatSound.play(enabled: model.selection.soundEnabled)
             say(.done, about: reaction.sessionID)
         }
@@ -76,8 +82,8 @@ struct DesktopCatView: View {
                 say(.needsApproval, about: id)
             }
         }
-        .task(id: clip) {
-            guard clip == "idle" else { return }
+        .task(id: visible && clip == "idle") {
+            guard visible && clip == "idle" else { return }
             // Every return from petting or a completion groom starts a fresh quiet interval.
             try? await Task.sleep(for: .seconds(Double.random(in: 35...60)))
             while !Task.isCancelled {
@@ -95,7 +101,7 @@ struct DesktopCatView: View {
     // MARK: Status
 
     private func react(_ cue: CatLife.Cue) {
-        guard model.visibleCatID != nil, clip == "idle", !dragging, !reduceMotion else { return }
+        guard visible, clip == "idle", !dragging, !reduceMotion else { return }
         life?.react(to: cue)
     }
 
@@ -231,9 +237,10 @@ private struct DesktopCatHeart: View {
         .offset(y: risen ? 0 : 16 * scale)
         .opacity(risen ? 0 : 1)
         .allowsHitTesting(false)
-        .onAppear {
+        .task {
             withAnimation(.easeOut(duration: 0.9)) { risen = true }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: onDone)
+            guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+            onDone()
         }
     }
 }
@@ -257,12 +264,13 @@ private struct DesktopIdleSprite: View {
         .onDisappear { life?.interrupt() }
         .task(id: power) {
             guard power.smallAnimations, power.quality != .saver else { pose = IdlePose(); life = nil; return }
-            if life == nil { life = CatLife(id: id, coat: coat) }
+            let motion = life ?? CatLife(id: id, coat: coat)
+            if life == nil { life = motion }
             while !Task.isCancelled {
                 let point = DesktopCatPanel.shared.pointer()
-                pose = life?.step(now: ProcessInfo.processInfo.systemUptime, pointer: point,
-                                  bond: CatBondModel.shared.level(of: id)) ?? IdlePose()
-                let fps = power.quality.framesPerSecond * (life?.isBusy == true ? 2 : 1)
+                pose = motion.step(now: ProcessInfo.processInfo.systemUptime, pointer: point,
+                                   bond: CatBondModel.shared.level(of: id))
+                let fps = motion.desktopFPS(base: power.quality.framesPerSecond)
                 try? await Task.sleep(for: .seconds(1 / fps))
             }
         }

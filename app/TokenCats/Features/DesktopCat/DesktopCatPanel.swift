@@ -7,6 +7,8 @@ final class DesktopCatPanel {
     static let shared = DesktopCatPanel()
     private let model = DesktopCatModel.shared
     private var catPanel: NSPanel?
+
+    func ownsCatWindow(_ window: NSWindow) -> Bool { window === catPanel }
     private var trayPanel: NSPanel?
     private var bubblePanel: NSPanel?
     private var outsideClickMonitors: [Any] = []
@@ -15,13 +17,14 @@ final class DesktopCatPanel {
     private var subscriptions: Set<AnyCancellable> = []
 
     private init() {
-        model.$selection.map(\.catID).removeDuplicates().sink { [weak self] _ in
+        // start() installs the initial view. Only rebuild it for subsequent changes.
+        model.$selection.map(\.catID).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
         }.store(in: &subscriptions)
         model.$selection.map(\.catSize).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.resize() }
         }.store(in: &subscriptions)
-        model.$temporarilyHidden.sink { [weak self] _ in
+        model.$temporarilyHidden.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.sync() }
         }.store(in: &subscriptions)
         FullscreenDetector.shared.$fullscreenStatus.sink { [weak self] status in
@@ -59,6 +62,7 @@ final class DesktopCatPanel {
     private func sync() {
         guard model.visibleCatID != nil else {
             fade(catPanel, to: 0)
+            catPanel?.contentView = nil
             closeTray()
             fade(bubblePanel, to: 0)
             DesktopCatUsageModel.shared.setActive(false)
@@ -178,7 +182,7 @@ final class DesktopCatPanel {
         let hasStatus = hub.summary.needsApproval + hub.summary.working + hub.summary.unseenDone > 0
         let height = DesktopSessionTray.preferredHeight(rowCount: count, hasStatus: hasStatus)
         if trayPanel == nil { trayPanel = makePanel(size: NSSize(width: 330, height: height)) }
-        guard let trayPanel, let catPanel else { return }
+        guard let trayPanel, catPanel != nil else { return }
         trayPanel.setContentSize(NSSize(width: 330, height: height))
         trayPanel.hasShadow = true
         shownSessions = []

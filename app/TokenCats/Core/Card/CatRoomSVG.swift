@@ -14,13 +14,10 @@ struct CatRoomSVGCat: Equatable, Sendable {
     }
 }
 
-/// PNG bytes for one coat: the sitting pose and the grooming and walking clips in playback order.
-/// Without walk frames the cat sits where it starts.
+/// The card keeps cats seated during walks, so only sitting and grooming need PNGs.
 struct CatCoatFrames: Equatable, Sendable {
     let idle: Data
     let groom: [Data]
-    let walkRight: [Data]
-    let walkLeft: [Data]
     var sitting: Sitting? = nil
 
     struct Sitting: Equatable, Sendable {

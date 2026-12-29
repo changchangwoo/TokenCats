@@ -6,8 +6,7 @@ struct DailyHistory: Codable, Equatable, Sendable {
     let scannedAt: Date
 }
 
-/// Reads every agent log once, in chunks, keeping only day totals. The churu reader keeps whole files and every
-/// entry in memory (about 2GB for 4GB of logs); this keeps a carry buffer and the Claude dedup keys.
+/// Scans historical logs without retaining individual entries after aggregation.
 enum DailyTokenScan {
     static func scan(roots: TokenUsageReader.Roots = .live, calendar: Calendar = .current,
                      chunkSize: Int = 4 << 20) -> [String: Int] {
@@ -17,7 +16,7 @@ enum DailyTokenScan {
             let marker = Data((provider == .claude ? #""usage""# : #""token_count""#).utf8)
             for root in rootList {
                 for (url, _) in TokenUsageReader.jsonlFiles(in: root, modifiedSince: .distantPast) {
-                    forEachLine(in: url, chunkSize: chunkSize) { line in
+                    TokenUsageReader.forEachLine(in: url, chunkSize: chunkSize) { line in
                         guard line.range(of: marker) != nil else { return }
                         if provider == .claude {
                             guard let entry = TokenLogParser.claudeEntry(line: line, fallbackKey: url.path) else { return }
@@ -33,31 +32,6 @@ enum DailyTokenScan {
         }
         for value in claude.values { days[value.day, default: 0] += value.processed }
         return days
-    }
-
-    /// Complete lines only; a last line without a newline is still being written and is skipped.
-    static func forEachLine(in url: URL, chunkSize: Int, _ body: (Data) -> Void) {
-        guard let handle = try? FileHandle(forReadingFrom: url) else { return }
-        defer { try? handle.close() }
-        var carry = Data()
-        var reading = true
-        while reading {
-            // Parsing makes autoreleased Foundation objects per line; without a pool per chunk they pile up
-            // for the whole scan (2.5GB over 4GB of logs).
-            autoreleasepool {
-                guard let chunk = try? handle.read(upToCount: max(1, chunkSize)), !chunk.isEmpty else {
-                    reading = false
-                    return
-                }
-                carry.append(chunk)
-                var start = carry.startIndex
-                while let newline = carry[start...].firstIndex(of: 0x0A) {
-                    body(Data(carry[start..<newline]))
-                    start = newline + 1
-                }
-                carry = Data(carry[start...])
-            }
-        }
     }
 }
 

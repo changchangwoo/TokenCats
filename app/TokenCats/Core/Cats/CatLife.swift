@@ -24,6 +24,15 @@ final class CatLife {
     private var cue: Cue?
     private var cueAt = 0.0
     private(set) var isBusy = false
+    private var needsFastFrames = false
+
+    /// A steady gaze still blocks grooming, but needs only the breathing cadence.
+    func desktopFPS(base: Double) -> Double {
+        if needsFastFrames || cue != nil || nextBlink - elapsed < 0.2 { return base * 2 }
+        if elapsed - tailAt < 1.6 || elapsed - curiousAt < 2.75 { return base }
+        return max(5, base / 2)
+    }
+
     private var last: Double?
     private var elapsed = 0.0
     private var gaze = RoomPoint(x: 0, y: 0)
@@ -67,6 +76,7 @@ final class CatLife {
         guard last != nil else { return }
         last = nil
         isBusy = false
+        needsFastFrames = false
         lastPointer = nil
         closeSince = nil
         attentionUntil = elapsed
@@ -193,7 +203,9 @@ final class CatLife {
         let greeting = Self.curve(t - curiousAt, Self.curiousTilt)
         let secondWag = bond > 80 ? 0.8 * Self.curve(t - curiousAt - 1.15, Self.wag) : 0
         let curiosity = turnSide * greeting * (bond > 80 ? 6.5 : 4)
-        isBusy = curiosity != 0 || cue != nil || target != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
+        let animating = curiosity != 0 || cue != nil || nap >= 0 || tilt != 0 || lid > 0 || twitch != 0
+        isBusy = animating || target != nil
+        needsFastFrames = animating || moved || abs(x - head.x) > 0.01 || abs(y - head.y) > 0.01
         return IdlePose(breath: breath, drop: nod + 1.6 * head.y - 1.3 * breath + affection * 3,
                         tilt: tilt + turn + curiosity + nod * 0.83 + head.x * (bond <= 20 ? 2 : 5.5),
                         lean: head.x * 2.5 + turnSide * greeting * 2,

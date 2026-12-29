@@ -436,6 +436,8 @@ final class CatIdleArt {
         let x = Double(layout.center), y = Double(layout.chin)
         // Shear around the tail root so the join stays flush, even on narrow tails.
         ctx.saveGState()
+        // The tail stays in the lower-right quadrant, even at full swing.
+        ctx.clip(to: CGRect(x: 48, y: 48, width: 48, height: 48))
         let swing = min(6, pose.tail) * layout.tailSwingScale
         ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: -swing, d: 1, tx: swing * Double(layout.tailRoot), ty: 0))
         layer(tail, 0, 0, 0, 0, 0)
@@ -452,6 +454,8 @@ final class CatIdleArt {
         layer(torso, 0, 0, 0, 0, 0)
         ctx.restoreGState()
         let drop = max(pose.drop, abs(pose.tilt)*0.31 - 3.3)
+        // Skip the transparent paw rows, allowing headroom for the rotated ears.
+        ctx.clip(to: CGRect(x: -8, y: -8, width: 112, height: 88))
         layer(face, x, y-7, pose.tilt, pose.lean, drop)
     }
 }

@@ -264,3 +264,20 @@ struct CatLifeTests {
     _ = cat.step(now: 12.6, pointer: point, bond: 99)
     #expect(!cat.canAutoGroom)
 }
+
+@Test func desktopSlowsAfterSettlingAndWakesForMovementOrNews() {
+    let life = CatLife(id: "desktop")
+    let p = RoomPoint(x: 40, y: 0)
+    _ = life.step(now: 0, pointer: nil)
+    #expect(life.desktopFPS(base: 12) == 6)
+    _ = life.step(now: 0.1, pointer: p)
+    #expect(life.desktopFPS(base: 12) == 24)
+    for i in 2...13 { _ = life.step(now: Double(i)/10, pointer: p) }
+    #expect(life.isBusy && life.desktopFPS(base: 12) == 6)
+    _ = life.step(now: 1.4, pointer: nil)
+    #expect(life.desktopFPS(base: 12) == 24)
+    life.interrupt()
+    #expect(!life.isBusy && life.desktopFPS(base: 8) == 5)
+    life.react(to: .working)
+    #expect(life.desktopFPS(base: 8) == 16)
+}
