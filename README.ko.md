@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="검정냥과 눈을 맞추면 노치 속 방이 열리고, 네 마리의 방이 GitHub 프로필 카드로 이어져요."></a>
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="720" alt="검정냥과 눈을 맞추면 노치가 열려 월하수향의 고양이 네 마리와 사용 한도, 토큰 사용량이 보여요. 이어서 고양이 방이 GitHub 프로필 카드로 바뀌어요."></a>
 </p>
 
 <p align="center">
