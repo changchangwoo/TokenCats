@@ -27,16 +27,6 @@ struct CatLifeTests {
     }
 }
 
-@Test func crossingIsNotStroking() {
-    var stroke = CatStroke()
-    let pass = (0...80).map { stroke.moved(to: .init(x: $0, y: 0), now: Double($0) / 100) }
-    #expect(!pass.contains(true))
-    let returning = stroke.moved(to: .init(x: 60, y: 0), now: 0.9)
-    #expect(returning)
-    let afterPause = stroke.moved(to: .zero, now: 2)
-    #expect(!afterPause)
-}
-
 @Test func onlyNearestRoomCatFollowsAndFullBodyPosesWin() {
     var life = RoomCatLife()
     func resident(_ x: Double, clip: CatClip = .idle, pet: Int? = nil) -> CatSceneCat {
@@ -87,6 +77,29 @@ struct CatLifeTests {
         let neutral = try rendered(IdlePose())
         #expect(neutral.elementsEqual(original), "Neutral pose for \(coat)")
         let layout = try #require(CatIdleArt.Layout.forCoat(coat))
+        // Ear twitches must not cut through the forehead, even between the two ears.
+        for ear in [-1, 2, 4] {
+            let ears = try rendered(IdlePose(eyes: .init(leftEar: ear, rightEar: ear)))
+            let forehead = 18*96..<30*96
+            #expect(ears[forehead].elementsEqual(original[forehead]), "Forehead for \(coat)")
+        }
+        let closed = try rendered(IdlePose(eyes: .init(lid: 6)))
+        for x in [-3, 3] {
+            let turned = try rendered(IdlePose(eyes: .init(x: x, y: 1, lid: 6)))
+            #expect(turned.elementsEqual(closed), "Closed eyes must hide gaze for \(coat)")
+        }
+        if coat == "panda" {
+            for lid in 1...6 {
+                let blink = try rendered(IdlePose(eyes: .init(lid: lid)))
+                for x in [31, 53] {
+                    let green = (blink[38*96+x] >> 8) & 255
+                    #expect(green < 100, "The panda's dark patch must remain above the eyelid")
+                }
+            }
+        }
+        if coat == "split" {
+            #expect((closed[34*96+52] & 255) > 120, "No stray lid across the orange fur")
+        }
         let chin = layout.chin * 96
         for tilt in [-9.0, 0, 11] {
             let raised = try rendered(IdlePose(breath: 1, drop: -2.9, tilt: tilt))

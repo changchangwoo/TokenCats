@@ -28,34 +28,34 @@ final class CatIdleArt {
                               eyes: pair(19, 45, 16, 38, 15), pupils: pair(27, 48, 5, 41, 10))
             case "cream":
                 return Layout(center: 42, chin: 61, tailX: 65, tailTop: 57, tailRoot: 76,
-                              eyes: pair(20, 47, 17, 36, 15), pupils: pair(28, 51, 6, 40, 9))
+                              eyes: pair(20, 47, 17, 36, 15), pupils: pair(28, 51, 6, 40, 10))
             case "dragon-li":
                 return Layout(center: 41, chin: 57, tailX: 64, tailTop: 60, tailRoot: 81,
-                              eyes: pair(22, 46, 15, 36, 14), pupils: pair(28, 50, 5, 38, 10))
+                              eyes: pair(22, 46, 15, 36, 14), pupils: pair(28, 50, 5, 39, 9))
             case "foxfire":
                 return Layout(center: 46, chin: 60, tailX: 66, tailTop: 56, tailRoot: 76,
                               eyes: pair(27, 51, 14, 37, 14), pupils: pair(34, 54, 5, 40, 10))
             case "norwegian":
                 return Layout(center: 37, chin: 56, tailX: 64, tailTop: 50, tailRoot: 62,
-                              eyes: pair(20, 42, 14, 35, 14), pupils: pair(26, 46, 5, 38, 9))
+                              eyes: pair(20, 42, 14, 35, 14), pupils: pair(26, 46, 6, 39, 7))
             case "panda":
                 return Layout(center: 41, chin: 59, tailX: 62, tailTop: 59, tailRoot: 82,
-                              eyes: pair(24, 46, 14, 37, 13), pupils: pair(30, 49, 4, 39, 10))
+                              eyes: pair(24, 46, 14, 37, 13), pupils: pair(31, 50, 3, 41, 7))
             case "siamese":
                 return Layout(center: 40, chin: 59, tailX: 64, tailTop: 57, tailRoot: 78,
-                              eyes: pair(22, 45, 15, 37, 16), pupils: pair(29, 48, 6, 41, 10))
+                              eyes: pair(22, 45, 15, 37, 16), pupils: pair(29, 48, 6, 42, 8))
             case "sphynx":
                 return Layout(center: 43, chin: 57, tailX: 69, tailTop: 56, tailRoot: 82,
-                              eyes: pair(23, 48, 15, 37, 15), pupils: pair(30, 51, 6, 40, 9))
+                              eyes: pair(23, 48, 16, 37, 15), pupils: pair(30, 50, 7, 39, 10))
             case "split":
                 return Layout(center: 40, chin: 58, tailX: 66, tailTop: 57, tailRoot: 79,
-                              eyes: pair(18, 45, 16, 35, 15), pupils: pair(25, 48, 8, 37, 11))
+                              eyes: pair(18, 45, 17, 34, 16), pupils: pair(25, 48, 8, 37, 10))
             case "tabby":
                 return Layout(center: 40, chin: 60, tailX: 65, tailTop: 57, tailRoot: 79,
                               eyes: pair(20, 46, 15, 38, 16), pupils: pair(28, 49, 5, 40, 11))
             case "tuxedo":
                 return Layout(center: 40, chin: 58, tailX: 65, tailTop: 56, tailRoot: 79,
-                              eyes: pair(19, 45, 16, 36, 15), pupils: pair(27, 49, 5, 38, 10))
+                              eyes: pair(19, 45, 17, 36, 15), pupils: pair(27, 49, 5, 39, 9))
             case "white":
                 return Layout(center: 39, chin: 58, tailX: 65, tailTop: 55, tailRoot: 77,
                               eyes: pair(19, 44, 16, 35, 16), pupils: pair(27, 46, 7, 38, 10))
@@ -128,7 +128,20 @@ final class CatIdleArt {
         self.layout = l
         original = idle
         head = face
-        closed = shut
+        var lids = shut
+        if coat == "panda" {
+            // Grooming shifts the eye patches. Keep the idle patches and borrow only the lashes.
+            for rect in l.eyes {
+                let fur = source[36*96 + Int(rect.midX)]
+                for y in Int(rect.minY)..<Int(rect.maxY) {
+                    for x in Int(rect.minX)..<Int(rect.maxX) {
+                        let k = y*96+x
+                        if (shut[k] >> 8) & 255 >= 27 { lids[k] = fur }
+                    }
+                }
+            }
+        }
+        closed = lids
         self.torso = torso
         self.tail = tail
     }
@@ -147,33 +160,46 @@ final class CatIdleArt {
             for y in Int(rect.minY)..<Int(rect.maxY) {
                 for x in Int(rect.minX)..<Int(rect.maxX) {
                     let k = y*96+x
-                    let edge = abs(Double(x) - rect.midX) / rect.width
-                    let height = rect.height * (1 - Double(key.lid) / 6) * (0.5 - edge * edge)
-                    if key.lid >= 6 {
-                        data[k] = closed[k]
-                    } else if key.lid > 0 && abs(Double(y) - rect.midY) > height {
-                        let row = y < Int(rect.midY) ? min(y, Int(rect.minY)+2) : max(y, Int(rect.maxY)-2)
-                        data[k] = closed[row*96+x]
-                    } else if dx != 0 || dy != 0 {
+                    let u = (Double(x) + 0.5 - rect.midX) / rect.width
+                    let v = (Double(y) + 0.5 - rect.midY) / rect.height
+                    if key.lid > 0 {
+                        // The lids meet along a shallow arch. Avoid painting the corners of the fur patch.
+                        if u*u + v*v > 0.30 { continue }
+                        if key.lid >= 5 {
+                            data[k] = closed[k]
+                            continue
+                        }
+                        let progress = Double(key.lid) / 5
+                        let arch = rect.midY + (u*u * 9 - 0.5) * progress
+                        let opening = rect.height * (1-progress) * (0.54 - u*u)
+                        if abs(Double(y) + 0.5 - arch) > opening {
+                            let row = Double(y) < arch ? min(y, Int(rect.minY)+2) : max(y, Int(rect.maxY)-2)
+                            data[k] = closed[row*96+x]
+                            continue
+                        }
+                    }
+                    if dx != 0 || dy != 0 {
                         // Restore the entire original footprint, including the light and shaded pupil rim.
                         if pupil.contains(CGPoint(x: x, y: y)) { data[k] = iris }
-                        let u = (Double(x) + 0.5 - rect.midX) / rect.width
-                        let v = (Double(y) + 0.5 - rect.midY) / rect.height
                         if u*u + v*v < 0.20, pupil.contains(CGPoint(x: x-dx, y: y-dy)), (data[k] >> 8) & 255 > 95 {
-                            data[k] = head[(y-dy)*96+x-dx]
+                            let sample = head[(y-dy)*96+x-dx]
+                            // Only carry the pupil and its highlight, never a rectangular strip of iris.
+                            if (sample >> 8) & 255 < 115 || (sample >> 16) & 255 > 245 {
+                                data[k] = sample
+                            }
                         }
                     }
                 }
             }
         }
         for (side, amount) in [key.leftEar, key.rightEar].enumerated() where amount != 0 {
-            for y in 0..<26 {
-                let shift = Double(amount) * (1 + cos(.pi * Double(y) / 26)) / 2
+            for y in 0..<18 {
+                let shift = Double(amount) * (1 + cos(.pi * Double(y) / 18)) / 2
                 let dx = Int(shift.rounded()) * (side == 0 ? 1 : -1)
                 let row = y - Int((shift * 0.5).rounded())
                 let range = side == 0 ? 0..<(center-3) : (center+4)..<96
                 for x in range {
-                    data[y*96+x] = row >= 0 && range.contains(x+dx) ? head[row*96+x+dx] : 0
+                    if range.contains(x+dx) { data[y*96+x] = row >= 0 ? head[row*96+x+dx] : 0 }
                 }
             }
         }

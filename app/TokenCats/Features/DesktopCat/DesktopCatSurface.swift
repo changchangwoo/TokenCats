@@ -9,8 +9,7 @@ struct DesktopCatSurface: NSViewRepresentable {
     let onDragTo: (NSPoint) -> Void
     let onDragEnd: () -> Void
     let onHover: (Bool) -> Void
-    /// Fires while the pointer is stroking the cat.
-    let onStroke: () -> Void
+    let onDoubleClick: () -> Void
     let menu: () -> NSMenu
 
     func makeNSView(context: Context) -> DesktopCatSurfaceView { DesktopCatSurfaceView() }
@@ -20,7 +19,7 @@ struct DesktopCatSurface: NSViewRepresentable {
         view.onDragTo = onDragTo
         view.onDragEnd = onDragEnd
         view.onHover = onHover
-        view.onStroke = onStroke
+        view.onDoubleClick = onDoubleClick
         view.makeMenu = menu
     }
 }
@@ -30,12 +29,12 @@ final class DesktopCatSurfaceView: NSView {
     var onDragTo: ((NSPoint) -> Void)?
     var onDragEnd: (() -> Void)?
     var onHover: ((Bool) -> Void)?
-    var onStroke: (() -> Void)?
+    var onDoubleClick: (() -> Void)?
     var makeMenu: (() -> NSMenu)?
     private var downAt: NSPoint?
     private var originAtDown: NSPoint = .zero
     private var dragging = false
-    private var stroke = CatStroke()
+    private var pendingClick: Task<Void, Never>?
     private var tracking: NSTrackingArea?
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -43,27 +42,22 @@ final class DesktopCatSurfaceView: NSView {
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         if let tracking { removeTrackingArea(tracking) }
-        let area = NSTrackingArea(rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .mouseMoved, .inVisibleRect],
+        let area = NSTrackingArea(rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .inVisibleRect],
                                   owner: self)
         addTrackingArea(area)
         tracking = area
     }
 
     override func mouseEntered(with event: NSEvent) {
-        stroke = CatStroke()
         onHover?(true)
     }
 
     override func mouseExited(with event: NSEvent) {
-        stroke = CatStroke()
         onHover?(false)
     }
 
-    override func mouseMoved(with event: NSEvent) {
-        if downAt == nil && stroke.moved(to: NSEvent.mouseLocation, now: event.timestamp) { onStroke?() }
-    }
-
     override func mouseDown(with event: NSEvent) {
+        if event.clickCount > 1 { pendingClick?.cancel() }
         downAt = NSEvent.mouseLocation
         originAtDown = window?.frame.origin ?? .zero
         dragging = false
@@ -78,10 +72,20 @@ final class DesktopCatSurfaceView: NSView {
     }
 
     override func mouseUp(with event: NSEvent) {
-        if dragging { onDragEnd?() } else if downAt != nil { onClick?() }
-        downAt = nil
-        dragging = false
-        stroke = CatStroke()
+        defer {
+            downAt = nil
+            dragging = false
+        }
+        guard downAt != nil else { return }
+        if dragging { onDragEnd?(); return }
+        if event.clickCount == 2 { onDoubleClick?(); return }
+        guard event.clickCount == 1 else { return }
+        // A double click opens sessions without also granting a pet.
+        pendingClick = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(NSEvent.doubleClickInterval))
+            guard !Task.isCancelled, let self, window?.isVisible == true else { return }
+            onClick?()
+        }
     }
 
     override func menu(for event: NSEvent) -> NSMenu? { makeMenu?() }

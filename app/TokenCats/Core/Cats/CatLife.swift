@@ -147,24 +147,3 @@ final class CatLife {
     private static let sleep = [(0.0,0.0), (0.72,0.48), (1.35,1), (2.02,1), (2.28,0.14), (2.7,0.24),
                                 (3.46,0.82), (3.8,1), (4.78,1), (5.14,0)]
 }
-
-/// A single pass is a look. Travel that doubles back over the cat is a stroke.
-struct CatStroke {
-    private var origin: CGPoint?
-    private var previous: CGPoint?
-    private var distance = 0.0
-
-    private var lastMove = 0.0
-
-    mutating func moved(to point: CGPoint, now: Double) -> Bool {
-        if now - lastMove > 0.5 { self = CatStroke() }
-        lastMove = now
-        defer { previous = point }
-        guard let start = origin, let last = previous else {
-            origin = point
-            return false
-        }
-        distance += hypot(point.x - last.x, point.y - last.y)
-        return distance > 40 && distance - hypot(point.x - start.x, point.y - start.y) > 10
-    }
-}

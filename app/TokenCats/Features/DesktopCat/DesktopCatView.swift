@@ -40,17 +40,19 @@ struct DesktopCatView: View {
                 DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            DesktopCatSurface(onClick: onTap, onDragTo: { dragging = true; onDragTo($0) },
+            DesktopCatSurface(onClick: pet, onDragTo: { dragging = true; onDragTo($0) },
                               onDragEnd: { dragging = false; onDragEnd() },
                               onHover: { hovering in
                                   DesktopCatUsageModel.shared.hovering = hovering
                                   if hovering { DesktopCatUsageModel.shared.refreshTokens() }
                               },
-                              onStroke: stroke, menu: makeMenu)
+                              onDoubleClick: onTap, menu: makeMenu)
         }
         .frame(width: side + Self.margin, height: side + Self.margin)
         .accessibilityElement()
-        .accessibilityLabel("Open sessions and usage")
+        .accessibilityLabel("Pet a cat")
+        .accessibilityAction { pet() }
+        .accessibilityAction(named: Text("Open sessions and usage")) { onTap() }
         .accessibilityAddTraits(.isButton)
         .onReceive(hub.$desktopCompletion.dropFirst().compactMap { $0 }) { reaction in
             // A sub-agent finishing while its terminal's main session still works is not the news.
@@ -150,9 +152,7 @@ struct DesktopCatView: View {
 
     // MARK: Petting
 
-    /// Stroking is pointer travel over the cat. It takes a little travel to start, so crossing the cat on the
-    /// way elsewhere does nothing; a heart floats once per `CatHeartInteraction.cooldown`, as in the room.
-    private func stroke() {
+    private func pet() {
         guard let id = model.cat?.id else { return }
         let now = Date()
         let wasPetting = now < petUntil
