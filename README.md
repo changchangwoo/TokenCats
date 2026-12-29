@@ -41,7 +41,6 @@
 
 - With the notch closed, the cats sit on either side of it.
 - Hover the notch and the room opens. The cats walk around, groom themselves, and float a heart when you pet them.
-- Pet a cat or give it churu and its bond level climbs toward 99. You can give each cat its own name, too.
 - Below the room you can see your churu, today's tokens, your Claude and Codex usage limits, and whether each service is up.
 
 ### A cat on your desktop
@@ -53,7 +52,6 @@ Right-click a cat and choose **Take to desktop**. It sits beside your work and k
 </p>
 
 - 💬 It tells you when an agent finishes, fails, or is waiting for you.
-- 🚨 It speaks up when a usage limit passes 70% and 90%.
 - 👆 Click the cat to see today’s sessions, then click a session to jump to its terminal. Press and hold the cat to pet it.
 - 🖐️ Drag it anywhere. Right-click to resize it or send it back to the notch.
 
@@ -119,8 +117,6 @@ Pause the pointer near your cat. At first, it follows with its eyes. As your bon
 <td>
 
 Choose from nine backgrounds and props, and pick what goes on your card (token counts, the year of squares).
-- Tap a background in the collection and the room changes right away.
-- Four cats live in the room; the rest wait in the collection.
 
 </td>
 </tr>
@@ -175,8 +171,7 @@ Look for **Dragon Li** in the Rare tier and **Panda Cat** in the Unique tier.
 brew install --cask changchangwoo/tap/tokencats
 ```
 
-- Runs on macOS 14 or later. On a Mac without a notch, it sits at menu bar height.
-- The app updates itself: once a day it looks for a new version and asks before installing. You can also run `brew upgrade --cask tokencats`.
+Runs on macOS 14 or later. On a Mac without a notch, it sits at menu bar height.
 
 <details>
 <summary>If it won't install or open</summary>
