@@ -12,11 +12,55 @@ final class CatIdleArt {
         let eyes: [CGRect]
         let pupils: [CGRect]
 
+        static func blinkFrame(_ coat: String) -> Int { coat == "black" ? 8 : 3 }
+
         static func forCoat(_ coat: String) -> Self? {
-            guard coat == "black" else { return nil }
-            return Layout(center: 44, chin: 60, tailX: 64, tailTop: 56, tailRoot: 80,
-                          eyes: [CGRect(x: 24,y: 38,width: 16,height: 15), CGRect(x: 49,y: 38,width: 15,height: 15)],
-                          pupils: [CGRect(x: 32,y: 42,width: 5,height: 9), CGRect(x: 52,y: 42,width: 5,height: 9)])
+            // Each pair shares width, top and height. First two values are the left edges.
+            func pair(_ left: Int, _ right: Int, _ width: Int, _ top: Int, _ height: Int) -> [CGRect] {
+                [left, right].map { CGRect(x: $0, y: top, width: width, height: height) }
+            }
+            switch coat {
+            case "black":
+                return Layout(center: 44, chin: 60, tailX: 64, tailTop: 56, tailRoot: 77,
+                              eyes: pair(24, 49, 16, 38, 15), pupils: pair(32, 52, 5, 42, 9))
+            case "cheese":
+                return Layout(center: 40, chin: 59, tailX: 64, tailTop: 57, tailRoot: 80,
+                              eyes: pair(19, 45, 16, 38, 15), pupils: pair(27, 48, 5, 41, 10))
+            case "cream":
+                return Layout(center: 42, chin: 61, tailX: 65, tailTop: 57, tailRoot: 76,
+                              eyes: pair(20, 47, 17, 36, 15), pupils: pair(28, 51, 6, 40, 9))
+            case "dragon-li":
+                return Layout(center: 41, chin: 57, tailX: 64, tailTop: 60, tailRoot: 81,
+                              eyes: pair(22, 46, 15, 36, 14), pupils: pair(28, 50, 5, 38, 10))
+            case "foxfire":
+                return Layout(center: 46, chin: 60, tailX: 66, tailTop: 56, tailRoot: 76,
+                              eyes: pair(27, 51, 14, 37, 14), pupils: pair(34, 54, 5, 40, 10))
+            case "norwegian":
+                return Layout(center: 37, chin: 56, tailX: 64, tailTop: 50, tailRoot: 62,
+                              eyes: pair(20, 42, 14, 35, 14), pupils: pair(26, 46, 5, 38, 9))
+            case "panda":
+                return Layout(center: 41, chin: 59, tailX: 62, tailTop: 59, tailRoot: 82,
+                              eyes: pair(24, 46, 14, 37, 13), pupils: pair(30, 49, 4, 39, 10))
+            case "siamese":
+                return Layout(center: 40, chin: 59, tailX: 64, tailTop: 57, tailRoot: 78,
+                              eyes: pair(22, 45, 15, 37, 16), pupils: pair(29, 48, 6, 41, 10))
+            case "sphynx":
+                return Layout(center: 43, chin: 57, tailX: 69, tailTop: 56, tailRoot: 82,
+                              eyes: pair(23, 48, 15, 37, 15), pupils: pair(30, 51, 6, 40, 9))
+            case "split":
+                return Layout(center: 40, chin: 58, tailX: 66, tailTop: 57, tailRoot: 79,
+                              eyes: pair(18, 45, 16, 35, 15), pupils: pair(25, 48, 8, 37, 11))
+            case "tabby":
+                return Layout(center: 40, chin: 60, tailX: 65, tailTop: 57, tailRoot: 79,
+                              eyes: pair(20, 46, 15, 38, 16), pupils: pair(28, 49, 5, 40, 11))
+            case "tuxedo":
+                return Layout(center: 40, chin: 58, tailX: 65, tailTop: 56, tailRoot: 79,
+                              eyes: pair(19, 45, 16, 36, 15), pupils: pair(27, 49, 5, 38, 10))
+            case "white":
+                return Layout(center: 39, chin: 58, tailX: 65, tailTop: 55, tailRoot: 77,
+                              eyes: pair(19, 44, 16, 35, 16), pupils: pair(27, 46, 7, 38, 10))
+            default: return nil
+            }
         }
     }
 
@@ -53,15 +97,26 @@ final class CatIdleArt {
     init?(coat: String, idle: CGImage, groom: CGImage) {
         guard let l = Layout.forCoat(coat), let source = Self.pixels(idle), let shut = Self.pixels(groom) else { return nil }
         var face = source, body = source, curl = [UInt32](repeating: 0, count: source.count)
+        var boundary = 0
         for i in source.indices {
             let x = i % 96, y = i / 96
-            if y >= l.tailTop && x >= l.tailX && y < l.tailRoot && (y >= l.chin || x > l.tailX + 3) {
+            if x == 0 {
+                // Follow the transparent gap where the haunch widens toward the tail.
+                boundary = (l.tailX-1...l.tailX+7).first { source[i+$0] == 0 } ?? l.tailX
+            }
+            if coat == "foxfire" && y >= 32 && ((y < 56 && (x < 19 || x >= 74)) || (y >= 56 && x < 25)) {
+                face[i] = 0
+            } else if y >= l.tailTop && y < l.tailRoot && x >= boundary {
                 curl[i] = source[i]
                 face[i] = 0
                 body[i] = 0
             } else if y < l.chin {
                 body[i] = 0
             } else { face[i] = 0 }
+        }
+        // Extend the neck behind the chin with the coat's own fur.
+        for x in (l.center-9)...(l.center+9) {
+            for y in (l.chin-6)..<l.chin { body[y*96+x] = source[l.chin*96+x] }
         }
         guard let torso = Self.image(body), let tail = Self.image(curl) else { return nil }
         self.layout = l
@@ -81,19 +136,24 @@ final class CatIdleArt {
             let towardsNose = i == 0 ? key.x > 0 : key.x < 0
             let dx = towardsNose ? key.x / 2 : key.x
             let dy = key.y
-            let green = head[Int(pupil.midY)*96 + (i == 0 ? Int(pupil.minX)-2 : Int(pupil.maxX)+1)]
-            let fur = head[(Int(rect.minY)-2)*96 + center]
+            let iris = head[Int(pupil.midY)*96 + (i == 0 ? Int(pupil.minX)-2 : Int(pupil.maxX)+1)]
+
             for y in Int(rect.minY)..<Int(rect.maxY) {
                 for x in Int(rect.minX)..<Int(rect.maxX) {
                     let k = y*96+x
+                    let edge = abs(Double(x) - rect.midX) / rect.width
+                    let height = rect.height * (1 - Double(key.lid) / 6) * (0.5 - edge * edge)
                     if key.lid >= 6 {
                         data[k] = closed[k]
-                    } else if y < Int(rect.minY) + key.lid * 3 / 2 || y >= Int(rect.maxY) - key.lid {
-                        data[k] = fur
+                    } else if key.lid > 0 && abs(Double(y) - rect.midY) > height {
+                        let row = y < Int(rect.midY) ? min(y, Int(rect.minY)+2) : max(y, Int(rect.maxY)-2)
+                        data[k] = closed[row*96+x]
                     } else if dx != 0 || dy != 0 {
                         // Restore the entire original footprint, including the light and shaded pupil rim.
-                        if pupil.contains(CGPoint(x: x, y: y)) { data[k] = green }
-                        if pupil.contains(CGPoint(x: x-dx, y: y-dy)), data[k] & 255 > 100 {
+                        if pupil.contains(CGPoint(x: x, y: y)) { data[k] = iris }
+                        let u = (Double(x) + 0.5 - rect.midX) / rect.width
+                        let v = (Double(y) + 0.5 - rect.midY) / rect.height
+                        if u*u + v*v < 0.20, pupil.contains(CGPoint(x: x-dx, y: y-dy)), (data[k] >> 8) & 255 > 95 {
                             data[k] = head[(y-dy)*96+x-dx]
                         }
                     }
@@ -138,14 +198,21 @@ final class CatIdleArt {
             return
         }
         let x = Double(layout.center), y = Double(layout.chin)
-        layer(tail, Double(layout.tailX+9), Double(layout.tailRoot-2), pose.tail * 1.65, 0, 0)
-        // The head can uncover the neck. Only fill behind the chin, leaving the paws fixed.
-        ctx.setFillColor(gray: 0.14, alpha: 1)
-        ctx.fill(CGRect(x: x-11, y: y-6, width: 22, height: 9))
+        // Shear around the tail root so the join stays flush, even on narrow tails.
         ctx.saveGState()
-        ctx.translateBy(x: 0, y: 94)
-        ctx.scaleBy(x: 1, y: 1 + pose.breath * 0.035)
-        ctx.translateBy(x: 0, y: -94)
+        let swing = pose.tail * 0.028
+        ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: -swing, d: 1, tx: swing * Double(layout.tailRoot), ty: 0))
+        layer(tail, 0, 0, 0, 0, 0)
+        ctx.restoreGState()
+        ctx.saveGState()
+        ctx.clip(to: CGRect(x: 0, y: 56, width: 96, height: 22))
+        ctx.translateBy(x: 0, y: 78)
+        ctx.scaleBy(x: 1, y: 1 + pose.breath * 0.05)
+        ctx.translateBy(x: 0, y: -78)
+        layer(torso, 0, 0, 0, 0, 0)
+        ctx.restoreGState()
+        ctx.saveGState()
+        ctx.clip(to: [CGRect(x: 0, y: 0, width: 96, height: 56), CGRect(x: 0, y: 78, width: 96, height: 18)])
         layer(torso, 0, 0, 0, 0, 0)
         ctx.restoreGState()
         let drop = max(pose.drop, abs(pose.tilt)*0.31 - 3.3)

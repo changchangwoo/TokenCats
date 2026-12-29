@@ -1,3 +1,5 @@
+import Foundation
+import ImageIO
 import Testing
 @testable import TokenCatsCore
 
@@ -47,4 +49,41 @@ struct CatLifeTests {
     #expect(cats[1].idlePose?.eyes.x == 0)
     #expect(cats[0].idlePose?.breath != cats[1].idlePose?.breath)
     #expect(cats[2].idlePose == nil && cats[3].idlePose == nil)
+}
+
+@Test func livingArtPreservesNeutralPoseAndPlantedFeet() throws {
+    let dir = resourcesURL.appendingPathComponent("CatArt")
+    let catalog = try JSONDecoder().decode(CatAssetCatalog.self,
+        from: Data(contentsOf: dir.appendingPathComponent("cat-assets.json")))
+    #expect(CatIdleArt.Layout.forCoat("unknown") == nil)
+    for (coat, asset) in catalog.cats {
+        let source = try #require(CGImageSourceCreateWithURL(dir.appendingPathComponent(asset.sheet) as CFURL, nil))
+        let sheet = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        func frame(_ clip: String, _ index: Int) throws -> CGImage {
+            let frames = try #require(asset.clips[clip])
+            return try #require(sheet.cropping(to: CGRect(x: 96 * frames[index], y: 0, width: 96, height: 96)))
+        }
+        let idle = try frame("idle", 0)
+        let groom = try frame("groom", CatIdleArt.Layout.blinkFrame(coat))
+        let art = try #require(CatIdleArt(coat: coat, idle: idle, groom: groom))
+        let original = try #require(CatIdleArt.pixels(idle))
+        func rendered(_ pose: IdlePose) throws -> [UInt32] {
+            let ctx = try #require(CGContext(data: nil, width: 96, height: 96, bitsPerComponent: 8,
+                bytesPerRow: 384, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            ctx.translateBy(x: 0, y: 96)
+            ctx.scaleBy(x: 1, y: -1)
+            art.draw(pose, in: ctx, rect: CGRect(x: 0, y: 0, width: 96, height: 96))
+            let image = try #require(ctx.makeImage())
+            return try #require(CatIdleArt.pixels(image))
+        }
+        let neutral = try rendered(IdlePose())
+        #expect(neutral.elementsEqual(original), "Neutral pose for \(coat)")
+        for lid in [0, 3, 6] {
+            let pose = IdlePose(breath: 1, drop: -1, tilt: 9, tail: 6, eyes: .init(x: -3, y: 1, lid: lid))
+            let pixels = try rendered(pose)
+            #expect(pixels.suffix(96 * 12).elementsEqual(original.suffix(96 * 12)), "Feet for \(coat)")
+            #expect(!pixels.elementsEqual(original))
+        }
+    }
 }
