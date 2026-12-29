@@ -77,6 +77,21 @@ struct CatLifeTests {
         let neutral = try rendered(IdlePose())
         #expect(neutral.elementsEqual(original), "Neutral pose for \(coat)")
         let layout = try #require(CatIdleArt.Layout.forCoat(coat))
+        // Each vacated pupil edge must match its own iris row, including during diagonal looks.
+        let edges: [String: (row: Int, left: Int, leftIris: Int, right: Int, rightIris: Int)] = [
+            "cheese": (46, 32, 25, 48, 55), "foxfire": (44, 38, 32, 54, 60),
+            "norwegian": (42, 31, 25, 47, 52), "siamese": (45, 34, 27, 48, 54),
+            "split": (42, 32, 24, 48, 56), "tuxedo": (43, 32, 25, 49, 56)
+        ]
+        if let edge = edges[coat] {
+            let row = 96 * edge.row
+            for y in -1...1 {
+                let left = try rendered(IdlePose(eyes: .init(x: -3, y: y)))
+                let right = try rendered(IdlePose(eyes: .init(x: 3, y: y)))
+                #expect(left[row+edge.left] == original[row+edge.leftIris], "Left gaze for \(coat)")
+                #expect(right[row+edge.right] == original[row+edge.rightIris], "Right gaze for \(coat)")
+            }
+        }
         // Ear twitches must not cut through the forehead, even between the two ears.
         for ear in [-1, 2, 4] {
             let ears = try rendered(IdlePose(eyes: .init(leftEar: ear, rightEar: ear)))

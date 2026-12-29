@@ -64,6 +64,66 @@ final class CatIdleArt {
         }
     }
 
+    /// Per scanline pupil bounds include the highlight and shaded edge, but exclude the eyelid.
+    private struct Pupil {
+        let top: Int
+        let irisX: Int
+        let rows: [ClosedRange<Int>]
+
+        func contains(_ x: Int, _ y: Int) -> Bool {
+            rows.indices.contains(y-top) && rows[y-top].contains(x)
+        }
+
+        static func pair(for coat: String) -> [Self]? {
+            switch coat {
+            case "cheese":
+                return [
+                    Self(top: 41, irisX: 25, rows: [30...31, 29...31, 27...32, 27...32, 27...32, 27...32,
+                                                   27...32, 27...32, 27...32, 28...31, 29...30]),
+                    Self(top: 41, irisX: 55, rows: [49...50, 49...51, 48...51, 48...52, 48...52, 48...52,
+                                                   48...52, 48...52, 48...52, 48...51, 49...50])
+                ]
+            case "foxfire":
+                return [
+                    Self(top: 40, irisX: 32, rows: [34...37, 34...37, 34...37, 34...38, 34...38,
+                                                   34...38, 34...38, 34...38, 34...37, 37...37]),
+                    Self(top: 40, irisX: 60, rows: [55...57, 55...58, 54...58, 54...58, 54...58,
+                                                   54...58, 54...58, 54...58, 55...58, 55...57])
+                ]
+            case "norwegian":
+                return [
+                    Self(top: 38, irisX: 25, rows: [28...29, 26...30, 26...30, 26...31, 26...31, 26...30,
+                                                   26...30, 27...30, 27...30]),
+                    Self(top: 38, irisX: 52, rows: [48...50, 47...51, 47...51, 47...51, 47...51, 47...51,
+                                                   47...51, 47...50, 48...49])
+                ]
+            case "siamese":
+                return [
+                    Self(top: 41, irisX: 27, rows: [30...32, 29...34, 29...34, 29...34, 29...34,
+                                                   29...34, 29...34, 29...34, 29...33, 30...32]),
+                    Self(top: 41, irisX: 54, rows: [49...51, 48...52, 48...52, 48...52, 48...52,
+                                                   48...52, 48...52, 48...52, 49...51, 50...50])
+                ]
+            case "split":
+                return [
+                    Self(top: 37, irisX: 24, rows: [27...31, 26...31, 25...32, 25...32, 25...32,
+                                                   25...32, 25...32, 25...32, 26...31, 27...30]),
+                    Self(top: 37, irisX: 56, rows: [52...54, 48...55, 48...55, 48...55, 48...55,
+                                                   48...55, 48...55, 48...55, 49...54, 50...53])
+                ]
+            case "tuxedo":
+                return [
+                    Self(top: 40, irisX: 25, rows: [28...31, 27...32, 27...32, 27...32, 26...32,
+                                                   26...32, 27...31, 28...31, 28...30]),
+                    Self(top: 39, irisX: 56, rows: [50...52, 50...53, 49...54, 49...54, 49...54, 49...54,
+                                                   49...54, 49...54, 50...53, 50...51])
+                ]
+            default: return nil
+            }
+        }
+    }
+
+    private let pupils: [Pupil]?
     private let layout: Layout
     private let original: CGImage
     private let head: [UInt32]
@@ -128,6 +188,7 @@ final class CatIdleArt {
             }
         }
         guard let torso = Self.image(body), let tail = Self.image(curl) else { return nil }
+        pupils = Pupil.pair(for: coat)
         self.layout = l
         original = idle
         head = face
@@ -281,6 +342,24 @@ final class CatIdleArt {
                         }
                     }
                     if dx != 0 || dy != 0 {
+                        if let mask = pupils?[i] {
+                            if mask.contains(x, y) {
+                                data[k] = head[y*96+mask.irisX]
+                            }
+                            if mask.contains(x-dx, y-dy), y >= mask.top {
+                                let sample = head[(y-dy)*96+x-dx]
+                                // Leave iris gradients in place as the highlight travels with the pupil.
+                                let dark = (sample >> 8) & 255 < 145 && (sample >> 16) & 255 < 160
+                                let glint = sample & 255 > 170 && (sample >> 16) & 255 > 180
+                                guard dark || glint else { continue }
+                                let r = Int(data[k] & 255), g = Int(data[k] >> 8 & 255), b = Int(data[k] >> 16 & 255)
+                                // Only the yellow or blue iris can receive the moving pupil.
+                                if (g >= r-14 && g > b+36) || (b > r+45 && g > r+20) {
+                                    data[k] = sample
+                                }
+                            }
+                            continue
+                        }
                         // Restore the entire original footprint, including the light and shaded pupil rim.
                         if pupil.contains(CGPoint(x: x, y: y)) { data[k] = iris }
                         if u*u + v*v < 0.20, pupil.contains(CGPoint(x: x-dx, y: y-dy)), (data[k] >> 8) & 255 > 95 {
