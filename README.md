@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="A black cat greets you, the notch opens, and the room becomes a GitHub profile card."></a>
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="720" alt="A black cat greets you. The notch opens to show four cats in Moonlit Town, usage limits and token totals, then the room appears on a GitHub profile card."></a>
 </p>
 
 <p align="center">

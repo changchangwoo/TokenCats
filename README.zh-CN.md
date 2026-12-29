@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="840" alt="黑猫向你眨眼，刘海里的房间展开，变成一张 GitHub 个人主页卡片。"></a>
+  <a href="docs/readme/hero.mp4"><img src="docs/readme/hero.gif" width="720" alt="黑猫向你眨眼，刘海展开，露出月下水乡里的四只猫、使用限额和 Token 用量。随后，猫咪的房间出现在 GitHub 个人主页卡片上。"></a>
 </p>
 
 <p align="center">
