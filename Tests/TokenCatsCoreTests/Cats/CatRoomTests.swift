@@ -152,7 +152,7 @@ struct CatRoomTests {
                 CatResidentRecord(id: "test-1", coat: coat),
             ]))
             var previousX = room.step(dt: 0, now: 0, width: 600)[0].x
-            for tick in 1...100 {
+            for tick in 1...260 {
                 let cat = room.step(dt: 0.125, now: Double(tick) * 0.125,
                                     width: 600)[0]
                 if cat.clip == .walkRight { return cat.x - previousX }

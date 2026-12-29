@@ -5,10 +5,11 @@ enum CatClip: String, Sendable { case idle, walkRight, walkLeft, groom }
 /// One resident cat: where it is and which pose of which clip it shows. Poses are named by clip and position in
 /// the clip; `cat-assets.json` maps them to sheet frames, so the sheet layout never leaks in here.
 struct CatRoomMotion: Sendable {
-    private static let restDuration = 28.0
+    static let initialSharedRest = 30.0
     private static let walkDuration = 1.2
     private static let walkSpeed = 60.0
-    private static let sharedRestDurations = [7.0, 9.5, 11.0, 8.0, 10.0]
+    private static let sharedRestDurations = [21.0, 26.0, 33.0, 24.0, 29.0]
+    private static let sharedGroomStarts = [12.0]
     private static let groomStarts = [4.0, 10.5, 17.0, 23.5]
     /// Each of the ten poses lasts at least 1/8 second. At 4 fps the bout stretches so
     /// battery saver still shows every pose instead of jumping over half of them.
@@ -35,7 +36,7 @@ struct CatRoomMotion: Sendable {
     /// do not groom and walk in lockstep.
     init(x: Double, restOffset: Double, walksRightFirst: Bool, rhythmSeed: Int = 0) {
         self.x = x
-        restDuration = 10.0
+        restDuration = Self.initialSharedRest
         sharedRoom = true
         self.rhythmSeed = rhythmSeed
         phaseTime = min(max(0, restOffset), restDuration - 0.1)
@@ -121,7 +122,7 @@ struct CatRoomMotion: Sendable {
             // Grooming is part of resting, so it also happens before the first walk.
             let continuingGroom = clip == .groom
             show(.idle)
-            for start in Self.groomStarts {
+            for start in sharedRoom ? Self.sharedGroomStarts : Self.groomStarts {
                 let elapsed = phaseTime - start
                 let poseDuration = continuingGroom ? groomPoseDuration : max(Self.minimumGroomPoseDuration, dt)
                 if elapsed >= 0 && elapsed < 10 * poseDuration {

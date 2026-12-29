@@ -194,7 +194,7 @@ struct CatRoom: Sendable {
         residents = records.enumerated().map { index, record in
             // Stagger rests so housemates groom and walk at different moments.
             CatResident(record: record,
-                        motion: CatRoomMotion(x: 80, restOffset: Double(index) * 10.0 / Double(max(1, count)),
+                        motion: CatRoomMotion(x: 80, restOffset: Double(index) * CatRoomMotion.initialSharedRest / Double(max(1, count)),
                                               walksRightFirst: index % 2 == 0, rhythmSeed: index))
         }
     }
@@ -292,7 +292,7 @@ struct CatRoom: Sendable {
         let newcomers = arriving.enumerated().map { offset, record in
             let index = kept.count + offset
             return CatResident(record: record,
-                               motion: CatRoomMotion(x: 80, restOffset: Double(index) * 10.0 / Double(max(1, total)),
+                               motion: CatRoomMotion(x: 80, restOffset: Double(index) * CatRoomMotion.initialSharedRest / Double(max(1, total)),
                                                      walksRightFirst: index % 2 == 0, rhythmSeed: index))
         }
         let previouslyVisible = Set(residents.prefix(visibleCount).map(\.id))
