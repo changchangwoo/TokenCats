@@ -9,7 +9,6 @@ struct DesktopCatView: View {
     @State private var clip = "idle"
     @State private var frame = 0
     @State private var animation: Task<Void, Never>?
-    @State private var idleLife: Task<Void, Never>?
     @State private var petUntil = Date.distantPast
     @State private var life: CatLife?
     @State private var dragging = false
@@ -77,11 +76,20 @@ struct DesktopCatView: View {
                 say(.needsApproval, about: id)
             }
         }
-        .onAppear(perform: startIdleLife)
-        .onDisappear {
-            animation?.cancel()
-            idleLife?.cancel()
+        .task(id: clip) {
+            guard clip == "idle" else { return }
+            // Every return from petting or a completion groom starts a fresh quiet interval.
+            try? await Task.sleep(for: .seconds(Double.random(in: 35...60)))
+            while !Task.isCancelled {
+                if animation == nil, model.visibleCatID != nil, !dragging,
+                   reduceMotion || life?.canAutoGroom != false {
+                    groom()
+                    return
+                }
+                try? await Task.sleep(for: .seconds(1))
+            }
         }
+        .onDisappear { animation?.cancel() }
     }
 
     // MARK: Status
@@ -127,27 +135,6 @@ struct DesktopCatView: View {
         clip = "idle"
         frame = 0
         animation = nil
-    }
-
-    /// Seconds of sitting still between two grooms.
-    private static let groomCooldown = 10.0
-
-    /// Grooms by itself, so the cat is not a still picture between agent events. The cooldown counts from the end
-    /// of whatever it was last doing, so petting or a completion groom pushes the next one back.
-    private func startIdleLife() {
-        idleLife?.cancel()
-        idleLife = Task { @MainActor in
-            var restingSince = Date()
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
-                if animation != nil { restingSince = Date(); continue }
-                if Date().timeIntervalSince(restingSince) >= Self.groomCooldown, model.visibleCatID != nil,
-                   !dragging, reduceMotion || life?.isBusy != true {
-                    groom()
-                    restingSince = Date()
-                }
-            }
-        }
     }
 
     // MARK: Petting

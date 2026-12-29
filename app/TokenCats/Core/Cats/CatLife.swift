@@ -30,6 +30,7 @@ final class CatLife {
     private var head = RoomPoint(x: 0, y: 0)
     private var lastPointer: RoomPoint?
     private var attentionUntil = 0.0
+    var canAutoGroom: Bool { !isBusy && elapsed >= attentionUntil + 5 }
     private var closeSince: Double?
     private var curiousAt = -100.0
     private var turnSide = 1.0

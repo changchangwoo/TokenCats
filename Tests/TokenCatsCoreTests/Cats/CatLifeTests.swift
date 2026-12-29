@@ -240,3 +240,19 @@ struct CatLifeTests {
         #expect(rest.eyes == IdlePose.Eyes() && rest.lean == 0 && rest.tilt == 0 && rest.tail == 0)
     }
 }
+
+@Test func automaticGroomingWaitsAfterPointerAttention() {
+    let cat = CatLife(id: "resident")
+    let point = RoomPoint(x: 40, y: -15)
+    for frame in 0..<110 {
+        _ = cat.step(now: Double(frame)/10, pointer: frame < 62 ? point : nil, bond: 99)
+        #expect(!cat.canAutoGroom)
+    }
+    let ready = (110...125).contains { frame in
+        _ = cat.step(now: Double(frame)/10, pointer: nil, bond: 99)
+        return cat.canAutoGroom
+    }
+    #expect(ready)
+    _ = cat.step(now: 12.6, pointer: point, bond: 99)
+    #expect(!cat.canAutoGroom)
+}
