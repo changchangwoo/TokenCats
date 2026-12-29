@@ -5618,19 +5618,19 @@
         }
       }
     },
-    "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click to pet, double-click for sessions and usage, or right-click for size and more.": {
+    "One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click for sessions and usage, press and hold to pet, or right-click for size and more.": {
       "extractionState": "manual",
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 쓰다듬고, 더블클릭하면 세션과 사용량을 볼 수 있어요. 우클릭하면 크기 같은 메뉴가 나와요."
+            "value": "방 고양이 한 마리가 데스크탑에 앉아 Claude Code나 Codex 작업이 끝났을 때, 실패했을 때, 확인이 필요할 때 알려 줘요. 클릭하면 세션과 사용량을 볼 수 있고, 길게 누르면 쓰다듬을 수 있어요. 우클릭하면 크기 같은 메뉴가 나와요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "房间里的一只猫会坐在你的桌面上，在 Claude Code 或 Codex 完成任务、失败或需要你确认时提醒你。单击抚摸，双击查看会话与用量，右键点击可调整大小等。"
+            "value": "房间里的一只猫会坐在你的桌面上，在 Claude Code 或 Codex 完成任务、失败或需要你确认时提醒你。单击查看会话与用量，长按抚摸，右键点击可调整大小等。"
           }
         }
       }

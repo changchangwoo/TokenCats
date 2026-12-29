@@ -56,7 +56,7 @@ struct GeneralSettings: View {
                 Toggle("Meow on completion", isOn: Binding(get: { desktop.selection.soundEnabled },
                                                            set: { desktop.setSound($0) }))
             } footer: {
-                Text("One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click to pet, double-click for sessions and usage, or right-click for size and more.")
+                Text("One cat from the room sits on your desktop and tells you when Claude Code or Codex finishes, fails or needs you. Click for sessions and usage, press and hold to pet, or right-click for size and more.")
                     .foregroundStyle(.secondary)
             }
             Section("Startup") {

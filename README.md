@@ -55,7 +55,7 @@ Right-click a cat and choose **Take to desktop**. It sits beside your work and k
 
 - 💬 It tells you when an agent finishes, fails, or is waiting for you.
 - 🚨 It speaks up when a usage limit passes 70% and 90%.
-- 👆 Click to pet the cat. Double-click to see today’s sessions, then click a session to jump to its terminal.
+- 👆 Click the cat to see today’s sessions, then click a session to jump to its terminal. Press and hold the cat to pet it.
 - 🖐️ Drag it anywhere. Right-click to resize it or send it back to the notch.
 
 </td>

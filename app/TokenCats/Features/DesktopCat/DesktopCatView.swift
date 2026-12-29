@@ -41,19 +41,19 @@ struct DesktopCatView: View {
                 DesktopCatHeart(scale: max(1, side / 96)) { hearts.removeAll { $0 == id } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            DesktopCatSurface(onClick: pet, onDragTo: { dragging = true; onDragTo($0) },
+            DesktopCatSurface(onClick: onTap, onDragTo: { dragging = true; onDragTo($0) },
                               onDragEnd: { dragging = false; onDragEnd() },
                               onHover: { hovering in
                                   DesktopCatUsageModel.shared.hovering = hovering
                                   if hovering { DesktopCatUsageModel.shared.refreshTokens() }
                               },
-                              onDoubleClick: onTap, menu: makeMenu)
+                              onLongPress: pet, menu: makeMenu)
         }
         .frame(width: side + Self.margin, height: side + Self.margin)
         .accessibilityElement()
-        .accessibilityLabel("Pet a cat")
-        .accessibilityAction { pet() }
-        .accessibilityAction(named: Text("Open sessions and usage")) { onTap() }
+        .accessibilityLabel("Open sessions and usage")
+        .accessibilityAction { onTap() }
+        .accessibilityAction(named: Text("Pet a cat")) { pet() }
         .accessibilityAddTraits(.isButton)
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { note in
             guard let window = note.object as? NSWindow, DesktopCatPanel.shared.ownsCatWindow(window) else { return }

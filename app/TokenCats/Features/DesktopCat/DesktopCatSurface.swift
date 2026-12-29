@@ -9,7 +9,7 @@ struct DesktopCatSurface: NSViewRepresentable {
     let onDragTo: (NSPoint) -> Void
     let onDragEnd: () -> Void
     let onHover: (Bool) -> Void
-    let onDoubleClick: () -> Void
+    let onLongPress: () -> Void
     let menu: () -> NSMenu
 
     func makeNSView(context: Context) -> DesktopCatSurfaceView { DesktopCatSurfaceView() }
@@ -19,7 +19,7 @@ struct DesktopCatSurface: NSViewRepresentable {
         view.onDragTo = onDragTo
         view.onDragEnd = onDragEnd
         view.onHover = onHover
-        view.onDoubleClick = onDoubleClick
+        view.onLongPress = onLongPress
         view.makeMenu = menu
     }
 }
@@ -29,12 +29,12 @@ final class DesktopCatSurfaceView: NSView {
     var onDragTo: ((NSPoint) -> Void)?
     var onDragEnd: (() -> Void)?
     var onHover: ((Bool) -> Void)?
-    var onDoubleClick: (() -> Void)?
+    var onLongPress: (() -> Void)?
     var makeMenu: (() -> NSMenu)?
-    private var downAt: NSPoint?
+    private var downAt: NSPoint = .zero
     private var originAtDown: NSPoint = .zero
-    private var dragging = false
-    private var pendingClick: Task<Void, Never>?
+    private var press = DesktopCatPress()
+    private var pendingHold: Task<Void, Never>?
     private var tracking: NSTrackingArea?
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -57,35 +57,43 @@ final class DesktopCatSurfaceView: NSView {
     }
 
     override func mouseDown(with event: NSEvent) {
-        if event.clickCount > 1 { pendingClick?.cancel() }
+        pendingHold?.cancel()
+        if event.modifierFlags.contains(.control), let menu = makeMenu?() {
+            NSMenu.popUpContextMenu(menu, with: event, for: self)
+            return
+        }
         downAt = NSEvent.mouseLocation
         originAtDown = window?.frame.origin ?? .zero
-        dragging = false
+        press.begin(at: event.timestamp)
+        pendingHold = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(DesktopCatPress.holdTime))
+            guard !Task.isCancelled, let self, window?.isVisible == true,
+                  NSEvent.pressedMouseButtons & 1 != 0, press.hold() else { return }
+            onLongPress?()
+        }
     }
 
     override func mouseDragged(with event: NSEvent) {
-        guard let downAt else { return }
         let now = NSEvent.mouseLocation
-        if !dragging, hypot(now.x - downAt.x, now.y - downAt.y) < 4 { return }
-        dragging = true
+        guard press.drag(distance: hypot(now.x - downAt.x, now.y - downAt.y)) else { return }
+        pendingHold?.cancel()
         onDragTo?(NSPoint(x: originAtDown.x + now.x - downAt.x, y: originAtDown.y + now.y - downAt.y))
     }
 
     override func mouseUp(with event: NSEvent) {
-        defer {
-            downAt = nil
-            dragging = false
+        pendingHold?.cancel()
+        switch press.release(at: event.timestamp, clickCount: event.clickCount) {
+        case .openTray: onClick?()
+        case .pet: onLongPress?()
+        case .endDrag: onDragEnd?()
+        case .none: break
         }
-        guard downAt != nil else { return }
-        if dragging { onDragEnd?(); return }
-        if event.clickCount == 2 { onDoubleClick?(); return }
-        guard event.clickCount == 1 else { return }
-        // A double click opens sessions without also granting a pet.
-        pendingClick = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(NSEvent.doubleClickInterval))
-            guard !Task.isCancelled, let self, window?.isVisible == true else { return }
-            onClick?()
-        }
+    }
+
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        pendingHold?.cancel()
+        press = DesktopCatPress()
+        super.viewWillMove(toWindow: newWindow)
     }
 
     override func menu(for event: NSEvent) -> NSMenu? { makeMenu?() }
