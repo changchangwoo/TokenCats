@@ -6,6 +6,14 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
+- All 13 cats follow your pointer, tilt their heads and nod off.
+- Bond with your cats for slow blinks and the occasional little heart.
+- Click your desktop cat to open sessions or hold to pet it. Rename sessions and spot finished work in green.
+- Cats on your GitHub profile now blink and sway their tails.
+- Large logs use less memory, and hidden desktop cats pause their idle animations.
+
 ## [0.2.1] - 2026-12-29
 
 - Meet Panda Cat and Dragon Li in the adoption box.
@@ -82,7 +90,8 @@ Thanks to [@liyanping36-sketch](https://github.com/liyanping36-sketch) for reque
 First public release. Cats in your MacBook notch that grow on the tokens you spend in Claude Code and Codex, with a
 GitHub profile card.
 
-[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.3.0
 [0.2.1]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.1
 [0.2.0]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.0
 [0.1.7]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.1.7
