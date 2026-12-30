@@ -134,6 +134,7 @@ struct GitHubConnectSection: View {
         if sync.busy { return ProfileCard.needsFirstScan ? "Reading past records…" : "Uploading…" }
         switch sync.state.lastError {
         case ProfileSyncState.reconnectNeeded?: return "Connection expired · reconnect"
+        case _? where sync.state.retriesSoon == true: return "Reading past records…"
         case let error?: return "Failed · retrying in an hour (\(error))"
         case nil:
             guard let uploaded = sync.state.lastUploadAt else { return "Not uploaded yet" }

@@ -49,6 +49,18 @@ struct ProfileSyncPolicyTests {
         #expect(ProfileSyncPolicy.shouldSync(state, now: at(10, 12), catsModified: nil, calendar: seoul))
     }
 
+    @Test func aFailureThatClearsByItselfRetriesAfterAMinute() {
+        var state = connected(uploaded: nil, attempted: at(10, 11), error: "Still reading past records")
+        state.retriesSoon = true
+        #expect(!ProfileSyncPolicy.shouldSync(state, now: at(10, 11).addingTimeInterval(59), catsModified: nil, calendar: seoul))
+        #expect(ProfileSyncPolicy.shouldSync(state, now: at(10, 11, 1), catsModified: nil, calendar: seoul))
+    }
+
+    @Test func aStateSavedWithoutTheRetryMarkStillLoads() throws {
+        let saved = Data(#"{"method":"gh","owner":"neko","repo":"neko","lastError":"offline","readmeInstalled":true}"#.utf8)
+        #expect(try JSONDecoder().decode(ProfileSyncState.self, from: saved).retriesSoon == nil)
+    }
+
     @Test func reconnectNeededStopsSyncing() {
         var state = connected(uploaded: at(10, 9), attempted: at(10, 9), error: ProfileSyncState.reconnectNeeded)
         #expect(!ProfileSyncPolicy.shouldSync(state, now: at(12, 9), catsModified: at(11, 9), calendar: seoul))

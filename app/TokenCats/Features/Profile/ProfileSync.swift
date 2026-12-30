@@ -60,6 +60,7 @@ final class ProfileSync: ObservableObject {
         defer { busy = false }
         state.lastAttemptAt = Date()
         lastProblem = nil
+        state.retriesSoon = nil
         do {
             let api = try await api(method)
             let svg = try await ProfileCard.render(owner: owner)
@@ -78,6 +79,11 @@ final class ProfileSync: ObservableObject {
             state.lastError = AppLanguage.shared.string(ProfileSyncProblem.repoMissing.message)
         } catch ProfileCardError.notReady {
             state.lastError = AppLanguage.shared.string("Still reading past records")
+            state.retriesSoon = true
+            Task {
+                try? await Task.sleep(for: .seconds(ProfileSyncPolicy.retrySoonAfter))
+                await syncIfDue()
+            }
         } catch {
             let problem = ProfileSyncProblem(error)
             lastProblem = problem
