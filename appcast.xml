@@ -3,41 +3,35 @@
     <channel>
         <title>TokenCats</title>
         <item>
-            <title>0.3.0</title>
-            <pubDate>Tue, 29 Dec 2026 19:35:33 +0900</pubDate>
+            <title>0.3.1</title>
+            <pubDate>Wed, 30 Dec 2026 19:21:35 +0900</pubDate>
             <link>https://github.com/changchangwoo/TokenCats</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.3.0</sparkle:fullReleaseNotesLink>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/changchangwoo/TokenCats/releases/tag/v0.3.1</sparkle:fullReleaseNotesLink>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description xml:lang="en"><![CDATA[<ul>
-<li>All 13 cats follow your pointer, tilt their heads and nod off.</li>
-<li>Bond with your cats for slow blinks and the occasional little heart.</li>
-<li>Click your desktop cat to open sessions or hold to pet it. Rename sessions and spot finished work in green.</li>
-<li>Cats on your GitHub profile now blink and sway their tails.</li>
-<li>Large logs use less memory, and hidden desktop cats pause their idle animations.</li>
+<li>GitHub profile cards now upload as soon as you add them to an empty profile repository’s README.</li>
+<li>If TokenCats is still reading past usage, card uploads retry after one minute instead of an hour.</li>
+<li>Fixed stale Claude usage limits that could remain visible after Claude Code stopped reporting them.</li>
 </ul>
 <p>If you like the cats, please <a href="https://github.com/changchangwoo/TokenCats">⭐ star the repo on GitHub</a>. It really helps! 🐟</p>
 ]]></description>
             <description xml:lang="ko"><![CDATA[<ul>
-<li>고양이 13종 모두 커서를 따라보고, 고개를 갸웃하고, 꾸벅꾸벅 졸아요.</li>
-<li>친해지면 천천히 눈인사를 하고 가끔 작은 하트도 띄워요.</li>
-<li>데스크톱 고양이를 클릭하면 세션이 열리고, 꾹 누르면 쓰다듬어요. 세션 이름을 바꿀 수 있고 완료된 작업은 초록색으로 보여요.</li>
-<li>GitHub 프로필에서도 고양이가 눈을 깜빡이고 꼬리를 살랑여요.</li>
-<li>큰 로그를 읽을 때 메모리를 덜 쓰고, 데스크톱 고양이가 가려지면 대기 애니메이션을 멈춰요.</li>
+<li>비어 있던 GitHub 프로필 저장소의 README에 카드를 추가하면 바로 업로드해요.</li>
+<li>과거 사용 기록을 읽는 중이면 한 시간 대신 1분 후에 카드 업로드를 다시 시도해요.</li>
+<li>Claude Code가 더 이상 알려주지 않는 예전 사용 한도가 계속 표시되던 문제를 고쳤어요.</li>
 </ul>
 <p>고양이가 마음에 들었다면 <a href="https://github.com/changchangwoo/TokenCats">GitHub에서 ⭐ 스타</a>를 눌러 주세요. 큰 도움이 돼요! 🐟</p>
 ]]></description>
             <description xml:lang="zh-Hans"><![CDATA[<ul>
-<li>13 种猫咪都会跟着鼠标移动视线、歪头，还会打瞌睡。</li>
-<li>熟悉之后，猫咪会慢慢眨眼打招呼，偶尔还会冒出一颗小爱心。</li>
-<li>单击桌面猫咪打开会话列表，长按摸摸它。会话可以重命名，已完成的任务会显示为绿色。</li>
-<li>GitHub 个人主页上的猫咪也会眨眼、摇尾巴了。</li>
-<li>读取大日志时更省内存，桌面猫咪被遮挡时会暂停待机动画。</li>
+<li>在空的 GitHub 个人主页仓库中将卡片添加到 README 后，卡片会立即上传。</li>
+<li>如果还在读取历史用量，卡片上传会在 1 分钟后重试，无需再等 1 小时。</li>
+<li>修复了 Claude Code 停止报告某项用量限制后，旧数据仍会显示的问题。</li>
 </ul>
 <p>喜欢这些猫咪的话，欢迎在 <a href="https://github.com/changchangwoo/TokenCats">GitHub 上给我们一颗星</a>！🐟</p>
 ]]></description>
-            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.3.0/TokenCats-0.3.0.zip" length="17715727" type="application/octet-stream" sparkle:edSignature="jFfty4iWZ4YwMhnK+Qjnjp//RoPpDFxoDo7aepmycu1M+Cz7E8nFpdO0ilw3NvoBHoDh687MSZXa/An9j85kAg=="/>
+            <enclosure url="https://github.com/changchangwoo/TokenCats/releases/download/v0.3.1/TokenCats-0.3.1.zip" length="17726483" type="application/octet-stream" sparkle:edSignature="Kju8dXHxa+mUthLKitO/0/KlLqLr3o+1Rn0m0xWKnIsd6jvzP5RUtXvuHfbhJLSaAaZgA9AWpABzgO937UXCBw=="/>
         </item>
     </channel>
 </rss>

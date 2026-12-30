@@ -6,6 +6,12 @@ versions follow [Semantic Versioning](https://semver.org/). Each release's notes
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-30
+
+- GitHub profile cards now upload as soon as you add them to an empty profile repository’s README.
+- If TokenCats is still reading past usage, card uploads retry after one minute instead of an hour.
+- Fixed stale Claude usage limits that could remain visible after Claude Code stopped reporting them.
+
 ## [0.3.0] - 2026-12-29
 
 - All 13 cats follow your pointer, tilt their heads and nod off.
@@ -90,7 +96,8 @@ Thanks to [@liyanping36-sketch](https://github.com/liyanping36-sketch) for reque
 First public release. Cats in your MacBook notch that grow on the tokens you spend in Claude Code and Codex, with a
 GitHub profile card.
 
-[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/changchangwoo/TokenCats/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.3.1
 [0.3.0]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.3.0
 [0.2.1]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.1
 [0.2.0]: https://github.com/changchangwoo/TokenCats/releases/tag/v0.2.0
