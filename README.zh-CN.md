@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="#安装">安装</a> · <a href="#装扮你的-github-个人主页">装扮你的 GitHub 个人主页</a> · <a href="docs/readme/hero.mp4">观看 17 秒演示 · MP4</a>
+  <a href="#安装">安装</a> · <a href="#装扮你的-github-个人主页">装扮你的 GitHub 个人主页</a>
 </p>
 
 <hr>
@@ -156,7 +156,7 @@ Orca、终端（Terminal.app）、iTerm2、WezTerm 和 cmux，以及其中的 tm
 ### 可爱的猫咪在等你！
 
 打开领养盒，就会按稀有度出现一只猫咪。
-你有机会领养到稀有的 **狸花喵** 和特殊的 **熊猫喵**。
+这次会遇见哪只小猫呢？是不是有点小激动？
 
 | 稀有度 | 出现概率 | 猫咪 |
 |---|---|---|

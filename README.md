@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#customize-your-github-profile">Customize your GitHub profile</a> · <a href="docs/readme/hero.mp4">Watch the 17-second demo · MP4</a>
+  <a href="#install">Install</a> · <a href="#customize-your-github-profile">Customize your GitHub profile</a>
 </p>
 
 <hr>
@@ -156,7 +156,7 @@ The app inserts the block below into your README. You can paste the same thing y
 ### Cute cats waiting for you!
 
 Open an adoption box and a cat comes out, depending on its rarity.
-Look for **Dragon Li** in the Rare tier and **Panda Cat** in the Unique tier.
+Excited to see which cat you’ll meet?
 
 | Rarity | Odds | Cats |
 |---|---|---|
