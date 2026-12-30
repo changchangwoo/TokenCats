@@ -57,5 +57,8 @@
   "The cat room": "猫咪房间",
   "Uploads the card to the catroom branch of your public profile repo (login/login) and keeps it updated. Anyone can see: %@. You can change what shows under Card contents below first.": "把卡片上传到公开个人主页仓库（用户名/用户名）的 catroom 分支，之后自动更新。所有人可见的内容：%@。可以先在下方的“卡片内容”中修改要显示的项目。",
   "Connected. Install the TokenCats App on your profile repo, then click Check again": "已连接。请在个人主页仓库上安装 TokenCats App，然后点击“重新检查”",
-  "Connected. Create your profile repo, then click Check again": "已连接。请创建个人主页仓库，然后点击“重新检查”"
+  "Connected. Create your profile repo, then click Check again": "已连接。请创建个人主页仓库，然后点击“重新检查”",
+  "Added to your README. The card is not uploaded yet": "已添加到 README，卡片尚未上传",
+  "Connected. The card is not uploaded yet": "已连接，卡片尚未上传",
+  "The profile repo is empty. Add the card to your README to upload it": "个人主页仓库是空的。把卡片添加到 README 后即可上传"
 }

@@ -33,7 +33,13 @@ struct GitHubConnectSection: View {
             }
         }
         .confirmationDialog("Add the cat room card to the top of your README?", isPresented: $confirmingReadme) {
-            Button("Add to README") { run { try await sync.installReadme(); notice = "Added the card to your README" } }
+            Button("Add to README") {
+                run {
+                    try await sync.installReadme()
+                    notice = sync.state.cardIsUp ? "Added the card to your README"
+                        : "Added to your README. The card is not uploaded yet"
+                }
+            }
         } message: {
             Text("Adds one image line between <!-- tokencats:start --> and end. Nothing else is changed.")
         }
@@ -120,7 +126,8 @@ struct GitHubConnectSection: View {
 
     private var connectedNotice: LocalizedStringResource {
         if sync.needsAppInstall { return "Connected. Install the TokenCats App on your profile repo, then click Check again" }
-        return sync.repoIsMissing ? "Connected. Create your profile repo, then click Check again" : "Connected. The card is uploaded"
+        if sync.repoIsMissing { return "Connected. Create your profile repo, then click Check again" }
+        return sync.state.cardIsUp ? "Connected. The card is uploaded" : "Connected. The card is not uploaded yet"
     }
 
     private var status: LocalizedStringResource {

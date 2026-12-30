@@ -909,6 +909,23 @@
         }
       }
     },
+    "Added to your README. The card is not uploaded yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "README에 넣었습니다. 카드는 아직 올라가지 않았습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加到 README，卡片尚未上传"
+          }
+        }
+      }
+    },
     "Adds one image line between <!-- tokencats:start --> and end. Nothing else is changed.": {
       "extractionState": "manual",
       "localizations": {
@@ -2724,6 +2741,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已连接。请在个人主页仓库上安装 TokenCats App，然后点击“重新检查”"
+          }
+        }
+      }
+    },
+    "Connected. The card is not uploaded yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결됨. 카드는 아직 올라가지 않았습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接，卡片尚未上传"
           }
         }
       }
@@ -8300,6 +8334,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "原来的设置会备份在 settings.json 旁边。"
+          }
+        }
+      }
+    },
+    "The profile repo is empty. Add the card to your README to upload it": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 레포가 비어 있습니다. README에 카드를 넣으면 올라갑니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人主页仓库是空的。把卡片添加到 README 后即可上传"
           }
         }
       }

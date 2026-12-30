@@ -25,6 +25,9 @@ struct ProfileSyncState: Codable, Equatable, Sendable {
     var readmeInstalled = false
 
     var isConnected: Bool { method != nil && owner != nil && repo != nil }
+
+    /// A card is on the branch and the latest upload did not fail.
+    var cardIsUp: Bool { lastUploadAt != nil && lastError == nil }
 }
 
 /// When to upload the card again: the first time, once a new day starts, right after the cats or the background change,

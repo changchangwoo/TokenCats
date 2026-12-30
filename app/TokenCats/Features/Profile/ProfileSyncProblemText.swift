@@ -6,6 +6,7 @@ extension ProfileSyncProblem {
         switch self {
         case .reconnect: return "Connection expired. Connect again"
         case .repoMissing: return "Could not find the profile repo"
+        case .repoEmpty: return "The profile repo is empty. Add the card to your README to upload it"
         case .readmeTooLarge: return "TokenCats can't edit a README over 1 MB"
         case .rateLimited: return "GitHub is limiting requests for now"
         case .cardTooLarge: return "The card is too big to upload (over 2 MB)"

@@ -56,6 +56,13 @@ struct ProfileSyncPolicyTests {
         #expect(ProfileSyncPolicy.shouldSync(state, now: at(12, 9), catsModified: nil, calendar: seoul))
     }
 
+    @Test func aCardIsUpOnlyAfterAnUploadThatDidNotFail() {
+        #expect(!connected(uploaded: nil).cardIsUp)
+        #expect(!connected(uploaded: nil, attempted: at(10, 9), error: "GitHub returned an error (HTTP 409)").cardIsUp)
+        #expect(connected(uploaded: at(10, 9)).cardIsUp)
+        #expect(!connected(uploaded: at(10, 9), attempted: at(10, 11), error: "offline").cardIsUp)
+    }
+
     @Test func stateRoundTripsThroughJSON() throws {
         let state = connected(uploaded: at(10, 9))
         let data = try JSONEncoder().encode(state)
