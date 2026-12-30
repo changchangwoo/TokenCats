@@ -19,6 +19,9 @@ struct ProfileSyncState: Codable, Equatable, Sendable {
     var lastUploadAt: Date?
     var lastAttemptAt: Date?
     var lastError: String?
+    /// The last failure clears by itself within a minute (the first count of past records was still running), so
+    /// the next try does not wait the full hour.
+    var retriesSoon: Bool?
     /// How the last uploaded card's room looked (background, and whether the calendar hung); a different one means
     /// the card is out of date.
     var lastThemeID: String?
@@ -31,15 +34,16 @@ struct ProfileSyncState: Codable, Equatable, Sendable {
 }
 
 /// When to upload the card again: the first time, once a new day starts, right after the cats or the background change,
-/// and an hour after a failure. A rejected token waits for the user.
+/// and an hour after a failure, or a minute after one that clears by itself. A rejected token waits for the user.
 enum ProfileSyncPolicy {
     static let retryAfter: TimeInterval = 3_600
+    static let retrySoonAfter: TimeInterval = 60
 
     static func shouldSync(_ state: ProfileSyncState, now: Date, catsModified: Date?, themeID: String? = nil,
                            mode: ProfileSyncMode = .default, calendar: Calendar) -> Bool {
         guard mode != .manual, state.isConnected, state.lastError != ProfileSyncState.reconnectNeeded else { return false }
         if state.lastError != nil, let attempted = state.lastAttemptAt {
-            return now.timeIntervalSince(attempted) >= retryAfter
+            return now.timeIntervalSince(attempted) >= (state.retriesSoon == true ? retrySoonAfter : retryAfter)
         }
         guard let uploaded = state.lastUploadAt else { return true }
         if !calendar.isDate(uploaded, inSameDayAs: now) { return true }
