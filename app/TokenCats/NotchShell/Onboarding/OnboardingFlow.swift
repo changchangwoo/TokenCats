@@ -220,7 +220,10 @@ final class OnboardingModel: ObservableObject {
     }
 
     func addCardToReadme() {
-        runGitHub { [sync] in try await sync.installReadme() }
+        runGitHub { [weak self, sync] in
+            try await sync.installReadme()
+            if !sync.state.cardIsUp { self?.notice = "Added to your README. The card is not uploaded yet" }
+        }
     }
 
     func viewProfile() {

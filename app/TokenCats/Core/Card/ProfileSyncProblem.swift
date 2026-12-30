@@ -6,6 +6,8 @@ enum ProfileSyncProblem: Equatable, Sendable {
     /// The token is missing, expired or revoked.
     case reconnect
     case repoMissing
+    /// The repo has no commit yet; GitHub takes no upload until it has one (409).
+    case repoEmpty
     case readmeTooLarge
     /// GitHub refused for now: rate limit or abuse protection (403, 429).
     case rateLimited
@@ -19,6 +21,7 @@ enum ProfileSyncProblem: Equatable, Sendable {
         case GitHubError.unauthorized: self = .reconnect
         case GitHubError.notFound: self = .repoMissing
         case GitHubError.readmeTooLarge: self = .readmeTooLarge
+        case GitHubError.unexpected(409): self = .repoEmpty
         case GitHubError.unexpected(let status) where status == 403 || status == 429: self = .rateLimited
         case GitHubError.unexpected(let status): self = .github(status)
         case is CatRoomSVG.TooLarge: self = .cardTooLarge

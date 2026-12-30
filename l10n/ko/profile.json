@@ -57,5 +57,8 @@
   "The cat room": "고양이 방",
   "Uploads the card to the catroom branch of your public profile repo (login/login) and keeps it updated. Anyone can see: %@. You can change what shows under Card contents below first.": "공개 프로필 레포(아이디/아이디)의 catroom 브랜치에 카드를 올리고 이후 자동으로 갱신합니다. 누구나 볼 수 있는 내용: %@. 보일 항목은 아래 '카드에 넣을 항목'에서 먼저 바꿀 수 있습니다.",
   "Connected. Install the TokenCats App on your profile repo, then click Check again": "연결됨. TokenCats App을 프로필 레포에 설치한 뒤 다시 확인을 눌러 주세요",
-  "Connected. Create your profile repo, then click Check again": "연결됨. 프로필 레포를 만든 뒤 다시 확인을 눌러 주세요"
+  "Connected. Create your profile repo, then click Check again": "연결됨. 프로필 레포를 만든 뒤 다시 확인을 눌러 주세요",
+  "Added to your README. The card is not uploaded yet": "README에 넣었습니다. 카드는 아직 올라가지 않았습니다",
+  "Connected. The card is not uploaded yet": "연결됨. 카드는 아직 올라가지 않았습니다",
+  "The profile repo is empty. Add the card to your README to upload it": "프로필 레포가 비어 있습니다. README에 카드를 넣으면 올라갑니다"
 }

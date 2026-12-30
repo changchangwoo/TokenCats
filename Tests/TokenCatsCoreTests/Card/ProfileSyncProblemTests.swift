@@ -7,6 +7,7 @@ struct ProfileSyncProblemTests {
         #expect(ProfileSyncProblem(GitHubError.unauthorized) == .reconnect)
         #expect(ProfileSyncProblem(GitHubError.notFound) == .repoMissing)
         #expect(ProfileSyncProblem(GitHubError.readmeTooLarge) == .readmeTooLarge)
+        #expect(ProfileSyncProblem(GitHubError.unexpected(409)) == .repoEmpty)
         #expect(ProfileSyncProblem(GitHubError.unexpected(403)) == .rateLimited)
         #expect(ProfileSyncProblem(GitHubError.unexpected(429)) == .rateLimited)
         #expect(ProfileSyncProblem(GitHubError.unexpected(502)) == .github(502))

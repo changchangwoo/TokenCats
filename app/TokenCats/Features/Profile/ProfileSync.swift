@@ -17,6 +17,8 @@ final class ProfileSync: ObservableObject {
     @Published private(set) var needsAppInstall = false
 
     private let file = DataFiles.live.profileSync
+    /// Why the latest upload failed; nil after one that worked.
+    private var lastProblem: ProfileSyncProblem?
     private var timer: Timer?
 
     private init() {
@@ -57,6 +59,7 @@ final class ProfileSync: ObservableObject {
         busy = true
         defer { busy = false }
         state.lastAttemptAt = Date()
+        lastProblem = nil
         do {
             let api = try await api(method)
             let svg = try await ProfileCard.render(owner: owner)
@@ -76,7 +79,9 @@ final class ProfileSync: ObservableObject {
         } catch ProfileCardError.notReady {
             state.lastError = AppLanguage.shared.string("Still reading past records")
         } catch {
-            state.lastError = AppLanguage.shared.string(ProfileSyncProblem(error).message)
+            let problem = ProfileSyncProblem(error)
+            lastProblem = problem
+            state.lastError = AppLanguage.shared.string(problem.message)
         }
         file.save(state)
     }
@@ -156,6 +161,22 @@ final class ProfileSync: ObservableObject {
         }
         state.readmeInstalled = true
         file.save(state)
+        // The README now points at the card, so a card that is not there yet goes up at once.
+        guard !state.cardIsUp else { return }
+        await syncOnceFree()
+        // A repo that just got its first commit can still answer as empty for a moment.
+        for _ in 0..<5 where lastProblem == .repoEmpty {
+            guard (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+            await syncOnceFree()
+        }
+    }
+
+    /// Uploads after any upload already under way has finished.
+    private func syncOnceFree() async {
+        while busy {
+            guard (try? await Task.sleep(for: .milliseconds(200))) != nil else { return }
+        }
+        await sync()
     }
 
     /// Forgets the connection; optionally takes the block back out of the README first.
